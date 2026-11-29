@@ -572,6 +572,16 @@
       if (value !== undefined) el.textContent = value;
     });
 
+    Array.prototype.forEach.call(document.querySelectorAll('[data-locale]'), function (el) {
+      el.hidden = el.getAttribute('data-locale') !== lang;
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (button) {
+      var active = button.getAttribute('data-lang') === lang;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+
     Array.prototype.forEach.call(document.querySelectorAll('[data-st-list]'), function (ul) {
       var name = ul.getAttribute('data-st-list');
       var items = lists[name] && (lists[name][lang] || lists[name].en);
