@@ -1,0 +1,683 @@
+/* KYRGYZ WORK — STUDIO SYSTEM behaviour and translations. */
+(function () {
+  'use strict';
+
+  document.documentElement.classList.add('st-js');
+
+  var strings = {
+    en: {
+      skip: 'Skip to content',
+      'top.location': 'Bishkek · Kyrgyzstan',
+      'top.promise': 'Clear terms before you travel',
+      'nav.register': 'Register now',
+
+      'hero.kicker': 'Recruitment · Workforce solutions · Kyrgyzstan',
+      'hero.line1': 'People for your work.',
+      'hero.line2': 'Opportunity for people.',
+      'hero.lead': 'We connect employers in Kyrgyzstan with workers from Pakistan and South Asia — and help every candidate understand the real terms before they apply.',
+      'hero.btn.worker': 'Register as a worker',
+      'hero.btn.jobs': 'Explore jobs',
+      'hero.btn.employers': 'Hire workers',
+      'hero.proof1': 'Employer-funded recruitment',
+      'hero.proof2': 'Written terms before you decide',
+      'hero.proof3': 'English · Urdu · Russian support',
+      'hero.calc': 'Need a visa estimate? Open the calculator',
+
+      'visual.verified': 'Verified path',
+      'visual.title': 'Opportunity brief',
+      'visual.row1': 'Role & written terms',
+      'visual.row2': 'Documents checked',
+      'visual.row3': 'Visa guidance',
+      'visual.row4': 'Start work with clarity',
+      'visual.foot': 'Clear steps · No hidden placement fee',
+      'visual.float1': 'Employer funded',
+      'visual.float2': 'Languages spoken',
+      'visual.seal': 'Bishkek',
+
+      'ticker.langs': 'Languages, one team',
+      'ticker.base': 'Based in Bishkek',
+      'ticker.fee': 'Worker placement fee',
+      'ticker.terms': 'Terms in writing',
+
+      'pathways.kicker': 'Two paths · One clear process',
+      'pathways.title': 'Built for people on both sides of the work.',
+      'pathways.lead': 'Whether you are looking for work or hiring a team, you get the same thing: straight answers, written terms and a real person to talk to.',
+      'worker.title': 'For workers',
+      'worker.text': 'Tell us what you can do and where you want to work. We will check current requirements and explain the next steps in your language.',
+      'worker.li1': 'No KYRGYZ WORK placement fee for candidates',
+      'worker.li2': 'Role, salary and accommodation discussed in writing',
+      'worker.li3': 'Practical document and visa guidance',
+      'worker.btn': 'Send registration on WhatsApp',
+      'employer.title': 'For employers',
+      'employer.text': 'Share the headcount, skills, worksite and timeline. We will come back with a practical recruitment plan and clear commercial terms.',
+      'employer.li1': 'Role-specific candidate shortlist',
+      'employer.li2': 'Document and visa coordination',
+      'employer.li3': 'Written proposal before work begins',
+      'employer.btn': 'Send request on WhatsApp',
+
+      'form.name': 'Full name',
+      'form.phone': 'WhatsApp number',
+      'form.role': 'Preferred role',
+      'form.country': 'Current country',
+      'form.company': 'Company name',
+      'form.count': 'Workers needed',
+      'form.roles': 'Role / skills',
+      'form.note': 'Your details go straight to our team on WhatsApp. Never send money before written terms are agreed.',
+
+      'jobs.breadcrumb': 'Find Jobs',
+      'jobs.kicker': 'Current pathways',
+      'jobs.title': 'What kind of work are you looking for?',
+      'jobs.lead': 'These are recruitment categories, not a guarantee that every role is open right now. Availability, salary and conditions must always be confirmed individually.',
+      'jobs.cat1': 'Construction',
+      'jobs.title1': 'Construction workers',
+      'jobs.desc1': 'Site work, concrete support, material handling and finishing assistance for active projects in Kyrgyzstan.',
+      'jobs.cat2': 'Finishing',
+      'jobs.title2': 'Painters',
+      'jobs.desc2': 'Interior and exterior painting with surface preparation, priming and documented project scope.',
+      'jobs.cat3': 'Garments',
+      'jobs.title3': 'Sewing operators',
+      'jobs.desc3': 'Industrial sewing and garment assembly roles with clear output expectations and quality checks.',
+      'jobs.location': 'Bishkek · Kyrgyzstan',
+      'jobs.type': 'Project-based',
+      'jobs.view': 'View role',
+      'jobs.viewall': 'See all job categories',
+
+      'jobhero.kicker': 'Careers · Kyrgyzstan · South Asia',
+      'jobhero.line1': 'Find work with',
+      'jobhero.line2': 'the facts in front of you.',
+      'jobhero.lead': 'Explore recruitment categories, understand what must be confirmed, and send one clear introduction to our team on WhatsApp.',
+      'jobhero.apply': 'Apply via WhatsApp',
+      'jobhero.process': 'How the process works',
+      'jobhero.stat1': 'Recruitment categories',
+      'jobhero.stat2': 'Languages supported',
+      'jobhero.stat3': 'Worker placement fee',
+
+      'filter.all': 'All roles',
+      'filter.construction': 'Construction',
+      'filter.finishing': 'Finishing',
+      'filter.garments': 'Garments',
+
+      'process.kicker': 'How it works',
+      'process.title': 'Four steps. No surprises.',
+      'process.lead': 'From first message to first day on site, you always know what happens next and what has been agreed in writing.',
+      'process.s1': 'Send your details',
+      'process.s1d': 'Register as a worker or send an employer request on WhatsApp.',
+      'process.s2': 'Confirm the role',
+      'process.s2d': 'We discuss skills, site, salary, hours and accommodation in writing.',
+      'process.s3': 'Prepare documents',
+      'process.s3d': 'Use our checklists and calculator to understand costs and timing.',
+      'process.s4': 'Start with confidence',
+      'process.s4d': 'Travel and start work only after the agreed terms are clear.',
+      'process.more': 'See the full process',
+
+      'visa.kicker': 'Visa support',
+      'visa.title': 'Know the numbers before you decide.',
+      'visa.lead': 'Our calculator turns a confusing date into a clear estimate. Try an example, copy the summary and continue to WhatsApp with one tap.',
+      'visa.chip1': 'Overstay fine',
+      'visa.chip2': 'Exit-visa fee',
+      'visa.chip3': 'Visa conversion',
+      'visa.chip4': 'Payroll estimate',
+      'visa.btn': 'Open the calculator',
+      'visa.guide': 'Read the visa guide',
+
+      'faq.kicker': 'Good to know',
+      'faq.title': 'Straight answers, before you commit.',
+      'faq.q1': 'Do workers pay a placement fee?',
+      'faq.a1': 'No. Our recruitment and placement service is employer-funded. Government charges, travel and optional third-party services are separate and must be explained before you commit.',
+      'faq.q2': 'Can I check visa costs first?',
+      'faq.a2': 'Yes. The calculator gives an estimate for overstay, exit visa, visa conversion and payroll. It is guidance only — confirm the final official amount with the relevant authorities.',
+      'faq.q3': 'How fast will I get a reply?',
+      'faq.a3': 'We reply on WhatsApp as soon as we can during working hours. Send complete details once so we do not have to ask twice.',
+      'faq.q4': 'How do employers request workers?',
+      'faq.a4': 'Use the employer form on this page or visit the For Employers section. Tell us the headcount, skills, worksite and timeline, and we will follow up with a written proposal.',
+
+      'apply.kicker': 'Candidate application',
+      'apply.title': 'Tell us what work you can do',
+      'apply.lead': 'Complete the short form. It prepares a message for our WhatsApp team; it does not submit your details to a public database.',
+      'employer.kicker': 'For employers',
+
+      'contact.kicker': 'Contact KYRGYZ WORK',
+      'contact.title': 'Ready when you are.',
+      'contact.lead': 'Ask a question, register as a worker or request a recruitment proposal. We answer in English, Urdu and Russian.',
+      'contact.wa': 'WhatsApp',
+      'contact.email': 'Email',
+      'contact.office': 'Office',
+      'contact.btn': 'Open contact page',
+      'contact.register': 'Register as a worker',
+
+      'detail.kicker': 'Candidate information · KYRGYZ WORK',
+      'detail.meta.type': 'Project-based',
+      'detail.meta.fee': 'No worker placement fee',
+      'detail.overview': 'Role overview',
+      'detail.check': 'Checklist',
+      'detail.prep': 'Before you travel',
+      'detail.prep.title': 'Documents and next steps',
+      'detail.prep.text': 'Prepare a clear CV, passport copies only when requested, photos of relevant work and contact details. We will tell you exactly which documents are needed for the specific role.',
+      'detail.calc': 'Check visa costs',
+
+      'role.construction.title': 'Construction workers',
+      'role.construction.lead': 'Explore construction and site-support opportunities in Kyrgyzstan. Tell us your skills and experience so we can check whether a suitable employer has an active requirement.',
+      'role.construction.apply': 'Apply for construction workers',
+      'role.painters.title': 'Painting jobs',
+      'role.painters.lead': 'For painters with interior or exterior experience, including surface preparation, priming and finishing. We confirm the project scope and payment terms before any commitment.',
+      'role.painters.apply': 'Apply for painting jobs',
+      'role.sewing.title': 'Sewing operators',
+      'role.sewing.lead': 'For sewing-machine operators and garment workers interested in factory or textile-workshop roles. Machine experience, garment types and production skills should be described clearly.',
+      'role.sewing.apply': 'Apply for sewing operators',
+
+      'related.kicker': 'Keep exploring',
+      'related.title': 'Other pathways',
+      'related.construction': 'Construction',
+      'related.finishing': 'Finishing',
+      'related.garments': 'Garments',
+      'related.all': 'All roles',
+      'related.jobs': 'Find jobs',
+
+      'footer.tagline': 'Independent, employer-funded recruitment and workforce support. We connect people and opportunities with clear, written terms.',
+      'footer.worker': 'For workers',
+      'footer.employer': 'For employers',
+      'footer.company': 'Company',
+      'footer.disclaimer': 'Independent recruitment service. Not a government agency.',
+      'footer.verify': 'Verify all terms before commitment.'
+    },
+
+    ur: {
+      skip: 'مواد پر جائیں',
+      'top.location': 'بشکیک · کرغزستان',
+      'top.promise': 'سفر سے پہلے واضح شرائط',
+      'nav.register': 'اب رجسٹر ہوں',
+
+      'hero.kicker': 'بھرتی · افرادی قوت کے حل · کرغزستان',
+      'hero.line1': 'آپ کے کام کے لیے افرادی قوت۔',
+      'hero.line2': 'لوگوں کے لیے روزگار کے مواقع۔',
+      'hero.lead': 'ہم کرغزستان کے آجروں کو پاکستان اور جنوبی ایشیا کے کارکنوں سے ملاتے ہیں اور ہر امیدوار کو درخواست سے پہلے حقیقی شرائط سمجھنے میں مدد دیتے ہیں۔',
+      'hero.btn.worker': 'کارکن کے طور پر رجسٹر ہوں',
+      'hero.btn.jobs': 'ملازمتے دیکھیں',
+      'hero.btn.employers': 'کارکن حاصل کریں',
+      'hero.proof1': 'بھرتی کے اخراجات آجر ادا کرتا ہے',
+      'hero.proof2': 'فیصلے سے پہلے تحریری شرائط',
+      'hero.proof3': 'انگریزی · اردو · روسی معاونت',
+      'hero.calc': 'ویزا کا تخمینہ چاہیے؟ کیلکولیٹر کھولیں',
+
+      'visual.verified': 'تصدیق شدہ راستہ',
+      'visual.title': 'موقع کا خاکہ',
+      'visual.row1': 'عہدہ اور تحریری شرائط',
+      'visual.row2': 'دستاویزات کی جانچ',
+      'visual.row3': 'ویزا رہنمائی',
+      'visual.row4': 'وضاحت کے ساتھ کام شروع کریں',
+      'visual.foot': 'واضح اقدامات · کوئی چھپی پلیسمنٹ فیس نہیں',
+      'visual.float1': 'آجر کی مالی مدد',
+      'visual.float2': 'زبانیں',
+      'visual.seal': 'بشکیک',
+
+      'ticker.langs': 'تین زبانیں، ایک ٹیم',
+      'ticker.base': 'بشکیک میں قائم',
+      'ticker.fee': 'کارکن پلیسمنٹ فیس',
+      'ticker.terms': 'تحریری شرائط',
+
+      'pathways.kicker': 'دو راستے · ایک واضح طریقہ کار',
+      'pathways.title': 'کام کے دونوں اطراف کے لوگوں کے لیے۔',
+      'pathways.lead': 'خواہ آپ کام تلاش کر رہے ہوں یا ٹیم حاصل کرنا چاہتے ہوں، آپ کو وہی ملتا ہے: سیدھے جوابات، تحریری شرائط اور بات کرنے کے لیے حقیقی شخص۔',
+      'worker.title': 'کارکنوں کے لیے',
+      'worker.text': 'ہمیں بتائیں کہ آپ کیا کر سکتے ہیں اور کہاں کام چاہتے ہیں۔ ہم موجودہ ضروریات دیکھ کر اگلے اقدامات آپ کی زبان میں سمجھائیں گے۔',
+      'worker.li1': 'امیدواروں سے KYRGYZ WORK کی پلیسمنٹ فیس نہیں',
+      'worker.li2': 'عہدہ، تنخواہ اور رہائش تحریری طور پر طے',
+      'worker.li3': 'دستاویزات اور ویزا کی عملی رہنمائی',
+      'worker.btn': 'رجسٹریشن واٹس ایپ پر بھیجیں',
+      'employer.title': 'آجرین کے لیے',
+      'employer.text': 'کارکنوں کی تعداد، مہارت، کام کی جگہ اور مدت بتائیں۔ ہم عملی بھرتی منصوبہ اور واضح مالی شرائط کے ساتھ رابطہ کریں گے۔',
+      'employer.li1': 'عہدے کے مطابق امیدواروں کی فہرست',
+      'employer.li2': 'دستاویزات اور ویزا کوآرڈینیشن',
+      'employer.li3': 'کام شروع ہونے سے پہلے تحریری تجویز',
+      'employer.btn': 'درخواست واٹس ایپ پر بھیجیں',
+
+      'form.name': 'مکمل نام',
+      'form.phone': 'واٹس ایپ نمبر',
+      'form.role': 'مطلوبہ عہدہ',
+      'form.country': 'موجودہ ملک',
+      'form.company': 'کمپنی کا نام',
+      'form.count': 'درکار کارکنوں کی تعداد',
+      'form.roles': 'عہدہ / مہارت',
+      'form.note': 'آپ کی تفصیلات براہِ راست ہماری ٹیم کو واٹس ایپ پر جاتی ہیں۔ تحریری شرائط طے ہونے سے پہلے کسی کو پیسے نہ بھیجیں۔',
+
+      'jobs.breadcrumb': 'نوکری تلاش کریں',
+      'jobs.kicker': 'موجودہ راستے',
+      'jobs.title': 'آپ کس قسم کا کام تلاش کر رہے ہیں؟',
+      'jobs.lead': 'یہ بھرتی کی اقسام ہیں، ہر عہدے کی فوری دستیابی کی ضمانت نہیں۔ آسامی، تنخواہ اور شرائط ہمیشہ انفرادی طور پر تصدیق کریں۔',
+      'jobs.cat1': 'تعمیرات',
+      'jobs.title1': 'تعمیراتی کارکن',
+      'jobs.desc1': 'کرغزستان کے جاری منصوبوں میں سائٹ کا کام، کنکریٹ، سامان اور فنشنگ معاونت۔',
+      'jobs.cat2': 'فنشنگ',
+      'jobs.title2': 'پینٹرز',
+      'jobs.desc2': 'اندرونی اور بیرونی پینٹنگ، سطح کی تیاری اور واضح منصوبے کا دائرہ۔',
+      'jobs.cat3': 'کپڑے',
+      'jobs.title3': 'سلائی آپریٹرز',
+      'jobs.desc3': 'صنعتی سلائی اور کپڑوں کی تیاری واضح ہدف اور معیار جانچ کے ساتھ۔',
+      'jobs.location': 'بشکیک · کرغزستان',
+      'jobs.type': 'پروجیکٹ کے مطابق',
+      'jobs.view': 'عہدہ دیکھیں',
+      'jobs.viewall': 'تمام ملازمتوں کی اقسام دیکھیں',
+
+      'jobhero.kicker': 'کیریئر · کرغزستان · جنوبی ایشیا',
+      'jobhero.line1': 'کام تلاش کریں،',
+      'jobhero.line2': 'حقائق کے ساتھ۔',
+      'jobhero.lead': 'بھرتی کی اقسام دیکھیں، جن باتوں کی تصدیق ضروری ہے انہیں سمجھیں اور ایک واضح تعارف واٹس ایپ پر ہماری ٹیم کو بھیجیں۔',
+      'jobhero.apply': 'واٹس ایپ پر درخواست دیں',
+      'jobhero.process': 'طریقۂ کار',
+      'jobhero.stat1': 'بھرتی کی اقسام',
+      'jobhero.stat2': 'معاونت زبانیں',
+      'jobhero.stat3': 'کارکن پلیسمنٹ فیس',
+
+      'filter.all': 'تمام عہدے',
+      'filter.construction': 'تعمیرات',
+      'filter.finishing': 'فنشنگ',
+      'filter.garments': 'کپڑے',
+
+      'process.kicker': 'طریقۂ کار',
+      'process.title': 'چار اقدامات۔ کوئی تعجب نہیں۔',
+      'process.lead': 'پہلے پیغام سے سائٹ کے پہلے دن تک، آپ کو ہمیشہ معلوم رہتا ہے کہ آگے کیا ہوگا اور کیا تحریری طور پر طے ہوا۔',
+      'process.s1': 'اپنی تفصیلات بھیجیں',
+      'process.s1d': 'کارکن کے طور پر رجسٹر ہوں یا واٹس ایپ پر آجرین کی درخواست بھیجیں۔',
+      'process.s2': 'عہدہ تصدیق کریں',
+      'process.s2d': 'ہم مہارت، جگہ، تنخواہ، اوقات اور رہائش تحریری طور پر طے کرتے ہیں۔',
+      'process.s3': 'دستاویزات تیار کریں',
+      'process.s3d': 'ہماری فہرستوں اور کیلکولیٹر سے اخراجات اور مدت سمجھیں۔',
+      'process.s4': 'اعتماد کے ساتھ آغاز',
+      'process.s4d': 'صرف طے شدہ شرائط واضح ہونے کے بعد سفر کریں اور کام شروع کریں۔',
+      'process.more': 'مکمل طریقہ کار دیکھیں',
+
+      'visa.kicker': 'ویزا معاونت',
+      'visa.title': 'فیصلے سے پہلے اعداد جان لیں۔',
+      'visa.lead': 'ہمارا کیلکولیٹر الجھی تاریخ کو واضح تخمینہ بناتا ہے۔ مثال آزمائیں، خلاصہ کاپی کریں اور ایک ٹیپ پر واٹس ایپ پر جاری رکھیں۔',
+      'visa.chip1': 'زائد قیام جرمانہ',
+      'visa.chip2': 'ایگزٹ ویزا فیس',
+      'visa.chip3': 'ویزا تبدیلی',
+      'visa.chip4': 'تنخواہ تخمینہ',
+      'visa.btn': 'کیلکولیٹر کھولیں',
+      'visa.guide': 'ویزا گائیڈ پڑھیں',
+
+      'faq.kicker': 'جاننا ضروری',
+      'faq.title': 'سیدھے جوابات، فیصلے سے پہلے۔',
+      'faq.q1': 'کیا کارکن پلیسمنٹ فیس دیتے ہیں؟',
+      'faq.a1': 'نہیں۔ ہماری بھرتی اور پلیسمنٹ سروس کی ادائیگی آجر کرتا ہے۔ سرکاری فیس، سفر اور اختیاری خدمات الگ ہیں اور پہلے واضح کی جانی چاہییں۔',
+      'faq.q2': 'کیا میں پہلے ویزا اخراجات دیکھ سکتا ہوں؟',
+      'faq.a2': 'جی ہاں۔ کیلکولیٹر زائد قیام، ایگزٹ ویزا، تبدیلی اور تنخواہ کا تخمینہ دیتا ہے۔ یہ صرف رہنمائی ہے؛ حتمی رقم متعلقہ حکام سے تصدیق کریں۔',
+      'faq.q3': 'جواب کتنی جلدی ملے گا؟',
+      'faq.a3': 'ہم کام کے اوقات میں جلد از جلد واٹس ایپ پر جواب دیتے ہیں۔ مکمل تفصیلات ایک بار بھیجیں تاکہ دوبارہ پوچھنے کی ضرورت نہ پڑے۔',
+      'faq.q4': 'آجرین کارکنوں کی درخواست کیسے بھیجیں؟',
+      'faq.a4': 'اس صفحے کا آجرین فارم استعمال کریں یا For Employers سیکشن کھولیں۔ تعداد، مہارت، جگہ اور مدت بتائیں، ہم تحریری تجویز کے ساتھ رابطہ کریں گے۔',
+
+      'apply.kicker': 'امیدوار کی درخواست',
+      'apply.title': 'ہمیں بتائیں کہ آپ کون سا کام کر سکتے ہیں',
+      'apply.lead': 'مختصر فارم پُر کریں۔ یہ ہماری واٹس ایپ ٹیم کے لیے پیغام تیار کرتا ہے؛ آپ کی معلومات کسی عوامی ڈیٹابیس میں جمع نہیں ہوتیں۔',
+      'employer.kicker': 'آجرین کے لیے',
+
+      'contact.kicker': 'KYRGYZ WORK سے رابطہ',
+      'contact.title': 'ہم تیار ہیں، جب آپ تیار ہوں۔',
+      'contact.lead': 'سوال پوچھیں، کارکن کے طور پر رجسٹر ہوں یا بھرتی تجویز طلب کریں۔ ہم انگریزی، اردو اور روسی میں جواب دیتے ہیں۔',
+      'contact.wa': 'واٹس ایپ',
+      'contact.email': 'ای میل',
+      'contact.office': 'دفتر',
+      'contact.btn': 'رابطہ صفحہ کھولیں',
+      'contact.register': 'کارکن کے طور پر رجسٹر ہوں',
+
+      'detail.kicker': 'امیدوار کی معلومات · KYRGYZ WORK',
+      'detail.meta.type': 'پروجیکٹ کے مطابق',
+      'detail.meta.fee': 'کارکن سے پلیسمنٹ فیس نہیں',
+      'detail.overview': 'عہدہ کا جائزہ',
+      'detail.check': 'فہرست',
+      'detail.prep': 'سفر سے پہلے',
+      'detail.prep.title': 'دستاویزات اور اگلے اقدامات',
+      'detail.prep.text': 'واضح CV تیار کریں، پاسپورٹ کی کاپیاں صرف درخواست پر، متعلقہ کام کی تصاویر اور رابطہ تفصیلات۔ ہم آپ کو بتائیں گے کہ مخصوص عہدے کے لیے کون سی دستاویزات درکار ہیں۔',
+      'detail.calc': 'ویزا اخراجات دیکھیں',
+
+      'role.construction.title': 'تعمیراتی کارکن',
+      'role.construction.lead': 'کرغزستان میں تعمیراتی اور سائٹ معاونت کے مواقع دیکھیں۔ اپنی مہارت اور تجربہ بتائیں تاکہ ہم چیک کر سکیں کہ آجر کے پاس موجودہ ضرورت ہے یا نہیں۔',
+      'role.construction.apply': 'تعمیراتی کارکنوں کے لیے درخواست',
+      'role.painters.title': 'پینٹنگ ملازمتیں',
+      'role.painters.lead': 'اندرونی یا بیرونی تجربہ رکھنے والے پینٹرز کے لیے، بشمول سطح کی تیاری اور فنشنگ۔ ہم کام کے دائرے اور ادائیگی کی شرائط پہلے طے کرتے ہیں۔',
+      'role.painters.apply': 'پینٹنگ ملازمتوں کے لیے درخواست',
+      'role.sewing.title': 'سلائی آپریٹرز',
+      'role.sewing.lead': 'سلائی مشین آپریٹرز اور کپڑے کے کارکنوں کے لیے فیکٹری یا ورکشاپ عہدے۔ مشین کا تجربہ، کپڑے کی قسم اور مہارت واضح طور پر بتائیں۔',
+      'role.sewing.apply': 'سلائی آپریٹرز کے لیے درخواست',
+
+      'related.kicker': 'مزید دیکھیں',
+      'related.title': 'دوسرے راستے',
+      'related.construction': 'تعمیرات',
+      'related.finishing': 'فنشنگ',
+      'related.garments': 'کپڑے',
+      'related.all': 'تمام عہدے',
+      'related.jobs': 'نوکری تلاش کریں',
+
+      'footer.tagline': 'آزاد، آجر کی مالی مدد سے چلنے والی بھرتی اور افرادی قوت کی معاونت۔ ہم واضح تحریری شرائط کے ساتھ لوگوں اور مواقع کو ملاتے ہیں۔',
+      'footer.worker': 'کارکنوں کے لیے',
+      'footer.employer': 'آجرین کے لیے',
+      'footer.company': 'کمپنی',
+      'footer.disclaimer': 'آزاد بھرتی سروس۔ کوئی سرکاری ادارہ نہیں۔',
+      'footer.verify': 'فیصلے سے پہلے تمام شرائط تصدیق کریں۔'
+    },
+
+    ru: {
+      skip: 'Перейти к содержимому',
+      'top.location': 'Бишкек · Кыргызстан',
+      'top.promise': 'Понятные условия до поездки',
+      'nav.register': 'Зарегистрироваться',
+
+      'hero.kicker': 'Подбор персонала · Кыргызстан',
+      'hero.line1': 'Люди для вашего бизнеса.',
+      'hero.line2': 'Возможности для людей.',
+      'hero.lead': 'Мы соединяем работодателей Кыргызстана с работниками из Пакистана и Южной Азии и помогаем соискателям заранее понять реальные условия.',
+      'hero.btn.worker': 'Зарегистрироваться как работник',
+      'hero.btn.jobs': 'Смотреть вакансии',
+      'hero.btn.employers': 'Нанять работников',
+      'hero.proof1': 'Подбор оплачивает работодатель',
+      'hero.proof2': 'Условия письменно до решения',
+      'hero.proof3': 'Поддержка на английском, урду и русском',
+      'hero.calc': 'Нужен расчёт визы? Откройте калькулятор',
+
+      'visual.verified': 'Проверенный путь',
+      'visual.title': 'Кратко о возможностях',
+      'visual.row1': 'Должность и письменные условия',
+      'visual.row2': 'Проверка документов',
+      'visual.row3': 'Помощь с визой',
+      'visual.row4': 'Начало работы с пониманием',
+      'visual.foot': 'Понятные шаги · без скрытого сбора',
+      'visual.float1': 'Оплачивается работодателем',
+      'visual.float2': 'Языки команды',
+      'visual.seal': 'Бишкек',
+
+      'ticker.langs': 'Три языка, одна команда',
+      'ticker.base': 'Работаем из Бишкека',
+      'ticker.fee': 'Плата работника за подбор',
+      'ticker.terms': 'Условия письменно',
+
+      'pathways.kicker': 'Два пути · Один понятный процесс',
+      'pathways.title': 'Для обеих сторон процесса.',
+      'pathways.lead': 'Ищете ли вы работу или нанимаете команду — вы получаете одно и то же: честные ответы, письменные условия и реального человека на связи.',
+      'worker.title': 'Для соискателей',
+      'worker.text': 'Расскажите, что вы умеете и где хотите работать. Мы проверим актуальные требования и объясним следующие шаги на вашем языке.',
+      'worker.li1': 'Кандидаты не платят KYRGYZ WORK за подбор',
+      'worker.li2': 'Должность, зарплата и проживание письменно',
+      'worker.li3': 'Практическая помощь с документами и визой',
+      'worker.btn': 'Отправить регистрацию в WhatsApp',
+      'employer.title': 'Работодателям',
+      'employer.text': 'Укажите количество работников, навыки, место работ и сроки. Мы вернёмся с практическим планом подбора и понятными условиями.',
+      'employer.li1': 'Подбор кандидатов под конкретную роль',
+      'employer.li2': 'Координация документов и виз',
+      'employer.li3': 'Письменное предложение до начала работ',
+      'employer.btn': 'Отправить запрос в WhatsApp',
+
+      'form.name': 'Полное имя',
+      'form.phone': 'Номер WhatsApp',
+      'form.role': 'Искомая должность',
+      'form.country': 'Страна нахождения',
+      'form.company': 'Название компании',
+      'form.count': 'Нужно работников',
+      'form.roles': 'Должность / навыки',
+      'form.note': 'Ваши данные сразу уходят команде в WhatsApp. Не переводите деньги до письменного согласования условий.',
+
+      'jobs.breadcrumb': 'Найти работу',
+      'jobs.kicker': 'Актуальные направления',
+      'jobs.title': 'Какую работу вы ищете?',
+      'jobs.lead': 'Это направления подбора, а не гарантия открытой вакансии. Наличие мест, зарплату и условия всегда уточняйте отдельно.',
+      'jobs.cat1': 'Строительство',
+      'jobs.title1': 'Строительные рабочие',
+      'jobs.desc1': 'Работы на площадке, помощь с бетоном, материалами и отделкой на проектах Кыргызстана.',
+      'jobs.cat2': 'Отделка',
+      'jobs.title2': 'Маляры',
+      'jobs.desc2': 'Внутренняя и наружная покраска, подготовка поверхности и понятный объём работ.',
+      'jobs.cat3': 'Швейное производство',
+      'jobs.title3': 'Швеи-мотористки',
+      'jobs.desc3': 'Промышленное шитьё и сборка одежды с понятными нормами и проверкой качества.',
+      'jobs.location': 'Бишкек · Кыргызстан',
+      'jobs.type': 'По проекту',
+      'jobs.view': 'Смотреть вакансию',
+      'jobs.viewall': 'Все категории вакансий',
+
+      'jobhero.kicker': 'Карьера · Кыргызстан · Южная Азия',
+      'jobhero.line1': 'Найдите работу',
+      'jobhero.line2': 'с фактами на руках.',
+      'jobhero.lead': 'Изучите направления подбора, поймите, что нужно подтвердить, и отправьте короткое представление команде в WhatsApp.',
+      'jobhero.apply': 'Подать заявку в WhatsApp',
+      'jobhero.process': 'Как работает процесс',
+      'jobhero.stat1': 'Категории подбора',
+      'jobhero.stat2': 'Поддерживаемые языки',
+      'jobhero.stat3': 'Плата работника за подбор',
+
+      'filter.all': 'Все роли',
+      'filter.construction': 'Строительство',
+      'filter.finishing': 'Отделка',
+      'filter.garments': 'Швейное производство',
+
+      'process.kicker': 'Как это работает',
+      'process.title': 'Четыре шага. Без сюрпризов.',
+      'process.lead': 'От первого сообщения до первого дня на объекте вы всегда знаете, что будет дальше и что зафиксировано письменно.',
+      'process.s1': 'Отправьте данные',
+      'process.s1d': 'Зарегистрируйтесь как работник или отправьте запрос работодателя в WhatsApp.',
+      'process.s2': 'Подтвердите должность',
+      'process.s2d': 'Обсуждаем навыки, место, зарплату, график и проживание письменно.',
+      'process.s3': 'Подготовьте документы',
+      'process.s3d': 'Используйте чек-листы и калькулятор, чтобы понять сроки и расходы.',
+      'process.s4': 'Начинайте уверенно',
+      'process.s4d': 'Выезжайте и начинайте работу только после ясности по условиям.',
+      'process.more': 'Весь процесс',
+
+      'visa.kicker': 'Помощь с визой',
+      'visa.title': 'Узнайте суммы до принятия решения.',
+      'visa.lead': 'Наш калькулятор превращает сложную дату в понятный расчёт. Попробуйте пример, скопируйте итог и продолжите в WhatsApp.',
+      'visa.chip1': 'Штраф за просрочку',
+      'visa.chip2': 'Сбор за выездную визу',
+      'visa.chip3': 'Переоформление визы',
+      'visa.chip4': 'Расчёт зарплаты',
+      'visa.btn': 'Открыть калькулятор',
+      'visa.guide': 'Читать гайд по визе',
+
+      'faq.kicker': 'Полезно знать',
+      'faq.title': 'Честные ответы до решения.',
+      'faq.q1': 'Платят ли работники за трудоустройство?',
+      'faq.a1': 'Нет. Подбор и трудоустройство оплачивает работодатель. Государственные сборы, поездка и дополнительные услуги оплачиваются отдельно.',
+      'faq.q2': 'Можно ли сначала проверить расходы на визу?',
+      'faq.a2': 'Да. Калькулятор даёт ориентир по просрочке, выездной визе, переоформлению и зарплате. Окончательную сумму уточняйте в уполномоченных органах.',
+      'faq.q3': 'Как быстро будет ответ?',
+      'faq.a3': 'Мы отвечаем в WhatsApp в рабочее время так быстро, как можем. Отправьте полные данные сразу, чтобы не уточнять повторно.',
+      'faq.q4': 'Как работодателю запросить работников?',
+      'faq.a4': 'Используйте форму работодателя на этой странице или раздел «Работодателям». Укажите количество, навыки, место и сроки — мы вернёмся с письменным предложением.',
+
+      'apply.kicker': 'Заявка соискателя',
+      'apply.title': 'Расскажите, какую работу вы можете выполнять',
+      'apply.lead': 'Заполните короткую форму. Она подготовит сообщение для команды WhatsApp; ваши данные не попадут в публичную базу.',
+      'employer.kicker': 'Работодателям',
+
+      'contact.kicker': 'Связаться с KYRGYZ WORK',
+      'contact.title': 'Мы на связи, когда вы готовы.',
+      'contact.lead': 'Задайте вопрос, зарегистрируйтесь как работник или запросите предложение по подбору. Мы отвечаем на английском, урду и русском.',
+      'contact.wa': 'WhatsApp',
+      'contact.email': 'Email',
+      'contact.office': 'Офис',
+      'contact.btn': 'Открыть страницу контактов',
+      'contact.register': 'Зарегистрироваться как работник',
+
+      'detail.kicker': 'Информация для соискателя · KYRGYZ WORK',
+      'detail.meta.type': 'По проекту',
+      'detail.meta.fee': 'Работник не платит за подбор',
+      'detail.overview': 'Обзор должности',
+      'detail.check': 'Чек-лист',
+      'detail.prep': 'Перед поездкой',
+      'detail.prep.title': 'Документы и следующие шаги',
+      'detail.prep.text': 'Подготовьте чёткое резюме, копии паспорта только по запросу, фото по профилю работы и контакты. Мы скажем, какие документы нужны именно для этой роли.',
+      'detail.calc': 'Проверить расходы на визу',
+
+      'role.construction.title': 'Строительные рабочие',
+      'role.construction.lead': 'Смотрите возможности в строительстве и на объектах Кыргызстана. Расскажите о навыках и опыте, чтобы мы проверили актуальный запрос работодателя.',
+      'role.construction.apply': 'Заявка: строительные рабочие',
+      'role.painters.title': 'Малярные работы',
+      'role.painters.lead': 'Для маляров с опытом внутренних и наружных работ, включая подготовку поверхности, грунтовку и отделку. Мы заранее подтверждаем объём и условия оплаты.',
+      'role.painters.apply': 'Заявка: малярные работы',
+      'role.sewing.title': 'Швеи-мотористки',
+      'role.sewing.lead': 'Для операторов швейных машин и работников garment-производства, заинтересованных в фабричных и текстильных ролях. Чётко опишите опыт, тип изделий и навыки.',
+      'role.sewing.apply': 'Заявка: швеи-мотористки',
+
+      'related.kicker': 'Продолжите знакомство',
+      'related.title': 'Другие направления',
+      'related.construction': 'Строительство',
+      'related.finishing': 'Отделка',
+      'related.garments': 'Швейное производство',
+      'related.all': 'Все роли',
+      'related.jobs': 'Найти работу',
+
+      'footer.tagline': 'Независимый подбор персонала и поддержка, оплачиваемые работодателем. Мы соединяем людей и возможности на понятных письменных условиях.',
+      'footer.worker': 'Для соискателей',
+      'footer.employer': 'Работодателям',
+      'footer.company': 'Компания',
+      'footer.disclaimer': 'Независимая служба подбора. Не государственный орган.',
+      'footer.verify': 'Проверяйте все условия до согласия.'
+    }
+  };
+
+  var lists = {
+    construction: {
+      en: ['General construction labour and site helpers', 'Concrete work and formwork assistance', 'Loading, carrying and material handling', 'Basic site cleaning and support', 'Skilled trades where an employer requests them'],
+      ur: ['عام تعمیراتی مزدوری اور سائٹ ہیلپر', 'کنکریٹ اور فارم ورک میں معاونت', 'سامان اٹھانا، منتقل کرنا اور میٹریل ہینڈلنگ', 'سائٹ کی صفائی اور معاون کام', 'ماہر کاریگر، اگر آجر کو ضرورت ہو'],
+      ru: ['Общие строительные и подсобные работы', 'Помощь при бетонных и опалубочных работах', 'Погрузка, переноска и работа с материалами', 'Уборка и помощь на строительной площадке', 'Квалифицированные специальности по запросу работодателя']
+    },
+    painters: {
+      en: ['Interior wall and ceiling painting', 'Exterior painting and protective coatings', 'Surface preparation, sanding and priming', 'Putty, patching and finishing', 'Team-based painting projects'],
+      ur: ['دیواروں اور چھتوں کی اندرونی پینٹنگ', 'بیرونی پینٹنگ اور حفاظتی کوٹنگز', 'سطح کی تیاری، سینڈنگ اور پرائمنگ', 'پٹی، مرمت اور فنشنگ', 'ٹیم پر مبنی پینٹنگ منصوبے'],
+      ru: ['Внутренняя покраска стен и потолков', 'Наружная покраска и защитные покрытия', 'Подготовка поверхности, шлифовка и грунтовка', 'Шпатлёвка, ремонт и отделка', 'Командные малярные проекты']
+    },
+    sewing: {
+      en: ['Industrial sewing-machine operation', 'Garment assembly and stitching', 'Overlock and coverstitch operation, if experienced', 'Quality checking and finishing', 'Cutting-room or textile support roles when requested'],
+      ur: ['صنعتی سلائی مشین کا آپریشن', 'کپڑوں کی تیاری اور سلائی', 'اوورلاک اور کورسٹچ، اگر تجربہ ہو', 'معیار جانچ اور فنشنگ', 'کٹنگ روم یا ٹیکسٹائل معاونت، درخواست پر'],
+      ru: ['Работа на промышленной швейной машине', 'Сборка и шитьё одежды', 'Оверлок и плоскошовная машина при наличии опыта', 'Проверка качества и отделка', 'Помощь в раскройном цехе или на текстильном участке по запросу']
+    }
+  };
+
+  function getLang() {
+    var lang = 'en';
+    try { lang = localStorage.getItem('kw-language') || 'en'; } catch (e) {}
+    return strings[lang] ? lang : 'en';
+  }
+
+  var lang = getLang();
+
+  function render() {
+    var dict = strings[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ur' ? 'rtl' : 'ltr';
+    if (document.body) document.body.dir = lang === 'ur' ? 'rtl' : 'ltr';
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-st]'), function (el) {
+      var value = dict[el.getAttribute('data-st')];
+      if (value === undefined) value = strings.en[el.getAttribute('data-st')];
+      if (value !== undefined) el.textContent = value;
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-st-list]'), function (ul) {
+      var name = ul.getAttribute('data-st-list');
+      var items = lists[name] && (lists[name][lang] || lists[name].en);
+      if (!items) return;
+      ul.textContent = '';
+      items.forEach(function (text) {
+        var li = document.createElement('li');
+        li.textContent = text;
+        ul.appendChild(li);
+      });
+    });
+  }
+
+  render();
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (button) {
+    button.addEventListener('click', function () {
+      window.setTimeout(function () { lang = getLang(); render(); }, 0);
+    });
+  });
+
+  /* Scroll state and progress */
+  var header = document.querySelector('.st-header');
+  var bar = document.querySelector('.st-progress span');
+  var ticking = false;
+
+  function updateScroll() {
+    if (header) header.classList.toggle('st-scrolled', window.pageYOffset > 12);
+    if (bar) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = max > 0 ? Math.min(100, Math.max(0, (window.pageYOffset / max) * 100)) : 0;
+      bar.style.width = pct + '%';
+    }
+    ticking = false;
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateScroll);
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  updateScroll();
+
+  /* Mobile navigation backdrop */
+  var nav = document.querySelector('.navlinks');
+  var menu = document.querySelector('.menu');
+  if (nav && menu) {
+    var backdrop = document.createElement('button');
+    backdrop.type = 'button';
+    backdrop.className = 'st-nav-backdrop';
+    backdrop.setAttribute('aria-label', 'Close navigation');
+    document.body.appendChild(backdrop);
+
+    function closeNav() {
+      nav.classList.remove('open');
+      backdrop.classList.remove('show');
+      menu.setAttribute('aria-expanded', 'false');
+      menu.setAttribute('aria-label', 'Open menu');
+    }
+    function syncNav() {
+      var open = nav.classList.contains('open');
+      backdrop.classList.toggle('show', open);
+      menu.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    menu.addEventListener('click', function () { window.setTimeout(syncNav, 0); });
+    backdrop.addEventListener('click', closeNav);
+    nav.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('a')) closeNav();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeNav();
+    });
+  }
+
+  /* Reveal on scroll */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.st-reveal'));
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { observer.observe(el); });
+  }
+
+  /* Job category filter */
+  var filters = Array.prototype.slice.call(document.querySelectorAll('[data-st-filter]'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('[data-st-category]'));
+  if (filters.length && cards.length) {
+    filters.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var value = button.getAttribute('data-st-filter');
+        filters.forEach(function (b) { b.classList.toggle('active', b === button); });
+        cards.forEach(function (card) {
+          card.hidden = value !== 'all' && card.getAttribute('data-st-category') !== value;
+        });
+      });
+    });
+  }
+})();
