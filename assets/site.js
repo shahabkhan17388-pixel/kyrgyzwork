@@ -27,12 +27,6 @@ document.addEventListener('click',function(event){
   if(anchor)trackWhatsApp('whatsapp_link',anchor.href);
   else if(button)trackWhatsApp('whatsapp_button','https://wa.me/'+PHONE);
 },true);
-document.addEventListener('submit',function(event){
-  const form=event.target;
-  if(form instanceof HTMLFormElement&&form.matches('[data-whatsapp-form]')){
-    trackWhatsApp('whatsapp_form','https://wa.me/'+PHONE);
-  }
-},true);
 const gaScript=document.createElement('script');
 gaScript.async=true;
 gaScript.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;
@@ -59,7 +53,25 @@ const menu=qs('.menu');if(menu){
  document.addEventListener('click',e=>{if(nav?.classList.contains('open')&&!nav.contains(e.target)&&!menu.contains(e.target))closeMenu()});
 }
 qsa('[data-wa]').forEach(b=>b.addEventListener('click',()=>{location.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(b.dataset.wa||'Hello KYRGYZ WORK')}));
-qsa('[data-whatsapp-form]').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const data=new FormData(form),lines=[form.dataset.title||'KYRGYZ WORK enquiry'];for(const [k,v] of data.entries()){const value=String(v).trim();if(value)lines.push(k+': '+value)}location.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(lines.join('\n'))}));
+qsa('[data-whatsapp-form]').forEach(form=>form.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!form.reportValidity())return;
+ const data=new FormData(form),lines=[form.dataset.title||'KYRGYZ WORK enquiry'];
+ for(const [k,v] of data.entries()){const value=String(v).trim();if(value)lines.push(k+': '+value)}
+ const destination='https://wa.me/'+PHONE+'?text='+encodeURIComponent(lines.join('\\n'));
+ const title=(form.dataset.title||'').toLowerCase();
+ const leadType=title.includes('employer')?'employer_enquiry':'worker_registration';
+ const eventName=leadType==='employer_enquiry'?'employer_enquiry_submit':'worker_registration_submit';
+ trackWhatsApp('whatsapp_form',destination);
+ let redirected=false;
+ const goToWhatsApp=()=>{if(redirected)return;redirected=true;window.location.href=destination};
+ if(typeof window.gtag==='function'){
+   const params={lead_type:leadType,form_name:form.dataset.title||'KYRGYZ WORK enquiry',page_location:window.location.href,transport_type:'beacon',event_callback:goToWhatsApp,event_timeout:1500};
+   window.gtag('event','generate_lead',params);
+   window.gtag('event',eventName,{lead_type:leadType,form_name:form.dataset.title||'KYRGYZ WORK enquiry',page_location:window.location.href,transport_type:'beacon'});
+   window.setTimeout(goToWhatsApp,1800);
+ }else goToWhatsApp();
+}));
 const calc=qs('#visaCalc');
 if(calc){
  const date=qs('#expiryDate',calc),err=qs('#calcError',calc),front=qs('#calcFront',calc),out=qs('#calcOutput',calc),back=qs('#backCalc',calc),wa=qs('#applyExit',calc);
