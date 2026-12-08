@@ -6,6 +6,33 @@ window.dataLayer=window.dataLayer||[];
 window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
 window.gtag('js',new Date());
 window.gtag('config',GA_ID);
+// Track WhatsApp contact actions across pages using the shared site script.
+function trackWhatsApp(action,link){
+  if(typeof window.gtag!=='function')return;
+  window.gtag('event','whatsapp_click',{
+    contact_method:'WhatsApp',
+    interaction_type:action,
+    link_url:link||'https://wa.me/'+PHONE,
+    link_text:document.title,
+    page_location:window.location.href,
+    page_title:document.title,
+    transport_type:'beacon'
+  });
+}
+document.addEventListener('click',function(event){
+  const target=event.target instanceof Element?event.target:null;
+  if(!target)return;
+  const anchor=target.closest('a[href*="wa.me/"]');
+  const button=target.closest('[data-wa]');
+  if(anchor)trackWhatsApp('whatsapp_link',anchor.href);
+  else if(button)trackWhatsApp('whatsapp_button','https://wa.me/'+PHONE);
+},true);
+document.addEventListener('submit',function(event){
+  const form=event.target;
+  if(form instanceof HTMLFormElement&&form.matches('[data-whatsapp-form]')){
+    trackWhatsApp('whatsapp_form','https://wa.me/'+PHONE);
+  }
+},true);
 const gaScript=document.createElement('script');
 gaScript.async=true;
 gaScript.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;
