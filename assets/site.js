@@ -1,5 +1,15 @@
 (()=>{
 'use strict';
+// Google Analytics 4 — KYRGYZ WORK
+const GA_ID='G-G3L2J73322';
+window.dataLayer=window.dataLayer||[];
+window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+window.gtag('js',new Date());
+window.gtag('config',GA_ID);
+const gaScript=document.createElement('script');
+gaScript.async=true;
+gaScript.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;
+document.head.appendChild(gaScript);
 const qs=(s,r=document)=>r.querySelector(s),qsa=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const PHONE='996555746401';
 const labels={
