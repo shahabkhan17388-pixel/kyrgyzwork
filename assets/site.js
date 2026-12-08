@@ -66,9 +66,9 @@ qsa('[data-whatsapp-form]').forEach(form=>form.addEventListener('submit',e=>{
  let redirected=false;
  const goToWhatsApp=()=>{if(redirected)return;redirected=true;window.location.href=destination};
  if(typeof window.gtag==='function'){
-   const params={lead_type:leadType,form_name:form.dataset.title||'KYRGYZ WORK enquiry',page_location:window.location.href,transport_type:'beacon',event_callback:goToWhatsApp,event_timeout:1500};
+   const params={lead_type:leadType,form_name:form.dataset.title||'KYRGYZ WORK enquiry',page_location:window.location.href,transport_type:'beacon'};
    window.gtag('event','generate_lead',params);
-   window.gtag('event',eventName,{lead_type:leadType,form_name:form.dataset.title||'KYRGYZ WORK enquiry',page_location:window.location.href,transport_type:'beacon'});
+   window.gtag('event',eventName,{...params,event_callback:goToWhatsApp,event_timeout:1500});
    window.setTimeout(goToWhatsApp,1800);
  }else goToWhatsApp();
 }));
