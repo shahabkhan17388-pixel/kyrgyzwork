@@ -713,7 +713,7 @@
 
   /* Mobile navigation backdrop */
   var nav = document.querySelector('.navlinks');
-  var menu = document.querySelector('.menu');
+  var menu = document.querySelector('.st-menu');
   if (nav && menu) {
     var backdrop = document.createElement('button');
     backdrop.type = 'button';
