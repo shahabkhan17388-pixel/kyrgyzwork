@@ -135,7 +135,7 @@ li{list-style:none}
 .st-menu[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 .st-nav-backdrop{
-  position:fixed;inset:0;z-index:69;border:0;padding:0;
+  position:fixed;inset:0;z-index:60;border:0;padding:0;
   background:rgba(2,10,20,.62);backdrop-filter:blur(4px);
   opacity:0;pointer-events:none;transition:opacity .25s ease;
 }
@@ -545,7 +545,7 @@ html[dir="rtl"] .st-job-card:hover .st-job-card__link span:last-child{transform:
   .st-nav .navlinks.open{opacity:1;transform:none;pointer-events:auto;visibility:visible}
   .st-nav .navlinks{visibility:hidden}
   .st-nav .navlinks.open{visibility:visible}
-  .st-nav .st-menu{position:relative;z-index:72;touch-action:manipulation;cursor:pointer}
+  .st-nav .st-menu{position:relative;z-index:72;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .st-nav .navlinks a{display:block;width:100%;min-height:48px;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.09);font-size:15px;color:#fff;touch-action:manipulation}
   .st-nav .navlinks a::after{display:none}
   .st-hero__grid,.st-jobhero__grid,.st-detail-hero__grid{grid-template-columns:1fr}
@@ -961,3 +961,6 @@ html[lang="ur"] .st-doc .locale-ru{display:none}
   .kw-filter,.kw-calc-tab{flex:0 0 auto}
   .kw-inline-tool{padding:18px;gap:12px}
 }
+
+/* Mobile menu: keep the opened panel above its dimming backdrop and prevent background scrolling. */
+@media (max-width:1100px){body.st-nav-open{overflow:hidden}.st-nav .navlinks.open{z-index:66}.st-nav-backdrop{z-index:60}}
