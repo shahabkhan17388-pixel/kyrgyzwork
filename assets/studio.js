@@ -723,6 +723,7 @@
 
     function closeNav() {
       nav.classList.remove('open');
+      document.body.classList.remove('st-nav-open');
       backdrop.classList.remove('show');
       menu.setAttribute('aria-expanded', 'false');
       menu.setAttribute('aria-label', 'Open menu');
@@ -733,7 +734,18 @@
       menu.setAttribute('aria-expanded', String(open));
       menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     }
-    menu.addEventListener('click', function () { window.setTimeout(syncNav, 0); });
+    menu.addEventListener('click', function (event) {
+      event.preventDefault();
+      var willOpen = !nav.classList.contains('open');
+      if (willOpen) {
+        nav.classList.add('open');
+        document.body.classList.add('st-nav-open');
+      } else {
+        nav.classList.remove('open');
+        document.body.classList.remove('st-nav-open');
+      }
+      syncNav();
+    });
     backdrop.addEventListener('click', closeNav);
     nav.addEventListener('click', function (e) {
       if (e.target && e.target.closest && e.target.closest('a')) closeNav();
