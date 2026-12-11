@@ -542,7 +542,7 @@ html[dir="rtl"] .st-job-card:hover .st-job-card__link span:last-child{transform:
     box-shadow:0 28px 50px rgba(0,0,0,.34);
     opacity:0;transform:translateY(-12px);pointer-events:none;transition:opacity .25s ease,transform .25s var(--st-ease);
   }
-  .st-nav .navlinks.open{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+  .st-nav .navlinks.open{display:flex!important;opacity:1;transform:none;pointer-events:auto;visibility:visible}
   .st-nav .navlinks{visibility:hidden}
   .st-nav .navlinks.open{visibility:visible}
   .st-nav .st-menu{position:relative;z-index:72;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
