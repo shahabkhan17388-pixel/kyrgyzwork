@@ -154,3 +154,71 @@ html[dir=rtl] .floatwa{right:auto!important;left:22px!important}
  .floatwa{width:54px!important;height:54px!important;right:14px!important;bottom:14px!important}
  html[dir=rtl] .floatwa{right:auto!important;left:14px!important}
 }
+
+/* Homepage-specific responsive composition */
+.kw-modern-home .kw-hero .st-hero__grid{grid-template-columns:minmax(0,1fr) minmax(380px,.92fr)!important}
+.kw-modern-home .kw-hero .st-hero__copy{max-width:650px}
+.kw-modern-home .kw-hero .st-hero__copy h1 span{display:block;color:#fff}
+.kw-modern-home .kw-hero .st-hero__copy h1 em{display:block;color:var(--kw-gold)}
+.kw-modern-home .kw-hero .st-visual{display:flex;flex-direction:column;gap:20px;align-items:stretch}
+.kw-modern-home .kw-hero .st-pass{width:100%!important;max-width:560px!important}
+.kw-hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--kw-line);border-radius:14px;background:rgba(7,19,38,.88);overflow:hidden}
+.kw-hero-stats>div{padding:13px 12px;display:flex;align-items:center;gap:9px;border-right:1px solid var(--kw-line)}
+.kw-hero-stats>div:last-child{border-right:0}
+.kw-hero-stats strong{font:600 22px var(--kw-serif);color:var(--kw-gold)}
+.kw-hero-stats span{font-size:11px;line-height:1.35;color:#E4EAF3}
+.kw-text-link{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:650;font-size:14px;padding:10px 4px}
+.kw-text-link:hover{color:var(--kw-gold)}
+.kw-section-row{display:flex;justify-content:space-between;align-items:end;gap:24px}
+.kw-sector-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kw-sector-grid a{min-height:145px;padding:22px;border-radius:16px;background:var(--kw-navy-2);border:1px solid var(--kw-line);display:flex;flex-direction:column;gap:8px}
+.kw-sector-grid a:hover{border-color:var(--kw-gold);transform:translateY(-2px)}
+.kw-sector-grid a>span{font-size:25px;color:var(--kw-gold)}
+.kw-sector-grid strong{font-size:16px;color:#fff}
+.kw-sector-grid small{font-size:12px;color:var(--kw-muted)}
+.kw-visa{background:#08172E!important}
+.kw-visa-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.kw-visa-grid h2{font-size:clamp(34px,4vw,48px)!important}
+.kw-visa-links{border:1px solid var(--kw-line);border-radius:18px;overflow:hidden;background:var(--kw-navy-2)}
+.kw-visa-links a{display:grid;grid-template-columns:42px 1fr 26px;align-items:center;gap:8px;padding:17px 20px;border-bottom:1px solid var(--kw-line)}
+.kw-visa-links a:last-child{border-bottom:0}
+.kw-visa-links a:hover{background:#18345F}
+.kw-visa-links a>span{color:var(--kw-gold);font:600 18px var(--kw-serif)}
+.kw-visa-links strong{color:#fff;font-size:15px}
+.kw-visa-links small{grid-column:2;color:var(--kw-muted);font-size:12px}
+.kw-visa-links b{grid-column:3;grid-row:1/3;color:var(--kw-gold)}
+.kw-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kw-steps article{padding:22px;border:1px solid var(--kw-line);border-radius:16px;background:var(--kw-navy-2)}
+.kw-steps article>span{font:600 22px var(--kw-serif);color:var(--kw-gold)}
+.kw-steps h3{font:600 17px var(--kw-sans)!important;color:#fff;margin:16px 0 8px}
+.kw-steps p{font-size:13px;margin:0;color:var(--kw-muted)}
+.kw-photo-card{min-height:310px;border-radius:22px;overflow:hidden;display:flex;align-items:center;padding:clamp(24px,5vw,54px);background:linear-gradient(90deg,rgba(11,26,51,.96),rgba(11,26,51,.66) 52%,rgba(11,26,51,.10)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Bishkek-kyrgyzstan-alatoo-square.jpg?width=1800') center 50%/cover no-repeat;border:1px solid var(--kw-line)}
+.kw-photo-card>div{max-width:540px}
+.kw-photo-card h2{font-size:clamp(32px,4vw,46px)!important}
+.kw-photo-credit{font-size:10px;color:#8797AE!important;margin:8px 0 0}
+.kw-contact .st-contact-card{max-width:none}
+.kw-modern-home .st-faq{padding:0 22px}
+.kw-modern-home .st-faq details{padding:18px 0}
+@media(max-width:1100px){
+ .kw-modern-home .kw-hero .st-hero__grid{grid-template-columns:1fr!important}
+ .kw-modern-home .kw-hero .st-hero__copy{max-width:760px}
+ .kw-modern-home .kw-hero .st-visual{max-width:760px}
+ .kw-visa-grid{grid-template-columns:1fr;gap:28px}
+ .kw-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ .kw-modern-home .kw-hero{padding-top:42px!important}
+ .kw-modern-home .kw-hero:before{height:520px!important;background-position:60% center!important}
+ .kw-hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kw-hero-stats>div{border-bottom:1px solid var(--kw-line)}
+ .kw-hero-stats>div:nth-child(2){border-right:0}
+ .kw-hero-stats>div:nth-child(3),.kw-hero-stats>div:nth-child(4){border-bottom:0}
+ .kw-section-row{display:block}
+ .kw-section-row>.kw-text-link{margin-top:8px}
+ .kw-sector-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kw-sector-grid a{min-height:132px;padding:16px}
+ .kw-steps{grid-template-columns:1fr}
+ .kw-photo-card{min-height:340px;background-position:58% center}
+ .kw-visa-links a{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
