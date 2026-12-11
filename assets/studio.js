@@ -155,6 +155,20 @@
       'detail.prep.text': 'Prepare a clear CV, passport copies only when requested, photos of relevant work and contact details. We will tell you exactly which documents are needed for the specific role.',
       'detail.calc': 'Check visa costs',
 
+      'role.welding.title': 'Welders & Steel Fabricators',
+      'role.welding.lead': 'For experienced welders, metal fabricators and steel-assembly workers interested in projects or workshop roles in Kyrgyzstan. Tell us which welding processes, materials and fabrication tasks you have actually performed.',
+      'role.welding.apply': 'Apply for welders and steel fabricators',
+      'role.welding.prep': 'Describe your welding processes, materials, thickness ranges, certifications (if any), years of experience and examples of completed work. Do not claim a certification you do not hold.',
+      'role.tailoring.title': 'Tailors & Garment Workers',
+      'role.tailoring.lead': 'For tailors, master tailors, garment workers and sewing specialists interested in workshop or factory opportunities in Kyrgyzstan. Tell us whether you work in custom tailoring, alterations, cutting or production sewing.',
+      'role.tailoring.apply': 'Apply for tailoring and garment work',
+      'role.tailoring.prep': 'Tell us which garments you make, whether you can cut patterns independently, the machines you use and whether you prefer custom tailoring or factory production.',
+      'role.masonry.title': 'Masons & Block Layers',
+      'role.masonry.lead': 'For experienced masons, bricklayers, block layers and construction finishers interested in work in Kyrgyzstan. Share the types of walls, materials and finishing tasks you have completed.',
+      'role.masonry.apply': 'Apply for masonry and block-laying work',
+      'role.masonry.prep': 'Describe the materials and block sizes you have worked with, the types of projects completed, your years of experience and whether you can work independently or lead a small team.',
+      'fees.title': 'Visa and cost clarity',
+      'fees.text': 'KYRGYZ WORK does not charge candidates a recruitment or placement fee. Government visa, permit and state charges, travel and optional third-party costs are separate. Confirm who is responsible for each cost in writing before paying or travelling; do not assume an employer will sponsor these expenses.',
       'role.construction.title': 'Construction workers',
       'role.construction.lead': 'Explore construction and site-support opportunities in Kyrgyzstan. Tell us your skills and experience so we can check whether a suitable employer has an active requirement.',
       'role.construction.apply': 'Apply for construction workers',
@@ -331,6 +345,20 @@
       'detail.prep.text': 'واضح CV تیار کریں، پاسپورٹ کی کاپیاں صرف درخواست پر، متعلقہ کام کی تصاویر اور رابطہ تفصیلات۔ ہم آپ کو بتائیں گے کہ مخصوص عہدے کے لیے کون سی دستاویزات درکار ہیں۔',
       'detail.calc': 'ویزا اخراجات دیکھیں',
 
+      'role.welding.title': 'ویلڈر اور اسٹیل فیبریکیٹر',
+      'role.welding.lead': 'کرغزستان میں کام کے خواہش مند تجربہ کار ویلڈرز، میٹل فیبریکیٹرز اور اسٹیل اسمبلی کارکنوں کے لیے۔ بتائیں کہ آپ نے کون سے ویلڈنگ طریقے، دھاتیں اور فیبریکیشن کے کام کیے ہیں۔',
+      'role.welding.apply': 'ویلڈرز اور اسٹیل فیبریکیٹرز کے لیے درخواست',
+      'role.welding.prep': 'اپنے ویلڈنگ طریقوں، دھاتوں، تجربے، سرٹیفکیٹس (اگر موجود ہوں) اور مکمل کیے گئے کام کی مثالیں بتائیں۔ ایسا سرٹیفکیٹ ظاہر نہ کریں جو آپ کے پاس نہیں ہے۔',
+      'role.tailoring.title': 'درزی اور گارمنٹس کارکن',
+      'role.tailoring.lead': 'درزیوں، ماسٹر ٹیلرز، گارمنٹس کارکنوں اور سلائی کے ماہرین کے لیے۔ بتائیں کہ آپ کسٹم ٹیلرنگ، آلٹریشن، کٹنگ یا فیکٹری سلائی کرتے ہیں۔',
+      'role.tailoring.apply': 'درزی اور گارمنٹس کے کام کے لیے درخواست',
+      'role.tailoring.prep': 'بتائیں کہ آپ کون سے کپڑے تیار کرتے ہیں، پیٹرن خود کاٹ سکتے ہیں یا نہیں، کون سی مشینیں استعمال کرتے ہیں اور کسٹم ٹیلرنگ یا فیکٹری پروڈکشن میں دلچسپی رکھتے ہیں۔',
+      'role.masonry.title': 'مستری اور بلاک لگانے والے',
+      'role.masonry.lead': 'کرغزستان میں کام کے خواہش مند تجربہ کار مستریوں، اینٹ اور بلاک لگانے والوں کے لیے۔ دیواروں، مواد اور فنشنگ کے کام کی تفصیل بتائیں۔',
+      'role.masonry.apply': 'مستری اور بلاک لیئر کے کام کے لیے درخواست',
+      'role.masonry.prep': 'بتائیں کہ آپ نے کون سے بلاکس اور مواد استعمال کیے، کس قسم کے منصوبوں پر کام کیا، آپ کا تجربہ کتنا ہے اور کیا آپ اکیلے یا ٹیم کی قیادت میں کام کر سکتے ہیں۔',
+      'fees.title': 'ویزا اور اخراجات کی وضاحت',
+      'fees.text': 'KYRGYZ WORK امیدواروں سے بھرتی یا پلیسمنٹ فیس نہیں لیتا۔ سرکاری ویزا، پرمٹ اور ریاستی فیس، سفر اور اختیاری تیسرے فریق کے اخراجات الگ ہیں۔ ادائیگی یا سفر سے پہلے تحریری طور پر تصدیق کریں کہ ہر خرچ کون ادا کرے گا؛ یہ فرض نہ کریں کہ آجر یہ اخراجات برداشت کرے گا۔',
       'role.construction.title': 'تعمیراتی کارکن',
       'role.construction.lead': 'کرغزستان میں تعمیراتی اور سائٹ معاونت کے مواقع دیکھیں۔ اپنی مہارت اور تجربہ بتائیں تاکہ ہم چیک کر سکیں کہ آجر کے پاس موجودہ ضرورت ہے یا نہیں۔',
       'role.construction.apply': 'تعمیراتی کارکنوں کے لیے درخواست',
@@ -507,6 +535,20 @@
       'detail.prep.text': 'Подготовьте чёткое резюме, копии паспорта только по запросу, фото по профилю работы и контакты. Мы скажем, какие документы нужны именно для этой роли.',
       'detail.calc': 'Проверить расходы на визу',
 
+      'role.welding.title': 'Сварщики и специалисты по металлоконструкциям',
+      'role.welding.lead': 'Для опытных сварщиков, специалистов по металлообработке и сборке стальных конструкций, рассматривающих работу в Кыргызстане. Укажите процессы сварки, материалы и виды работ, с которыми вы действительно работали.',
+      'role.welding.apply': 'Заявка для сварщиков и специалистов по металлоконструкциям',
+      'role.welding.prep': 'Опишите используемые процессы сварки, материалы, опыт, сертификаты (если есть) и примеры выполненных работ. Не указывайте сертификаты, которых у вас нет.',
+      'role.tailoring.title': 'Портные и работники швейного производства',
+      'role.tailoring.lead': 'Для портных, мастеров-портных и работников швейного производства. Укажите опыт индивидуального пошива, ремонта одежды, раскроя или промышленного шитья.',
+      'role.tailoring.apply': 'Заявка на работу портным или в швейном производстве',
+      'role.tailoring.prep': 'Расскажите, какие изделия вы шьёте, умеете ли самостоятельно строить и кроить выкройки, какими машинами пользуетесь и какой формат работы предпочитаете.',
+      'role.masonry.title': 'Каменщики и укладчики блоков',
+      'role.masonry.lead': 'Для опытных каменщиков, кирпичников и укладчиков строительных блоков, рассматривающих работу в Кыргызстане. Опишите виды кладки, материалы и отделочные работы.',
+      'role.masonry.apply': 'Заявка для каменщиков и укладчиков блоков',
+      'role.masonry.prep': 'Укажите, с какими материалами и размерами блоков вы работали, какие объекты выполняли, ваш стаж и можете ли вы работать самостоятельно или руководить небольшой бригадой.',
+      'fees.title': 'Визы и расходы: важная информация',
+      'fees.text': 'KYRGYZ WORK не взимает с кандидатов плату за подбор или трудоустройство. Государственные визовые сборы, разрешения, поездка и дополнительные услуги оплачиваются отдельно. До оплаты или поездки письменно уточните, кто несёт каждый расход; не предполагайте, что работодатель оплатит эти расходы.',
       'role.construction.title': 'Строительные рабочие',
       'role.construction.lead': 'Смотрите возможности в строительстве и на объектах Кыргызстана. Расскажите о навыках и опыте, чтобы мы проверили актуальный запрос работодателя.',
       'role.construction.apply': 'Заявка: строительные рабочие',
@@ -535,6 +577,21 @@
   };
 
   var lists = {
+    welding: {
+      en: ['Arc / stick welding and metal joining, where requested', 'MIG or TIG welding experience, if applicable', 'Steel fabrication, cutting, measuring and fit-up', 'Structural and workshop metal assembly', 'Reading basic fabrication drawings and quality checks'],
+      ur: ['آرک / اسٹک ویلڈنگ اور دھات جوڑنے کا کام، ضرورت کے مطابق', 'MIG یا TIG ویلڈنگ کا تجربہ، اگر موجود ہو', 'اسٹیل فیبریکیشن، کٹنگ، پیمائش اور فٹنگ', 'ساختی اور ورکشاپ میٹل اسمبلی', 'بنیادی ڈرائنگ پڑھنا اور معیار کی جانچ'],
+      ru: ['Дуговая сварка и соединение металла по запросу', 'Опыт MIG или TIG, если имеется', 'Изготовление металлоконструкций, резка, измерение и подгонка', 'Сборка конструкций и работа в мастерской', 'Чтение простых чертежей и контроль качества']
+    },
+    tailoring: {
+      en: ["Men's and women's garment tailoring", 'Pattern cutting, measuring and garment fitting', 'Alterations, repairs and finishing', 'Industrial sewing and garment assembly', 'Workshop supervision or master-tailor experience'],
+      ur: ['مردانہ اور زنانہ کپڑوں کی سلائی', 'پیٹرن کٹنگ، پیمائش اور فٹنگ', 'آلٹریشن، مرمت اور فنشنگ', 'صنعتی سلائی اور گارمنٹ اسمبلی', 'ورکشاپ نگرانی یا ماسٹر ٹیلر کا تجربہ'],
+      ru: ['Пошив мужской и женской одежды', 'Раскрой, снятие мерок и примерка', 'Подгонка, ремонт и отделка', 'Промышленное шитьё и сборка одежды', 'Опыт мастера-портного или руководителя мастерской']
+    },
+    masonry: {
+      en: ['Concrete-block and brick wall laying', 'Setting out, levelling and checking courses', 'Mortar mixing and joint finishing', 'Plastering and basic masonry repairs', 'Reading site instructions and working to measurements'],
+      ur: ['کنکریٹ بلاک اور اینٹوں کی دیوار بنانا', 'لائن، لیول اور قطاروں کی پیمائش', 'مسالہ تیار کرنا اور جوڑوں کی فنشنگ', 'پلستر اور مستری کے بنیادی مرمتی کام', 'سائٹ ہدایات اور پیمائش کے مطابق کام'],
+      ru: ['Кладка стен из бетонных блоков и кирпича', 'Разметка, выравнивание и проверка рядов', 'Приготовление раствора и отделка швов', 'Штукатурка и базовый ремонт кладки', 'Работа по инструкциям и размерам на объекте']
+    },
     construction: {
       en: ['General construction labour and site helpers', 'Concrete work and formwork assistance', 'Loading, carrying and material handling', 'Basic site cleaning and support', 'Skilled trades where an employer requests them'],
       ur: ['عام تعمیراتی مزدوری اور سائٹ ہیلپر', 'کنکریٹ اور فارم ورک میں معاونت', 'سامان اٹھانا، منتقل کرنا اور میٹریل ہینڈلنگ', 'سائٹ کی صفائی اور معاون کام', 'ماہر کاریگر، اگر آجر کو ضرورت ہو'],
