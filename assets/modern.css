@@ -222,3 +222,36 @@ html[dir=rtl] .floatwa{right:auto!important;left:22px!important}
  .kw-visa-links a{padding:14px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Editorial SEO pages and utility pages share the same dark platform shell */
+.kw-hero,.st-pagehero{background:var(--kw-navy)!important;color:var(--kw-white)!important;padding:68px 0 42px!important;position:relative;overflow:hidden}
+.kw-hero:before,.st-pagehero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,26,51,.98),rgba(11,26,51,.82) 58%,rgba(11,26,51,.55)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Bishkek-kyrgyzstan-alatoo-square.jpg?width=1600') center/cover no-repeat;opacity:.55}
+.kw-wrap,.st-pagehero .st-container{position:relative;z-index:1;width:min(1080px,calc(100% - 48px));margin-inline:auto}
+.kw-hero h1,.st-pagehero h1{font:500 clamp(36px,5vw,58px)/1.12 var(--kw-serif)!important;color:#fff!important;max-width:900px}
+.kw-hero p,.st-pagehero .st-lead{color:var(--kw-muted)!important;font-size:17px!important;max-width:780px}
+.kw-kicker{color:var(--kw-gold)!important;font-size:12px!important;letter-spacing:.08em!important;font-weight:700!important;text-transform:uppercase}
+.kw-meta{color:#9EADC3!important;font-size:12px!important}
+.kw-section{background:var(--kw-navy)!important;color:var(--kw-white)!important;padding:46px 0 76px!important}
+.kw-article{background:var(--kw-navy-2)!important;border:1px solid var(--kw-line)!important;border-radius:18px!important;padding:clamp(22px,4vw,42px)!important;color:#EAF0F8!important;box-shadow:none!important;line-height:1.8!important}
+.kw-article p,.kw-article li{color:#D6DFEC!important}
+.kw-article h2,.kw-article h3{color:#fff!important;font-family:var(--kw-serif)!important;margin-top:32px!important}
+.kw-article a{color:var(--kw-gold)!important;text-decoration:underline;text-underline-offset:3px}
+.kw-article strong{color:#fff!important}
+.kw-note,.kw-article blockquote{background:#0B1A33!important;border:1px solid var(--kw-gold)!important;border-radius:12px!important;color:#EAF0F8!important;padding:18px!important}
+.kw-faq{background:var(--kw-navy-2)!important;border:1px solid var(--kw-line)!important;border-radius:14px!important;padding:16px!important}
+.kw-faq summary{color:#fff!important;cursor:pointer;padding:10px}
+.kw-faq p{color:var(--kw-muted)!important}
+.kw-footer{background:#071326!important;border-top:1px solid var(--kw-line)!important;color:var(--kw-muted)!important;padding:38px 0!important}
+.kw-footer strong{color:#fff!important}
+.kw-footer p{color:var(--kw-muted)!important}
+.kw-footer__links{display:flex;flex-wrap:wrap;gap:12px 20px}
+.kw-footer__links a{color:var(--kw-gold)!important}
+.st-pagehero__meta{color:var(--kw-muted)!important}
+.st-pagehero__art,.st-hero-card{background:var(--kw-navy-2)!important;border:1px solid var(--kw-gold)!important;border-radius:18px!important;color:#fff!important}
+.st-hero-card strong{color:#fff!important}
+.st-hero-card p{color:var(--kw-muted)!important}
+.st-calc,.st-calculator,.calculator-card,.st-tool-card{background:var(--kw-navy-2)!important;color:#fff!important;border:1px solid var(--kw-line)!important;border-radius:18px!important}
+.st-calculator label,.st-calc label{color:#EAF0F8!important}
+.st-calculator input,.st-calculator select,.st-calculator textarea{background:#09172D!important;color:#fff!important;border:1px solid var(--kw-line)!important}
+@media(min-width:1101px){.st-nav .navlinks a:nth-child(n+8){display:none!important}}
+@media(max-width:1100px){.st-nav .navlinks a:nth-child(n+8){display:block!important}}
