@@ -24,6 +24,66 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EmploymentAgency","name":"KYRGYZ WORK","url":"https://kyrgyz.work/","email":"hello@kyrgyz.work","telephone":"+996555746401","address":{"@type":"PostalAddress","addressLocality":"Bishkek","addressCountry":"KG"},"areaServed":["KG","PK","IN","BD","NP"],"knowsLanguage":["en","ur","ru"],"description":"Independent, employer-funded recruitment and workforce support service. Workers do not pay KYRGYZ WORK placement fees."},{"@type":"WebSite","name":"KYRGYZ WORK","url":"https://kyrgyz.work/","inLanguage":["en","ur","ru"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do workers pay a placement fee to KYRGYZ WORK?","acceptedAnswer":{"@type":"Answer","text":"No. Our recruitment and placement service is employer-funded. Government charges, travel and optional third-party services are separate and must be explained before you commit."}},{"@type":"Question","name":"Can I check visa costs before applying?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open the free calculator to estimate a possible overstay protocol fine, exit-visa fee, visa conversion amount or payroll cost. Confirm all official amounts with the relevant authorities."}},{"@type":"Question","name":"How do I register as a worker?","acceptedAnswer":{"@type":"Answer","text":"Use the worker registration form to send your details to our team on WhatsApp. We will reply with the next steps and the documents needed for your specific role."}},{"@type":"Question","name":"How do employers request workers?","acceptedAnswer":{"@type":"Answer","text":"Use the employer request form or visit the For Employers page. Tell us the headcount, skills, worksite and timeline, and we will follow up with a clear proposal."}}]}]}</script>
 <link rel="stylesheet" href="/assets/studio.css?v=5">
 <link rel="stylesheet" href="/assets/modern.css?v=1">
+
+<style id="kw-employer-mobile-fix">
+/* Employer enquiry: restore readable contrast and prevent mobile form overflow. */
+#request .st-split__panel:first-child {
+  color: #10213b !important;
+  background: #fff !important;
+}
+#request .st-split__panel:first-child h2,
+#request .st-split__panel:first-child h3 {
+  color: #10213b !important;
+}
+#request .st-split__panel:first-child > .st-lead,
+#request .st-split__panel:first-child .st-lead {
+  color: #536478 !important;
+}
+#request .st-split__panel:first-child .st-kicker {
+  color: #a87922 !important;
+}
+#request .st-form,
+#request .st-form-grid,
+#request .st-field,
+#request .st-split__panel {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+#request .st-form {
+  width: 100% !important;
+}
+#request .st-form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#request .st-field input,
+#request .st-field select,
+#request .st-field textarea {
+  display: block;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+#request .st-field input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 54px;
+}
+#request .st-field.full,
+#request .st-form-section-title,
+#request .st-checkbox {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+@media (max-width: 760px) {
+  #request .st-split { grid-template-columns: minmax(0, 1fr) !important; }
+  #request .st-split__panel { padding: 22px !important; border-radius: 22px !important; }
+  #request .st-form-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  #request .st-field.full { grid-column: 1 !important; }
+  #request .st-form .st-btn { white-space: normal; min-height: 54px; padding: 12px 18px; }
+}
+</style>
+
 </head>
 <body class="st-body">
 <a class="st-skip" href="#main"><span data-st="skip">Skip to content</span></a>
