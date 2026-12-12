@@ -253,5 +253,5 @@ html[dir=rtl] .floatwa{right:auto!important;left:22px!important}
 .st-calc,.st-calculator,.calculator-card,.st-tool-card{background:var(--kw-navy-2)!important;color:#fff!important;border:1px solid var(--kw-line)!important;border-radius:18px!important}
 .st-calculator label,.st-calc label{color:#EAF0F8!important}
 .st-calculator input,.st-calculator select,.st-calculator textarea{background:#09172D!important;color:#fff!important;border:1px solid var(--kw-line)!important}
-@media(min-width:1101px){.st-nav .navlinks a:nth-child(n+8){display:none!important}}
-@media(max-width:1100px){.st-nav .navlinks a:nth-child(n+8){display:block!important}}
+
+@media(min-width:1101px){.st-nav .navlinks{display:flex!important;gap:clamp(10px,1.2vw,20px)!important}.st-nav .navlinks a{white-space:nowrap;font-size:12px!important}}
