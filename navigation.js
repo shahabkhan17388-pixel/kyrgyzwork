@@ -20,27 +20,37 @@ if(idx){
 all('.kwtop a,.kwfoot a,#navigator a').forEach(a=>{const p=a.pathname;if(labels[p]&&!a.querySelector('img'))a.textContent=tr(labels[p]);if(['/', '/calculator/','/guides/'].includes(p))a.href=root+p.slice(1);if(p==='/overview/')a.href='/overview'+root})
 all('.columns h3').forEach((el,j)=>el.textContent=tr(['Work|Работа|کام','Visas|Визы|ویزا','Explore|Полезное|معلومات','Kyrgyz Work|Kyrgyz Work|Kyrgyz Work'][j%4]))
 open.lastChild.textContent=tr('Menu|Меню|مینو')
-$('#navigator input').placeholder=tr('Search|Поиск|تلاش کریں')
+$('#navigator input[name=q]').placeholder=tr('Search|Поиск|تلاش کریں')
 }
 const fix=()=>all('[data-fallback-'+lang+']').forEach(e=>{e.hidden=false;e.classList.remove('hidden');e.lang='en';e.dir='ltr'})
 fix();window.addEventListener('load',fix)
 }
 all('.kwlinks a').forEach(a=>{if(path===a.pathname||path.startsWith(a.pathname)&&/blog|guides|jobs/.test(a.pathname))a.setAttribute('aria-current','page')})
+pane.querySelector('[name=lang]').value=lang
+if($('.legacy')||$('.directory')){
+ const titles=['For workers|Работникам|کارکنوں کے لیے', 'For employers|Работодателям|آجروں کے لیے', 'Visas & calculators|Визы и расчёты|ویزا اور کیلکولیٹر', 'Blog & guides|Блог и статьи|بلاگ اور رہنمائی', 'About & help|О нас и помощь|تعارف اور مدد']
+ pane.querySelectorAll('summary span').forEach((e,i)=>e.textContent=tr(titles[i]))
+}
+pane.querySelector('#closeNav').ariaLabel=tr('Close|Закрыть|بند کریں')
+pane.querySelector('form button').ariaLabel=pane.querySelector('[name=q]').ariaLabel=tr('Search|Поиск|تلاش')
+pane.querySelectorAll('details').forEach(row=>row.ontoggle=()=>{if(row.open)row.scrollIntoView({block:'nearest'})})
 const query=$('#pagequery')
 if(query){
 $('.directory h1').textContent=tr('All pages|Все страницы|تمام صفحات')
 query.placeholder=tr('Search jobs, visas, guides…|Поиск по сайту…|تلاش کریں…')
+const categories=['Jobs and registration|Работа и регистрация|ملازمت اور رجسٹریشن','Employers and services|Услуги работодателям|آجروں کے لیے خدمات','Visas, permits and calculators|Визы, разрешения и расчёты|ویزا، اجازت نامے اور حساب','Blog|Блог|بلاگ','Visa and employment library|Справочник по визам и работе|ویزا اور روزگار کی معلومات','Worker guides|Статьи для работников|کارکنوں کی رہنمائی','Работодателям|Работодателям|Работодателям','اردو|اردو|اردو','Company and support|Компания и помощь|کمپنی اور مدد']
+all('.directory .collection summary').forEach((e,i)=>e.textContent=tr(categories[i]))
 query.value=new URLSearchParams(location.search).get('q')||''
-const aliases=[['excavator','machinery','operator','экскаватор','مشین'],['packing','printing','پیکنگ','پرنٹنگ','упаковка','печать'],['overstay','fine','exit','جرمانہ','штраф'],['jobs','workers','работа','نوکری','کام'],['visa','виза','ویزا'],['calculator','калькулятор','حساب'],['mason','каменщик','مستری']]
+const aliases=[['excavator','machinery','экскаватор','مشین','ایکسکیویٹر'],['packing','پیکنگ','упаковка'],['printing','پرنٹنگ','печать','полиграфия'],['overstay','fine','exit','جرمانہ','штраф'],['jobs','workers','работа','نوکری','کام'],['visa','виза','ویزا'],['calculator','калькулятор','حساب'],['mason','каменщик','مستری']]
 function filter(){let count=0;const words=query.value.toLowerCase().trim().split(/\s+/)
 all('.directory .collection').forEach(group=>{
 let visible=0
 group.querySelectorAll('a').forEach(a=>{
-const body=(a.textContent+' '+a.pathname+' '+group.querySelector('h2').textContent).toLowerCase()
+const body=(a.textContent+' '+a.pathname+' '+group.querySelector('summary').textContent).toLowerCase()
 a.hidden=!words.every(w=>body.includes(w)||aliases.some(set=>set.includes(w)&&set.some(v=>body.includes(v))))
 if(!a.hidden)visible++
 })
-group.hidden=!visible;count+=visible
+group.querySelector('details').open=!!query.value.trim()&&!!visible;group.hidden=!visible;count+=visible
 })
 $('#matches').textContent=count?count+' '+tr('pages|страниц|صفحات'):tr('No matches. Try a shorter search.|Ничего не найдено. Сократите запрос.|کوئی نتیجہ نہیں۔ مختصر لفظ لکھیں۔')
 }
