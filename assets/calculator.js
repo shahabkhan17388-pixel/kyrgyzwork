@@ -60,7 +60,7 @@ const calcProtocol=()=>{
  set('protocol-total',info.days?fmt(info.amount):c.noFine);
  const next=protocolNextText(info,c,expiry);set('protocol-next',next);
  const msg=c.wa(dateValue(expiry),info.days,info.days?fmt(info.amount):c.noFine,next);
- const link=$('[data-out="protocol-wa"]');if(link)link.href='https://wa.me/996555746401?text='+encodeURIComponent(msg);
+ const button=$('[data-out="protocol-wa"]');if(button)button.dataset.wa=msg;
  result('protocol',true);
 };
 const exitFeeInfo=(expiry,now)=>{
@@ -97,7 +97,7 @@ const calcExit=()=>{
  else if(overdue&&fee.band===3&&fee.nextDate)nextText+=' '+c.extraYearNext+dateFmt(fee.nextDate)+'.';
  set('exit-next',nextText);
  const message=c.waExit(dateValue(expiry),overdue,overdue?fmt(fine.amount):c.noFine,overdue?fmt(fee.kgs)+' ('+usd(fee.usd)+')':c.noExit,fmt(total));
- const link=$('[data-out="exit-wa"]');if(link)link.href='https://wa.me/996555746401?text='+encodeURIComponent(message);
+ const button=$('[data-out="exit-wa"]');if(button)button.dataset.wa=message;
  result('exit',true);
 };
 const calcVisa=()=>{
