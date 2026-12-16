@@ -57,11 +57,11 @@ qsa('[data-whatsapp-form]').forEach(form=>form.addEventListener('submit',e=>{
  e.preventDefault();
  if(!form.reportValidity())return;
  const data=new FormData(form),lines=[form.dataset.title||'KYRGYZ WORK enquiry'];
- for(const [k,v] of data.entries()){const value=String(v).trim();if(value)lines.push(k+': '+value)}
+ for(const [k,v] of data.entries()){const value=String(v).trim();if(value&&value!=='Not specified')lines.push(k+': '+value)}
  const destination='https://wa.me/'+PHONE+'?text='+encodeURIComponent(lines.join('\n'));
  const title=(form.dataset.title||'').toLowerCase();
- const leadType=title.includes('employer')?'employer_enquiry':'worker_registration';
- const eventName=leadType==='employer_enquiry'?'employer_enquiry_submit':'worker_registration_submit';
+ const leadType=title.includes('employer')?'employer_enquiry':title.includes('contact')?'general_enquiry':'worker_registration';
+ const eventName=leadType+'_submit';
  trackWhatsApp('whatsapp_form');
  let redirected=false;
  const goToWhatsApp=()=>{if(redirected)return;redirected=true;window.location.href=destination};
