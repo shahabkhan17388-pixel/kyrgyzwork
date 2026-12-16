@@ -108,3 +108,56 @@ if(pathname==='/guides/' && (['#library','#guide-help','#kwBlogSearch','#kwBlogG
  const bottom=document.createElement('div');bottom.className='kw-footer-bottom';const copy=document.createElement('span');copy.textContent='© '+new Date().getFullYear()+' KYRGYZ WORK';
  const back=link('#kw-site-top',tr('Back to top|Наверх|اوپر جائیں'));back.append(svg('M12 19V5m-6 6 6-6 6 6'));bottom.append(copy,back);wrap.append(bottom);
 })();
+
+/* Reading layouts, accessible optional fields and small navigation fixes. */
+;(()=>{
+ const main=document.querySelector('#main');if(!main)return;
+ const path=location.pathname.replace(/index\.html$/,'');
+ const lang=['en','ru','ur'].includes(document.documentElement.lang)?document.documentElement.lang:'en';
+ const tr=s=>s.split('|')[['en','ru','ur'].indexOf(lang)];
+ const article=main.querySelector('article.kw-article,article.st-doc__article,article.paper');
+ const isIndex=/^\/(?:ru\/|ur\/)?guides\/$/.test(path);
+ if(article&&!isIndex&&article.querySelector('h2')){
+  main.classList.add('kw-reading');
+  const headings=Array.from(article.children).filter(e=>e.tagName==='H2');
+  const stop=e=>e.matches('h1,h2,.st-doc__disclaimer,.st-doc__sources,.st-doc__author,.st-doc__cta,.kw-related,.kw-meta,button.btn,a.btn,a.more');
+  for(const heading of headings){
+   const section=document.createElement('section');section.className='kw-read-section';
+   article.insertBefore(section,heading);section.append(heading);
+   while(section.nextElementSibling&&!stop(section.nextElementSibling))section.append(section.nextElementSibling);
+   const children=Array.from(section.children).slice(1);
+   const paragraphs=children.filter(e=>e.tagName==='P');
+   // Additional paragraphs remain expanded; readers can collapse them without losing text or references.
+   if(children.length>=2&&paragraphs.length===children.length&&paragraphs.slice(1).some(p=>p.textContent.trim().length>150)){
+    const details=document.createElement('details');details.className='kw-read-more';details.open=!/hire-|jobs-in-kyrgyzstan-from-pakistan|avoid-recruitment-scams/.test(path);
+    const summary=document.createElement('summary');summary.textContent=tr('Further details|Подробнее|مزید تفصیل');details.append(summary);
+    paragraphs.slice(1).forEach(p=>details.append(p));section.append(details);
+   }
+  }
+  for(const table of article.querySelectorAll('table')){
+   if(table.parentElement.classList.contains('kw-table-scroll'))continue;
+   const wrap=document.createElement('div');wrap.className='kw-table-scroll';wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',tr('Table — scroll horizontally if needed|Таблица — прокрутите при необходимости|جدول — ضرورت پر اسکرول کریں'));table.before(wrap);wrap.append(table);
+  }
+  if(!article.querySelector('.btn,.st-btn,.kw-cta')&&!main.querySelector('.st-doc__cta')){
+   const nav=document.createElement('div');nav.className='kw-read-next';
+   const employer=/hire-|quota-employers|rabochie-iz|rabotniki-iz|stoimost-naima|edinoe-razreshenie/.test(path);
+   const a=document.createElement('a');a.href=employer?'/employers/':'/worker-registration/';a.textContent=employer?tr('Request workers|Запросить работников|کارکنوں کی درخواست'):tr('Register for work|Анкета работника|کام کے لیے رجسٹریشن');
+   const b=document.createElement('a');b.href='/contact/';b.textContent=tr('Ask our team|Связаться с нами|ہم سے رابطہ کریں');nav.append(a,b);article.append(nav);
+  }
+ }
+ const form=document.querySelector('#employerRequest .st-form-grid');
+ if(form&&!form.querySelector('.kw-extra-fields')){
+  const fields=Array.from(form.children).filter(e=>e.classList.contains('st-field')&&!e.querySelector('[required]'));
+  if(fields.length){
+   const box=document.createElement('details');box.className='kw-extra-fields';const summary=document.createElement('summary');summary.textContent=tr('Additional details (optional)|Дополнительные сведения (необязательно)|اضافی معلومات (اختیاری)');
+   const grid=document.createElement('div');grid.className='st-form-grid';box.append(summary,grid);
+   const consent=form.querySelector('.st-checkbox');form.insertBefore(box,consent||null);fields.forEach(e=>grid.append(e));
+  }
+ }
+ const back=document.querySelector('.kw-footer-bottom a[href="#kw-site-top"]');
+ back?.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
+ const pane=document.querySelector('#navigator');
+ if(pane&&!pane.querySelector('a[href$="/partners/"]')){
+  const a=document.createElement('a');a.href=(lang==='en'?'/':'/'+lang+'/')+'partners/';a.textContent=tr('Agency partnerships|Партнёрство|شراکت داری');pane.querySelector('.navend')?.prepend(a);
+ }
+})();
