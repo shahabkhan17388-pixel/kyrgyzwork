@@ -81,17 +81,3 @@ if(pathname==='/' && ['#faq','#how-it-works','#visa-information','#pathways','#c
 if(pathname==='/guides/' && (['#library','#guide-help','#kwBlogSearch','#kwBlogGrid','#kwBlogSuggestions','#kwBlogEmpty'].includes(hash)||new URLSearchParams(search).has('q')))location.replace('/guides/library/'+search+hash)
 })()
 
-;(()=>{
- const footer=document.querySelector('.kwfoot'), anchor=footer?.querySelector('.kwcontact');
- if(!anchor||footer.querySelector('.kw-email-directory'))return;
- const lang=['en','ru','ur'].includes(document.documentElement.lang)?document.documentElement.lang:'en';
- const idx=['en','ru','ur'].indexOf(lang), tr=s=>s.split('|')[idx];
- const list=document.createElement('div');list.className='kw-email-directory';
- list.setAttribute('aria-label',tr('Department emails|Электронная почта отделов|شعبوں کی ای میل'));
- [['employers','Employer enquiries|Работодателям|آجروں کی درخواستیں'],['recruitment','Worker applications|Соискателям|ملازمت کی درخواستیں'],['partners','Business partnerships|Партнёрство|کاروباری شراکت داری']].forEach(([name,label])=>{
- const a=document.createElement('a'),small=document.createElement('small'),b=document.createElement('b');
- a.href='mailto:'+name+'@kyrgyz.work';small.textContent=tr(label);b.textContent=name+'@kyrgyz.work';b.dir='ltr';a.append(small,b);list.append(a);
- });
- const more=document.createElement('a');more.className='kw-email-more';more.href='/contact/#email-directory';more.textContent=tr('All contact emails|Все контакты электронной почты|تمام رابطہ ای میلز');
- anchor.after(list,more);
-})();
