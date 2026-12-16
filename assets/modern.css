@@ -255,3 +255,11 @@ html[dir=rtl] .floatwa{right:auto!important;left:22px!important}
 .st-calculator input,.st-calculator select,.st-calculator textarea{background:#09172D!important;color:#fff!important;border:1px solid var(--kw-line)!important}
 
 @media(min-width:1101px){.st-nav .navlinks{display:flex!important;gap:clamp(10px,1.2vw,20px)!important}.st-nav .navlinks a{white-space:nowrap;font-size:12px!important}}
+
+/* Kyrgyz Work brand on existing forms, articles and service pages */
+.st-brand{position:relative!important;display:inline-flex!important;align-items:center!important;width:clamp(120px,36vw,156px)!important;aspect-ratio:3.45;height:auto!important;overflow:hidden!important;background:white url("/kw-brand.jpg") center/97% auto no-repeat!important;border-radius:6px!important;flex-shrink:0!important}
+.st-brand .st-mark,.st-brand .st-brand__text{position:absolute!important;clip-path:inset(50%)!important;overflow:hidden!important;width:1px!important;height:1px!important}
+.st-body h1,.st-body h2,.st-body h3,.st-body h4,body h1,body h2,body h3,body h4{font-family:Arial,sans-serif!important;letter-spacing:-.025em!important}
+html[lang=ur] body :is(h1,h2,h3,h4){letter-spacing:normal!important;line-height:1.8!important}
+@media(max-width:740px){body .st-header .st-nav{gap:6px!important}body .st-header .st-brand{max-width:35vw!important}body .st-header .st-nav{min-height:65px!important}body .st-body h1,body h1{font-size:clamp(30px,8.8vw,42px)!important}body .st-header .st-topbar{display:none!important}}
+
