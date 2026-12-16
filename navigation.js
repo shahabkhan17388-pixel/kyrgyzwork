@@ -43,7 +43,32 @@ $('#navigator input[name=q]').placeholder=tr('Search|Поиск|تلاش کری�
 const fix=()=>all('[data-fallback-'+lang+']').forEach(e=>{e.hidden=false;e.classList.remove('hidden');e.lang='en';e.dir='ltr'})
 fix();window.addEventListener('load',fix)
 }
-all('.kwlinks a').forEach(a=>{if(path===a.pathname||path.startsWith(a.pathname)&&/blog|guides|jobs/.test(a.pathname))a.setAttribute('aria-current','page')})
+const primaryRoutes=[
+ ['/jobs/','Find work|Работа|کام'],
+ ['/employers/','Hire workers|Нанять|بھرتی'],
+ [root+'guides/','Guides|Статьи|رہنمائی'],
+ [root+'calculator/','Calculator|Расчёт|حساب']
+];
+all('.kwlinks a').forEach((a,i)=>{
+ const entry=primaryRoutes[i];
+ if(!entry)return;
+ a.textContent=tr(entry[1]);a.href=entry[0];
+ const here=a.pathname===path;
+ if(here)a.setAttribute('aria-current','page');
+ else if((i===0&&path.startsWith('/jobs/'))||(i===2&&/(?:^|\/)(?:guides|blog)\//.test(path))||(i===3&&/\/exit-visa-calculator\//.test(path)))a.setAttribute('aria-current','location');
+});
+const revealHash=()=>{
+ if(!location.hash)return;
+ let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}
+ const target=document.getElementById(id);
+ if(!target)return;
+ let opened=false;
+ for(let parent=target.closest('details');parent;parent=parent.parentElement.closest('details')){
+  if(!parent.open){parent.open=true;opened=true;}
+ }
+ if(opened)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+};
+revealHash();window.addEventListener('hashchange',revealHash);
 pane.querySelector('[name=lang]').value=lang
 if($('.legacy')||$('.directory')){
  const titles=['For workers|Работникам|کارکنوں کے لیے', 'For employers|Работодателям|آجروں کے لیے', 'Visas & calculators|Визы и расчёты|ویزا اور کیلکولیٹر', 'Blog & guides|Блог и статьи|بلاگ اور رہنمائی', 'About & help|О нас и помощь|تعارف اور مدد']
@@ -143,15 +168,6 @@ if(pathname==='/guides/' && (['#library','#guide-help','#kwBlogSearch','#kwBlogG
    const employer=/hire-|quota-employers|rabochie-iz|rabotniki-iz|stoimost-naima|edinoe-razreshenie/.test(path);
    const a=document.createElement('a');a.href=employer?'/employers/':'/worker-registration/';a.textContent=employer?tr('Request workers|Запросить работников|کارکنوں کی درخواست'):tr('Register for work|Анкета работника|کام کے لیے رجسٹریشن');
    const b=document.createElement('a');b.href='/contact/';b.textContent=tr('Ask our team|Связаться с нами|ہم سے رابطہ کریں');nav.append(a,b);article.append(nav);
-  }
- }
- const form=document.querySelector('#employerRequest .st-form-grid');
- if(form&&!form.querySelector('.kw-extra-fields')){
-  const fields=Array.from(form.children).filter(e=>e.classList.contains('st-field')&&!e.querySelector('[required]'));
-  if(fields.length){
-   const box=document.createElement('details');box.className='kw-extra-fields';const summary=document.createElement('summary');summary.textContent=tr('Additional details (optional)|Дополнительные сведения (необязательно)|اضافی معلومات (اختیاری)');
-   const grid=document.createElement('div');grid.className='st-form-grid';box.append(summary,grid);
-   const consent=form.querySelector('.st-checkbox');form.insertBefore(box,consent||null);fields.forEach(e=>grid.append(e));
   }
  }
  const back=document.querySelector('.kw-footer-bottom a[href="#kw-site-top"]');

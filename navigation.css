@@ -359,9 +359,6 @@ main>section.wrap{padding-block:clamp(27px,3.8vw,48px)}
 .kw-reading .st-doc__sidebox :is(a,li){font-size:14px}
 .legacy #employerRequest .st-form-grid{gap:12px;margin:10px 0}
 .legacy #employerRequest .st-form-section-title{grid-column:1/-1;font-size:15px;font-weight:700;color:#14634f}
-.legacy #employerRequest .kw-extra-fields{grid-column:1/-1;margin:0;border:1px solid #dce6ed;border-radius:10px;padding:12px 15px;background:#f5f8fa}
-.legacy #employerRequest .kw-extra-fields summary{font-size:16px;color:#102b4e;min-height:40px}
-.legacy #employerRequest .kw-extra-fields .st-form-grid{margin-bottom:0}
 .legacy #employerRequest .st-checkbox{grid-column:1/-1}
 .legacy :is(.st-field input,.st-field select,.st-field textarea){font-size:16px;min-height:44px}
 .tools .orbit{min-height:220px;background:radial-gradient(ellipse at 80% 100%,#244a73,transparent 70%),#102b4e}
@@ -391,3 +388,36 @@ main>section.wrap{padding-block:clamp(27px,3.8vw,48px)}
  .legacy .st-form{padding:12px}
 }
 @media(max-width:340px){.kw-supportgrid{grid-template-columns:1fr}.tools .tabs{grid-template-columns:1fr 1fr}}
+
+/* Keep the four everyday destinations visible, including on a phone. */
+.kwtop .kwlinks{justify-content:center}
+@media(max-width:1200px){
+ .kwtop .kwbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px}
+ .kwtop .kwlinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-row:2;grid-column:1/-1;gap:4px;width:100%;max-width:680px;justify-self:center;padding-block:2px 8px}
+ .kwtop .kwlinks a,.kwtop .kwlinks a[href="/employers/"]{display:grid;place-items:center;text-align:center;min-height:44px;padding:7px 3px;white-space:normal;font-size:clamp(12px,3.2vw,14px)}
+}
+.kw-home-extra{padding-block:18px 30px!important}
+.kw-fold{border:1px solid #dbe4ed;border-radius:12px;background:#f7f9fc;padding:0}
+.kw-fold>summary{display:revert;padding:13px 16px;cursor:pointer;color:#122d4e;font-weight:700;min-height:44px}
+.kw-fold summary:focus-visible,.kw-guide-jump a:focus-visible,.kwlinks a:focus-visible{outline:3px solid #9c6e16;outline-offset:2px}
+.kw-fold[open]>summary{border-bottom:1px solid #dbe4ed}
+.kw-fold-body{padding:0 14px 14px}
+.kw-fold-body>.wrap,.kw-fold-body>.soft .wrap,.kw-fold-body>.kw-support .wrap{width:100%}
+.kw-fold-body>.kw-support,.kw-fold-body .soft{border-radius:10px}
+.kw-quick-request{margin-block-start:16px}
+.kw-quick-request form{padding:14px 16px}
+.kw-form-options{grid-column:1/-1}
+.kw-form-options>.st-form-grid{padding:0 14px}
+.kw-resource-direct{display:inline-flex;padding:10px 0;color:#163d67;gap:6px;text-decoration:underline;text-underline-offset:4px}
+.kw-guide-jump{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 24px;max-width:100%}
+.kw-guide-jump strong{flex-basis:100%;color:#143656}
+.kw-guide-jump a{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border:1px solid #dbe4ed;border-radius:9px;background:#f7f9fc;color:#143656;font-size:15px}
+@media(max-width:550px){
+ .kw-pathcard{padding:14px 15px!important}
+ .kw-pathcard h3{margin-block:3px 5px}
+ .kw-pathcard p{margin-block:4px 8px}
+ .kw-pathcard a{min-height:40px}
+ .kw-guide-jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kw-guide-jump strong{grid-column:1/-1}
+}
+.kw-pathways .kw-trust{margin-block:14px 0}
