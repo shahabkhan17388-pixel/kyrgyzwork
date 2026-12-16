@@ -117,3 +117,9 @@ header.kwtop{height:auto;display:block}
  #navigator[open],.subnav{animation:kwEnter .19s ease-out}
  @keyframes kwEnter{from{opacity:.3;transform:translateY(7px)}}
 }
+
+/* Keep keyboard shortcuts visible only when used. */
+.kw-skip{position:fixed;z-index:20;inset-block-start:10px;inset-inline-start:12px;padding:10px 14px;color:white;background:#0b1b35;border-radius:6px;transform:translateY(-200%)}
+.kw-skip:focus{transform:none;outline:3px solid #c59327;outline-offset:2px}
+.hero .actions .btn:not(.outline){color:#0b1b35;background:#edbd45;opacity:1}
+.hero .actions .btn:not(.outline):hover{background:#f5cb61}

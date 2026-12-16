@@ -1,6 +1,7 @@
 (()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const pane=$('#navigator'),open=$('#openNav'),pick=$('#chooseLang')
+if(!pane||!open||!pick)return;
 open.onclick=()=>{pane.showModal();open.setAttribute('aria-expanded','true');pane.scrollTop=0}
 $('#closeNav').onclick=()=>pane.close()
 pane.onclose=()=>open.setAttribute('aria-expanded','false')
@@ -11,8 +12,25 @@ if($('.directory')){try{lang=new URLSearchParams(location.search).get('lang')||l
 if(!['en','ru','ur'].includes(lang))lang='en'
 const idx=['en','ru','ur'].indexOf(lang),root=['/','/ru/','/ur/'][idx]
 pick.selectedIndex=idx
-pick.onchange=()=>{try{localStorage.setItem('kw-language',['en','ru','ur'][pick.selectedIndex])}catch{}location.href=pick.value}
+pick.onchange=()=>{
+ try{localStorage.setItem('kw-language',['en','ru','ur'][pick.selectedIndex])}catch{}
+ const destination=new URL(pick.value,location.href);
+ if(destination.pathname===location.pathname){
+  const search=$('#pagequery,#kwBlogSearch')?.value.trim();
+  if(search)destination.searchParams.set('q',search);
+ }
+ location.assign(destination);
+};
 const tr=x=>x.split('|')[idx]
+pane.setAttribute('aria-label',tr('Site navigation|Навигация по сайту|سائٹ کی نیویگیشن'));
+const skip=document.createElement('a');
+skip.className='kw-skip';
+skip.href='#main';
+skip.textContent=tr('Skip to content|Перейти к содержанию|مواد پر جائیں');
+document.body.prepend(skip);
+const main=$('#main');
+if(main){main.tabIndex=-1;skip.onclick=()=>main.focus();}
+
 if($('.legacy')||$('.directory')){
 document.documentElement.lang=lang;document.documentElement.dir=lang==='ur'?'rtl':'ltr'
 const labels={'/':'Home|Главная|ہوم','/jobs/':'Jobs|Работа|نوکریاں','/employers/':'Employers|Работодателям|آجر','/blog/':'Blog|Блог|بلاگ','/kyrgyzstan-visa/':'Visas|Визы|ویزا','/guides/':'Guides|Статьи|رہنمائی','/calculator/':'Calculator|Расчёт|حساب','/contact/':'Contact|Контакты|رابطہ','/pages/':'All pages|Все страницы|تمام صفحات','/services/':'Services|Услуги|خدمات','/worker-registration/':'Registration|Анкета работника|رجسٹریشن','/help/':'Help|Помощь|مدد','/about/':'About us|О нас|تعارف','/kyrgyzstan-work-visa/':'Work visa|Рабочая виза|ورک ویزا','/kyrgyzstan-visa-price/':'Visa costs|Стоимость визы|ویزا کی قیمت','/guides/library/':'Library|Справочник|رہنمائی','/help/exit-visa-calculator/':'Detailed calculator|Подробный расчёт|تفصیلی حساب','/overview/':'Overview|Обзор|تفصیل','/how-it-works/':'How it works|Как это работает|طریقہ کار','/jobs-in-kyrgyzstan/':'Jobs for Pakistanis|Работа для пакистанцев|پاکستانیوں کے لیے نوکریاں'}
@@ -37,7 +55,7 @@ pane.querySelectorAll('details').forEach(row=>row.ontoggle=()=>{if(row.open)row.
 const query=$('#pagequery')
 if(query){
 $('.directory h1').textContent=tr('All pages|Все страницы|تمام صفحات')
-query.placeholder=tr('Search jobs, visas, guides…|Поиск по сайту…|تلاش کریں…')
+query.placeholder=tr('Search jobs, visas, guides…|Поиск по сайту…|تلاش کریں…');query.ariaLabel=tr('Search all pages|Поиск по всем страницам|تمام صفحات میں تلاش کریں')
 const categories=['Jobs and registration|Работа и регистрация|ملازمت اور رجسٹریشن','Employers and services|Услуги работодателям|آجروں کے لیے خدمات','Visas, permits and calculators|Визы, разрешения и расчёты|ویزا، اجازت نامے اور حساب','Blog|Блог|بلاگ','Visa and employment library|Справочник по визам и работе|ویزا اور روزگار کی معلومات','Worker guides|Статьи для работников|کارکنوں کی رہنمائی','Работодателям|Работодателям|Работодателям','اردو|اردو|اردو','Company and support|Компания и помощь|کمپنی اور مدد']
 all('.directory .collection summary').forEach((e,i)=>e.textContent=tr(categories[i]))
 query.value=new URLSearchParams(location.search).get('q')||''
@@ -50,7 +68,7 @@ const body=(a.textContent+' '+a.pathname+' '+group.querySelector('summary').text
 a.hidden=!words.every(w=>body.includes(w)||aliases.some(set=>set.includes(w)&&set.some(v=>body.includes(v))))
 if(!a.hidden)visible++
 })
-group.querySelector('details').open=!!query.value.trim()&&!!visible;group.hidden=!visible;count+=visible
+if(query.value.trim())group.querySelector('details').open=!!visible;group.hidden=!visible;count+=visible
 })
 $('#matches').textContent=count?count+' '+tr('pages|страниц|صفحات'):tr('No matches. Try a shorter search.|Ничего не найдено. Сократите запрос.|کوئی نتیجہ نہیں۔ مختصر لفظ لکھیں۔')
 }
