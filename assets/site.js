@@ -5,7 +5,7 @@ const GA_ID='G-G3L2J73322';
 window.dataLayer=window.dataLayer||[];
 window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
 window.gtag('js',new Date());
-window.gtag('config',GA_ID);
+window.gtag('config',GA_ID,{page_location:window.location.origin+window.location.pathname});
 // Keep the prefilled WhatsApp message on the handoff path, never in analytics.
 const analyticsPage=()=>window.location.origin+window.location.pathname;
 function trackWhatsApp(action){
@@ -38,9 +38,13 @@ const labels={
  ur:{duration:'مدتِ زائد قیام',days:'تاخیر کے دن',day:'دن',protocol:'تخمینی پروٹوکول جرمانہ',exit:'ایگزٹ ویزا کی تخمینی فیس',total:'کل تخمینی رقم',date:'براہِ کرم ویزا ختم ہونے کی تاریخ منتخب کریں۔',invalid:'ویزا ختم ہونے کی تاریخ آج سے پہلے ہونی چاہیے۔',apply:'ایگزٹ ویزا کے لیے واٹس ایپ پر درخواست دیں'},
  ru:{duration:'Период просрочки',days:'Дней просрочки',day:'дней',protocol:'Оценка штрафа',exit:'Оценка стоимости выездной визы',total:'Общая оценка',date:'Выберите дату окончания визы.',invalid:'Дата окончания визы должна быть раньше сегодняшнего дня.',apply:'Подать заявку через WhatsApp'}
 };
-function getLang(){try{return localStorage.getItem('kw-language')||'en'}catch(e){return 'en'}}
-function setLang(lang){if(!labels[lang])lang='en';try{localStorage.setItem('kw-language',lang)}catch(e){}document.documentElement.lang=lang;document.documentElement.dir=lang==='ur'?'rtl':'ltr';document.body.dir=lang==='ur'?'rtl':'ltr';qsa('[data-lang]').forEach(b=>{b.classList.toggle('active',b.dataset.lang===lang);b.setAttribute('aria-pressed',String(b.dataset.lang===lang))});qsa('[data-locale]').forEach(el=>{el.hidden=el.dataset.locale!==lang});}
-qsa('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));setLang(getLang());
+function savedLanguage(){try{return localStorage.getItem('kw-language')}catch(e){return null}}
+const requestedLang=new URLSearchParams(location.search).get('lang');
+const initialLang=Object.hasOwn(labels,requestedLang)?requestedLang:savedLanguage()||document.documentElement.lang;
+function getLang(){return document.documentElement.lang}
+function setLang(lang){if(!Object.hasOwn(labels,lang))lang='en';try{localStorage.setItem('kw-language',lang)}catch(e){}document.documentElement.lang=lang;document.documentElement.dir=lang==='ur'?'rtl':'ltr';document.body.dir=lang==='ur'?'rtl':'ltr';qsa('[data-lang]').forEach(b=>{b.classList.toggle('active',b.dataset.lang===lang);b.setAttribute('aria-pressed',String(b.dataset.lang===lang))});qsa('[data-locale]').forEach(el=>{el.hidden=el.dataset.locale!==lang});}
+qsa('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));setLang(initialLang);
+document.addEventListener('kw:job-application',()=>trackWhatsApp('job_application'));
 document.addEventListener('click',event=>{
  const button=event.target instanceof Element?event.target.closest('[data-wa]'):null;
  if(!button)return;
@@ -54,7 +58,7 @@ qsa('[data-whatsapp-form]').forEach(form=>form.addEventListener('submit',e=>{
  if(!form.reportValidity())return;
  const data=new FormData(form),lines=[form.dataset.title||'KYRGYZ WORK enquiry'];
  for(const [k,v] of data.entries()){const value=String(v).trim();if(value)lines.push(k+': '+value)}
- const destination='https://wa.me/'+PHONE+'?text='+encodeURIComponent(lines.join('\\n'));
+ const destination='https://wa.me/'+PHONE+'?text='+encodeURIComponent(lines.join('\n'));
  const title=(form.dataset.title||'').toLowerCase();
  const leadType=title.includes('employer')?'employer_enquiry':'worker_registration';
  const eventName=leadType==='employer_enquiry'?'employer_enquiry_submit':'worker_registration_submit';

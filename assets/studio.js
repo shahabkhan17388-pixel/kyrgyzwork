@@ -669,9 +669,8 @@
   };
 
   function getLang() {
-    var lang = 'en';
-    try { lang = localStorage.getItem('kw-language') || 'en'; } catch (e) {}
-    return strings[lang] ? lang : 'en';
+    var lang = document.documentElement.lang;
+    return Object.hasOwn(strings, lang) ? lang : 'en';
   }
 
   var lang = getLang();
