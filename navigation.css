@@ -336,7 +336,7 @@ main>section.wrap{padding-block:clamp(27px,3.8vw,48px)}
 .kw-reading .paper h1{font-size:clamp(30px,4vw,48px);margin:14px 0;line-height:1.2}
 .kw-reading .kw-read-section{counter-increment:kw-read-step;position:relative;margin:12px 0;background:#f5f8fa;border:1px solid #dce6ed;border-radius:12px;padding:17px 18px}
 .kw-reading .kw-read-section>h2{font-size:clamp(19px,2vw,25px);line-height:1.35;margin:0 0 8px;letter-spacing:-.015em}
-.kw-reading .kw-read-section>h2::before{content:counter(kw-read-step,decimal-leading-zero);display:block;font-size:12px;font-weight:750;letter-spacing:.04em;color:#14634f;margin:0 0 6px}
+.kw-reading .kw-read-section>h2::before{content:counter(kw-read-step,decimal-leading-zero);display:inline-block;margin-inline-end:10px;font-size:12px;font-weight:750;letter-spacing:.04em;color:#14634f;margin-block:0}
 .kw-reading .kw-read-section>p:last-child,.kw-reading .kw-read-section>ul:last-child,.kw-reading .kw-read-section>ol:last-child{margin-bottom:0}
 .kw-reading .kw-read-section :is(ul,ol){padding-inline-start:22px;margin:9px 0}
 .kw-reading .kw-read-section li{margin:5px 0;font-size:16px;line-height:1.55}
