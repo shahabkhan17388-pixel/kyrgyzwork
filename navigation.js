@@ -43,20 +43,60 @@ $('#navigator input[name=q]').placeholder=tr('Search|Поиск|تلاش کری�
 const fix=()=>all('[data-fallback-'+lang+']').forEach(e=>{e.hidden=false;e.classList.remove('hidden');e.lang='en';e.dir='ltr'})
 fix();window.addEventListener('load',fix)
 }
-const primaryRoutes=[
- ['/jobs/','Find work|Работа|کام'],
- ['/employers/','Hire workers|Нанять|بھرتی'],
- [root+'guides/','Guides|Статьи|رہنمائی'],
- [root+'calculator/','Calculator|Расчёт|حساب']
-];
-all('.kwlinks a').forEach((a,i)=>{
- const entry=primaryRoutes[i];
- if(!entry)return;
- a.textContent=tr(entry[1]);a.href=entry[0];
- const here=a.pathname===path;
- if(here)a.setAttribute('aria-current','page');
- else if((i===0&&path.startsWith('/jobs/'))||(i===2&&/(?:^|\/)(?:guides|blog)\//.test(path))||(i===3&&/\/exit-visa-calculator\//.test(path)))a.setAttribute('aria-current','location');
+const makeLink=(href,label)=>{
+ const a=document.createElement('a');
+ a.href=href;
+ a.textContent=tr(label);
+ if(a.pathname===path&&!a.hash)a.setAttribute('aria-current','page');
+ return a;
+};
+const icon=path=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>`;
+const links=$('.kwlinks');
+const more=document.createElement('details');
+more.className='resource-menu';
+more.innerHTML=`<summary>${tr('Resources|Полезное|وسائل')}${icon('m6 9 6 6 6-6')}</summary><div></div>`;
+more.lastElementChild.append(
+ makeLink(root+'guides/','Work guides|Статьи о работе|کام کی رہنمائی'),
+ makeLink('/kyrgyzstan-work-visa/','Visas & permits|Визы и разрешения|ویزا اور پرمٹ'),
+ makeLink(root+'calculator/','Visa & pay calculator|Калькулятор виз и зарплаты|ویزا اور تنخواہ کا حساب'),
+ makeLink('/blog/','Blog|Блог|بلاگ'),
+ makeLink(root+'partners/','Agency partnerships|Партнёрство|شراکت داری'),
+ makeLink('/help/','Help centre|Помощь|مدد'),
+ makeLink('/pages/?lang='+lang,'Search all pages|Поиск по сайту|تمام صفحات تلاش کریں')
+);
+const jobs=makeLink('/jobs/','Find work|Найти работу|کام تلاش کریں');
+if(path.startsWith('/jobs/')&&path!=='/jobs/')jobs.setAttribute('aria-current','location');
+const industryLink=makeLink(root+'#jobs','Industries|Отрасли|شعبے');
+links.replaceChildren(jobs,makeLink('/employers/','Hire workers|Нанять рабочих|کارکن بھرتی کریں'),
+ industryLink,more,makeLink('/about/','About us|О нас|تعارف'));
+const closeOutside=e=>{if(!more.contains(e.target))more.open=false};
+document.addEventListener('click',closeOutside);
+document.addEventListener('focusin',closeOutside);
+more.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){more.open=false;more.firstElementChild.focus()}
 });
+const language=document.createElement('div');
+language.className='language-picker';
+language.innerHTML=icon('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c-5 5-5 15 0 20 5-5 5-15 0-20Z');
+pick.before(language);
+language.append(pick);
+const contact=makeLink('/contact/','Contact us|Контакты|رابطہ کریں');
+contact.className='contact-link';
+contact.insertAdjacentHTML('afterbegin',icon('M22 16.9v3a2 2 0 0 1-2.2 2A20 20 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 3a2 2 0 0 1-.5 2l-1.4 1.4a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2-.5l3 .7a2 2 0 0 1 1.7 2Z'));
+open.before(contact);
+open.setAttribute('aria-label',tr('Menu|Меню|مینو'));
+const mobileIndustry=industryLink.cloneNode(true);
+mobileIndustry.onclick=()=>pane.close();
+pane.querySelector('.folds .subnav')?.append(mobileIndustry);
+const chat=document.createElement('a');
+chat.className='chat-link';
+chat.href='https://wa.me/996555746401';
+chat.target='_blank';
+chat.rel='noopener noreferrer';
+chat.title=tr('Chat on WhatsApp|Написать в WhatsApp|واٹس ایپ پر رابطہ کریں');
+chat.setAttribute('aria-label',chat.title);
+chat.innerHTML=icon('M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-1.73-.86-2.86-1.54-4-3.5-.3-.52.3-.49.87-1.62.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49 1.89.82 2.63.89 3.58.75.58-.09 1.76-.72 2.01-1.41.24-.69.24-1.29.17-1.41-.07-.12-.27-.2-.57-.35ZM12.05 21.78h-.01a9.86 9.86 0 0 1-5.02-1.38l-.36-.21-3.73.98 1-3.64-.24-.38a9.87 9.87 0 1 1 8.36 4.63ZM20.45 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .17 5.33.17 11.88c0 2.1.55 4.14 1.59 5.94L.07 24l6.3-1.65a11.86 11.86 0 0 0 5.67 1.44h.01c6.55 0 11.88-5.33 11.88-11.89 0-3.17-1.24-6.16-3.48-8.41Z');
+open.before(chat);
 const revealHash=()=>{
  if(!location.hash)return;
  let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}
@@ -102,7 +142,7 @@ query.oninput=filter;filter()
 })()
 ;(()=>{
 const {pathname,hash,search}=location
-if(pathname==='/' && ['#faq','#how-it-works','#visa-information','#pathways','#contact'].includes(hash))location.replace('/overview/'+hash)
+if(pathname==='/' && ['#how-it-works','#visa-information','#pathways','#contact'].includes(hash))location.replace('/overview/'+hash)
 if(pathname==='/guides/' && (['#library','#guide-help','#kwBlogSearch','#kwBlogGrid','#kwBlogSuggestions','#kwBlogEmpty'].includes(hash)||new URLSearchParams(search).has('q')))location.replace('/guides/library/'+search+hash)
 })()
 
@@ -127,7 +167,8 @@ if(pathname==='/guides/' && (['#library','#guide-help','#kwBlogSearch','#kwBlogG
  const work=group(tr('Recruitment|Подбор персонала|بھرتی'),[link('/employers/',tr('Hire workers|Найти работников|کارکن بھرتی کریں')),link('/jobs/',tr('Find work|Найти работу|کام تلاش کریں')),link(partner,tr('Agency partnerships|Партнёрство|شراکت داری'))]);
  const explore=group(tr('Explore|Полезное|مزید معلومات'),[link(root+'calculator/',tr('Visa calculator|Калькулятор виз|ویزا کیلکولیٹر')),...Array.from(oldLinks.querySelectorAll('a'))]);
  const heading=document.createElement('h3');heading.className='kw-footer-title';heading.textContent=tr('Contact us|Связаться с нами|رابطہ کریں');contact.prepend(heading);
- const wa=contact.querySelector('a[href^="https://wa.me/"]');if(wa){wa.classList.add('kw-wa-link');wa.prepend(svg('M20.5 11.8a8.4 8.4 0 0 1-12.4 7.4L4 20l.9-4A8.4 8.4 0 1 1 20.5 11.8ZM9 8.5c.2 2.8 3 5.6 5.8 5.8l1-1.4-2-1-1 1c-1.1-.5-2-1.4-2.5-2.5l1-1-1-2L9 8.5Z'));}
+ const wa=contact.querySelector('a[href^="https://wa.me/"]');
+ if(wa){wa.classList.add('kw-wa-link');wa.prepend(document.querySelector('.chat-link svg').cloneNode(true));}
  const place=document.createElement('span');place.style.fontSize='13px';place.textContent=tr('Bishkek, Kyrgyzstan|Бишкек, Кыргызстан|بشکیک، کرغزستان');contact.append(place,link('/contact/',tr('Contact page|Контакты|رابطہ صفحہ')));
  wrap.prepend(layout);layout.append(brandBox,work,explore,contact);oldLinks.remove();
  const bottom=document.createElement('div');bottom.className='kw-footer-bottom';const copy=document.createElement('span');copy.textContent='© '+new Date().getFullYear()+' KYRGYZ WORK';

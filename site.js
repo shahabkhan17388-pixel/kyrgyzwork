@@ -1,6 +1,5 @@
 'use strict';
-const iconPaths={6:'M4 12h16m-7-7 7 7-7 7',7:'M5 19 19 5M6 5h13v13'};
-const i=n=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+iconPaths[n]+'"/></svg>';
+
 const wa='https://wa.me/996555746401';
 const d=document.querySelector('dialog:not(#navigator)');
 const l=Math.max(0,['en','ru','ur'].indexOf(document.documentElement.lang));
@@ -21,11 +20,49 @@ if(!d.open)d.showModal();
 heading.focus({preventScroll:true});
 d.scrollTop=0;
 }
-function sector(j){show(`<h2>${sectors[j]}</h2><div class=roles>${roles[j].split(' / ').map((role,k)=>`<button onclick="ask(${l===1?1:0},${j},${k})">${role} ${i(7)}</button>`).join('')}</div><small>${t('Tap a role to ask about availability.|Выберите профессию для заявки на подбор.|دستیابی پوچھنے کے لیے پیشہ منتخب کریں۔')}</small><div class=actions><button class=btn onclick="ask(0,${j})">${work}</button><button class="btn dark" onclick="ask(1,${j})">${hire}</button></div>`)}
+function sector(j){
+ const choices=roles[j].split(' / ');
+ show(`<h2>${sectors[j]}</h2>
+  <label>${t('Choose a role|Выберите профессию|پیشہ منتخب کریں')}
+   <select id="role-choice">${choices.map(role=>`<option>${role}</option>`).join('')}</select>
+  </label>
+  <p>${t('Ask about work or request workers for this role.|Узнайте о работе или оставьте заявку на подбор сотрудников.|اس کام کے بارے میں پوچھیں یا کارکنوں کی درخواست کریں۔')}</p>
+  <div class="actions"><button class="btn">${work}</button><button class="btn dark">${hire}</button></div>`);
+ d.querySelectorAll('.actions button').forEach((button,b)=>{
+  button.onclick=()=>ask(b,j,d.querySelector('#role-choice').selectedIndex);
+ });
+}
+
+const strip=document.getElementById('industry-list');
+if(strip){
+ const [previous,next]=document.querySelectorAll('.slider-controls button');
+ const update=()=>{
+  const position=Math.abs(strip.scrollLeft);
+  previous.disabled=position<2;
+  next.disabled=position+strip.clientWidth>=strip.scrollWidth-2;
+ };
+ function move(direction){
+  const step=strip.children[1].offsetLeft-strip.children[0].offsetLeft;
+  const visible=Math.max(1,Math.floor((strip.clientWidth+1)/Math.abs(step)));
+  strip.scrollBy({left:direction*step*visible,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ }
+ previous.onclick=()=>move(-1);
+ next.onclick=()=>move(1);
+ strip.addEventListener('scroll',update,{passive:true});
+ new ResizeObserver(update).observe(strip);
+ update();
+}
+const audiences=document.querySelectorAll('.audiences button');
+audiences.forEach(button=>{
+ button.onclick=()=>audiences.forEach(tab=>{
+  tab.setAttribute('aria-pressed',tab===button);
+  document.getElementById(tab.getAttribute('aria-controls')).hidden=tab!==button;
+ });
+});
 function ask(b,j=-1,k=-1){
 const labels=[b?'Company|Компания|کمپنی':'Name|Имя|نام','Industry|Отрасль|شعبہ','Role|Профессия|پیشہ',...(b?['Number of workers|Число работников|کارکنوں کی تعداد','Worksite|Место работы|کام کی جگہ','Start date|Дата начала|آغاز کی تاریخ']:['Years of experience|Стаж в годах|تجربہ (سال)','Current country|Страна проживания|موجودہ ملک'])].map(t)
 show(`<h2>${b?hire:work}</h2><form method="post">${labels.map((a,k)=>`<label>${a}${k===1?`<select required><option value="">—</option>${[...sectors,t('Other|Другое|دیگر')].map((s,m)=>`<option ${j===m?'selected':''}>${s}</option>`).join('')}</select>`:`<input required maxlength=80 ${k===3?'type=number min='+b+' max='+(b?100000:80):k===5?'type=date':'pattern=".*[^ ].*"'}>`}</label>`).join('')}
-<small>${t('Review and send your message in WhatsApp. This page does not save your details.|Проверьте и отправьте сообщение в WhatsApp. Эта страница не сохраняет данные.|واٹس ایپ میں پیغام پڑھ کر بھیجیں۔ اس صفحے پر معلومات محفوظ نہیں ہوتیں۔')}</small><button class=btn>${t('Continue to WhatsApp|Перейти в WhatsApp|واٹس ایپ کھولیں')} ${i(7)}</button></form>`)
+<small>${t('Review and send your message in WhatsApp. This page does not save your details.|Проверьте и отправьте сообщение в WhatsApp. Эта страница не сохраняет данные.|واٹس ایپ میں پیغام پڑھ کر بھیجیں۔ اس صفحے پر معلومات محفوظ نہیں ہوتیں۔')}</small><button class=btn>${t('Continue to WhatsApp|Перейти в WhatsApp|واٹس ایپ کھولیں')}</button></form>`)
 if(k>=0)d.querySelector('form').elements[2].value=roles[j].split(' / ')[k]
 if(l===1&&b===1)d.querySelector('form').elements[4].placeholder='Бишкек'
 d.querySelector('form').onsubmit=e=>{e.preventDefault();handoff(b?'employer':'worker',[b?hire:work,...labels.map((a,k)=>a+' — '+e.target.elements[k].value.trim())])}
