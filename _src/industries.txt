@@ -1,0 +1,44 @@
+construction
+Construction|Строительство|تعمیرات
+Construction recruitment in Bishkek|Рабочие на стройку в Бишкеке|بشکیک میں تعمیراتی ٹیم کی بھرتی
+Break the project down by stage. A concrete crew needs different experience from a team finishing apartments. Send a separate start window for each trade.|Разделите объект на этапы. Бетонной бригаде и отделочникам нужны разные навыки. Укажите срок выхода по каждой специальности.|منصوبہ مرحلوں میں بانٹیں۔ کنکریٹ اور فنشنگ کا تجربہ الگ ہے۔ ہر پیشے کے لیے کام شروع ہونے کا وقت دیں۔
+
+machinery
+Heavy machinery|Спецтехника|بھاری مشینری
+Hiring equipment operators and mechanics|Подбор машинистов и механиков|مشین آپریٹر اور مکینک کی بھرتی
+Send the make, model, attachments and operating environment. Ask candidates about comparable machines and confirm training records before a supervised assessment.|Пришлите марку, модель, навесное оборудование и условия эксплуатации. Уточните опыт на аналогах и проверьте обучение до оценки навыков под наблюдением.|برانڈ، ماڈل، اٹیچمنٹ اور کام کی جگہ بتائیں۔ نگرانی میں ٹیسٹ سے پہلے ایسی مشین کا تجربہ اور تربیت جانچیں۔
+
+printing
+Printing|Полиграфия|پرنٹنگ
+Printing and finishing teams|Персонал для типографий|پرنٹنگ اور فنشنگ کی ٹیم
+Distinguish press operation from cutting, binding and finishing. Define an acceptable sample, turnaround time and expected waste level for the interview.|Разделите печать, резку, переплёт и отделку. Для собеседования задайте образец качества, срок тиража и допустимые отходы.|پریس، کٹنگ، بائنڈنگ اور فنشنگ الگ کریں۔ انٹرویو کے لیے معیار کا نمونہ، وقت اور ضائع مال کی حد دیں۔
+
+packing
+Packing|Упаковка|پیکنگ
+Recruiting a packing crew|Подбор упаковщиков на смену|پیکنگ ٹیم کی بھرتی
+Describe a typical shift from weighing to dispatch. Give carton weights, barcode standards and realistic targets for new staff.|Опишите смену от взвешивания до отгрузки. Укажите вес коробок, требования к маркировке и норму для новичков.|وزن سے روانگی تک شفٹ، ڈبے کا وزن، لیبل کے اصول اور نئے کارکن کا ہدف لکھیں۔
+
+garments
+Garments|Швейное дело|سلائی
+Hiring sewing operators from Pakistan and India|Швеи из Пакистана и Индии для цехов Бишкека|پاکستان اور بھارت سے سلائی مشین آپریٹر
+Send photos of the seam and machine plate, with permission. Compare candidates on the same fabric and operation. Show an example of take-home piece pay.|Если вашему цеху в Бишкеке нужны швеи, пришлите разрешённые к публикации фото шва и модели машины. Сравните кандидатов на одной ткани и операции. Покажите расчёт сдельной оплаты на руки.|اجازت کے ساتھ سلائی اور مشین کے ماڈل کی تصویر دیں۔ سب کو ایک کپڑے پر ایک ہی کام دیں اور فی پیس خالص اجرت کی مثال دکھائیں۔
+
+manufacturing
+Manufacturing|Производство|صنعت
+Factory recruitment for Kyrgyzstan|Рабочие на производство в Кыргызстане|کرغزستان کی فیکٹریوں کے لیے بھرتی
+Separate assembly from machine operation and inspection. Specify the safety briefing language and how trainees progress to full output.|Разделите сборку, управление станками и контроль качества. Уточните язык инструктажа и как новичок выходит на полную норму.|اسمبلی، مشین چلانا اور جانچ الگ رکھیں۔ حفاظتی ہدایات کی زبان اور مکمل ہدف تک تربیت کا طریقہ بتائیں۔
+
+agriculture
+Agriculture|Сельское хозяйство|زراعت
+Seasonal agricultural recruitment|Сезонные рабочие для хозяйств|موسمی زرعی بھرتی
+Work backwards from the harvest. Include travel to the farm, days without picking, accommodation and return transport in the cost plan.|Планируйте от даты сбора урожая. Включите в смету проезд до хозяйства, дни без сбора, проживание и обратную дорогу.|فصل کی تاریخ سے پیچھے منصوبہ بنائیں۔ کھیت کا سفر، بغیر کام کے دن، رہائش اور واپسی کا خرچ شامل کریں۔
+
+logistics
+Logistics|Логистика|ٹرانسپورٹ
+Warehouse and logistics recruitment|Подбор персонала для складов и логистики|گودام اور ٹرانسپورٹ کی بھرتی
+Separate driving duties from loading and order picking. Specify vehicle classes, scanner language and transport for staff after the last shift.|Разделите обязанности водителей, грузчиков и комплектовщиков. Укажите категории транспорта, язык сканера и развозку после последней смены.|ڈرائیونگ، سامان اٹھانا اور آرڈر جمع کرنا الگ رکھیں۔ گاڑی، اسکینر کی زبان اور آخری شفٹ کے بعد سواری بتائیں۔
+
+food
+Food processing|Пищевая отрасль|غذائی صنعت
+Recruitment for food production lines|Подбор рабочих для пищевых предприятий|غذائی پیداوار کی لائن کے لیے بھرتی
+Describe the product and temperature zones. Confirm hygiene training, workwear, cleaning time and separation of raw and finished products.|Опишите продукт и температурные зоны. Согласуйте гигиеническое обучение, форму, время уборки и разделение сырья и готовой продукции.|مصنوعات اور درجہ حرارت بتائیں۔ صفائی کی تربیت، لباس، صفائی کا وقت اور کچے اور تیار مال کی علیحدگی طے کریں۔

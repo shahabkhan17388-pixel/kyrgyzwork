@@ -1,74 +1,130 @@
-const names=t('Overstay fine|Штраф за просрочку|زائد قیام کا جرمانہ'),exitFee=t('Exit visa|Выездная виза|ایگزٹ ویزا')
-const menu=[names,exitFee+' + '+t('fine|штраф|جرمانہ'),t('USD to KGS|Доллары в сомы|ڈالر سے سوم'),t('Monthly pay|Зарплата|ماہانہ تنخواہ')]
-const fields=[t('Visa expiry date|Дата окончания визы|ویزا ختم ہونے کی تاریخ'),t('Invoice in USD|Сумма в долларах|رقم امریکی ڈالر میں'),t('KGS per USD|Курс доллара в сомах|ایک ڈالر کی قیمت سوم میں'),t('Bank fee in KGS|Комиссия банка в сомах|بینک فیس سوم میں'),t('Gross monthly pay in KGS|Оклад до вычетов в сомах|ماہانہ تنخواہ سوم میں'),t('Income tax %|Подоходный налог %|انکم ٹیکس %'),t('Employee contribution %|Взнос работника %|کارکن کا حصہ %'),t('Employer contribution %|Взнос работодателя %|آجر کا حصہ %')]
-const form=document.querySelector('#numbers'),output=document.querySelector('#answer'),money=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n)+' KGS'
-menu.push(t('Work permit|Разрешение на работу|ورک پرمٹ'))
-const permitTab=document.createElement('button');permitTab.type='button';permitTab.textContent=menu[4];permitTab.onclick=()=>choose(4);document.querySelector('.tabs').append(permitTab)
-let mode=0,hasResult=false
-function choose(j){
-mode=j
-document.querySelectorAll('.tabs button').forEach((el,k)=>el.setAttribute('aria-pressed',j===k))
-if(j===4){
-form.innerHTML='<label>'+t('Permit option|Вариант разрешения|پرمٹ کی مدت')+'<select id="permitOption"><option value="2">'+t('Initial 2 months — $750|Первые 2 месяца — $750|ابتدائی 2 ماہ — $750')+'</option><option value="14">'+t('Initial + 12-month extension — $1,100|Первоначальное + продление на 12 месяцев — $1 100|ابتدائی اور 12 ماہ کی توسیع — $1,100')+'</option><option value="12">'+t('Extension only — $350|Только продление — $350|صرف توسیع — $350')+'</option></select></label>';
-document.querySelector('#basis').textContent=t('KYRGYZ WORK quoted prices, not official fees. Eligibility and approval required. No recruitment or placement fee for workers.|Цены KYRGYZ WORK, не государственные сборы. Требуется соответствие условиям и одобрение. Для работников подбор бесплатный.|یہ KYRGYZ WORK کی بتائی گئی قیمتیں ہیں، سرکاری فیس نہیں۔ اہلیت اور منظوری ضروری ہے۔ بھرتی کی کوئی فیس نہیں۔');
-permitResult();return
-}
-form.innerHTML=(j<2?[0]:j===2?[1,2,3]:[4,5,6,7]).map(k=>'<label>'+fields[k]+'<input required '+(k?'type=number inputmode=decimal min='+(k===2?'0.0001':'0')+' step=any max='+(k>4?100:999999999)+' value="'+({3:0,5:10,6:10,7:2.25}[k]??'')+'"':'type=date min=1900-01-01 max=2100-12-31')+'></label>').join('')+'<button class=btn>'+t('Calculate|Рассчитать|حساب کریں')+'</button>'
-document.querySelector('#basis').textContent=j===3?t('Example rates on gross pay. Enter your actual rates. No exemptions included.|Пример ставок от оклада без льгот. Укажите свои ставки.|یہ مثال پوری تنخواہ پر ہے۔ اپنی شرح لکھیں۔ ٹیکس چھوٹ شامل نہیں۔'):j===2?t('Use the exchange rate on your payment date.|Укажите курс на дату оплаты.|ادائیگی کے دن کی شرح لکھیں۔'):t('Individual estimate for Bishkek today. Confirm amounts with the authorities.|Оценка для физлица на сегодня по Бишкеку. Уточните суммы в уполномоченном органе.|بشکیک کی آج کی تاریخ کے مطابق ذاتی تخمینہ۔ اصل رقم متعلقہ ادارے سے معلوم کریں۔')
-clearResult()
-}
-function permitResult(){
-hasResult=true;
-const p=form.querySelector('select').value,initial=p==='12'?0:750,extension=p==='2'?0:350;
-output.innerHTML='<span>'+t('Quoted total|Стоимость|بتائی گئی کل رقم')+'</span><strong dir="ltr">$'+(initial+extension).toLocaleString('en-US')+'</strong><div>'+t('Initial permit|Первоначальное разрешение|ابتدائی پرمٹ')+' · $'+initial+'</div><div>'+t('Extension|Продление|توسیع')+' · $'+extension+'</div><div>'+t('Recruitment fee|Плата за подбор|بھرتی فیس')+' · $0</div>';
-const disc=document.querySelector('.orbit');disc.classList.remove('go');void disc.offsetWidth;disc.classList.add('go');
-}
-function clearResult(){hasResult=false;output.innerHTML='<strong>—</strong><span>'+t('Your estimate|Ваш расчёт|آپ کا تخمینہ')+'</span>';document.querySelector('.orbit').classList.remove('go')}
-function shift(date,n){let x=new Date(date);let day=x.getUTCDate();x.setUTCMonth(x.getUTCMonth()+n,1);x.setUTCDate(Math.min(day,new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+1,0)).getUTCDate()));return +x}
-function bishkekToday(){
- const parts=new Intl.DateTimeFormat('en',{timeZone:'Asia/Bishkek',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
- const value=type=>Number(parts.find(p=>p.type===type).value);
- return Date.UTC(value('year'),value('month')-1,value('day'));
-}
-function estimate(start,now){
-const days=(now-start)/86400000
-const idx=[1,3,6,12].findIndex(m=>now<=shift(start,m))
-const fine=days<=0?0:[5500,10000,15000,17500,20000][idx<0?4:idx]
-const fee=days<=0?0:now<=shift(start,3)?17500:now<=shift(start,12)?96250:now<=shift(start,24)?192500:null
-return {days,fine,fee,next:idx===-1?null:shift(start,[1,3,6,12][idx])+86400000}
-}
-form.oninput=()=>{if(mode===4)permitResult();else clearResult()}
-form.onsubmit=e=>{
-e.preventDefault()
-if(mode===4){permitResult();return}
-const nums=Array.from(form.querySelectorAll('input'),el=>el.valueAsNumber)
-let [a,b,c,f]=nums,total=0,rows=[],title=t('Estimated total|Ориентировочно|تخمینی رقم')
-if(mode<2){
-const now=bishkekToday()
-let {days,fine,fee,next}=estimate(a,now)
-if(days<=0){rows.push(days===0?t('Expiry date is today|Срок истекает сегодня|آخری تاریخ آج ہے'):t('Days to expiry|Дней до окончания|باقی دن')+' · '+(-days))}
-else {
-rows.push(t('Days past expiry|Дней после окончания|زائد قیام کے دن')+' · '+days,names+' · '+money(fine))
-if(mode)rows.push(exitFee+' · '+(fee===null||now>Date.UTC(2026,11,31)?t('Confirm current fee|Уточните сбор|فیس کی تصدیق کریں'):money(fee)))
-if(next)rows.push(t('Next fine band from|Следующая ступень штрафа с|جرمانہ بڑھنے کی متوقع تاریخ')+' '+new Date(next).toISOString().slice(0,10))
-}
-total=fine+(mode?fee:0)
-if(mode&&days>0&&(fee===null||now>Date.UTC(2026,11,31)))total=null
-}else if(mode===2){total=a*b+c;rows=[money(a*b)+' + '+money(c)]}
-else{
-if(b+c>100){hasResult=false;output.textContent=t('Deductions exceed 100%|Вычеты больше 100%|کٹوتی 100 فیصد سے زیادہ ہے');return}
-total=a*(100-b-c)/100;title=t('Take-home estimate|Примерно на руки|تخمینی خالص تنخواہ')
-rows=[fields[5].replace('%','')+' · '+money(a*b/100),fields[6].replace('%','')+' · '+money(a*c/100),t('Employer cost|Расходы работодателя|آجر کا خرچ')+' · '+money(a*(1+f/100))]
-}
-hasResult=true;
-output.innerHTML='<span>'+title+'</span><strong dir=ltr>'+(total===null?'—':money(total))+'</strong>'+rows.map(r=>'<div>'+r+'</div>').join('')
-let disc=document.querySelector('.orbit');disc.classList.remove('go');void disc.offsetWidth;disc.classList.add('go')
-if(innerWidth<741)disc.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
-}
-choose(0)
-function updateContact(){
- const contact=document.querySelector('.wa-help')
- const question=t('Hello Kyrgyz Work, can you help me with the calculator?|Здравствуйте! Подскажите, пожалуйста, как проверить расчёт.|السلام علیکم، کیا آپ حساب سمجھنے میں میری مدد کر سکتے ہیں؟')
- contact.onclick=()=>window.open(wa+'?text='+encodeURIComponent(question+' — '+menu[mode]+(hasResult?'\n'+output.innerText:'')),'_blank','noopener,noreferrer')
-}
-updateContact()
+'use strict';
+(() => {
+  const lang=document.documentElement.lang;
+  const t=s=>s.split('|')[['en','ru','ur'].indexOf(lang)];
+  const $=sel=>document.querySelector(sel);
+  const tabs=Array.from(document.querySelectorAll('.tabs button'));
+  function choose(active) {
+    tabs.forEach(button=>{
+      button.setAttribute('aria-pressed',String(button===active));
+      document.getElementById(button.getAttribute('aria-controls')).hidden=button!==active;
+    });
+  }
+  tabs.forEach(button=>button.onclick=()=>choose(button));
+  const initial=tabs.find(b=>['#'+b.id,'#'+b.getAttribute('aria-controls')].includes(location.hash));
+  if(initial)choose(initial);
+  const format=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
+  const money=n=>format.format(n)+' KGS';
+  const day=86400000;
+  function today(){
+    const fields=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Bishkek',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
+    const get=k=>Number(fields.find(f=>f.type===k).value);
+    return Date.UTC(get('year'),get('month')-1,get('day'));
+  }
+  function shift(value,n){
+    const d=new Date(value);
+    const year=d.getUTCFullYear(),month=d.getUTCMonth()+n;
+    return Date.UTC(year,month,Math.min(d.getUTCDate(),new Date(Date.UTC(year,month+1,0)).getUTCDate()));
+  }
+  function overstay(form,values,mode){
+    const [date,fine,rate]=values;
+    const now=today();
+    const days=(now-date)/day;
+    if(days<=0)return [t('Days to expiry|Дней до окончания|باقی دن')+' · '+Math.abs(days),money(0)];
+    const rows=[t('Days past expiry|Дни просрочки|اضافی دن')+' · '+days];
+    const months=[1,3,6,12];
+    const index=months.findIndex(m=>now<=shift(date,m));
+    if(Number.isFinite(fine)) rows.push(t('Entered fine|Введённый штраф|درج جرمانہ')+' · '+money(fine));
+    else rows.push(t('Confirm your fine with the authority|Уточните штраф в уполномоченном органе|حکام سے جرمانہ معلوم کریں'));
+    if(form.elements.historical.checked) {
+      const prior=[5500,10000,15000,17500,20000][index<0?4:index];
+      rows.push(t('Unverified comparison only|Прежняя шкала без подтверждения|پرانا غیر مصدقہ اندازہ')+' · '+money(prior));
+      if(index>=0)rows.push(t('Next historical band|Следующая ступень старой шкалы|پرانی شرح کا اگلا مرحلہ')+' · '+new Date(shift(date,months[index])+day).toISOString().slice(0,10));
+    }
+    if(mode==='exit'){
+      if(now>Date.UTC(2026,11,31)||[3,12,24].some(m=>now===shift(date,m))){
+        rows.push(t('Confirm current exit fee for this date.|Уточните тариф выездной визы на эту дату.|اس تاریخ کی ایگزٹ فیس معلوم کریں۔'));
+        return rows;
+      }
+      let usd=now<shift(date,3)?200:now<shift(date,12)?1100:2200;
+      if(now>shift(date,24)) {
+        let years=2;
+        while(shift(date,12*(years+1))<=now)years++;
+        usd=years*1100;
+        if(shift(date,years*12)!==now) {
+          rows.push(t('Partial additional year. Confirm whether the next USD 1,100 applies.|Неполный год. Уточните, начислят ли ещё 1 100 долларов.|سال نامکمل ہے۔ مزید 1,100 ڈالر کی تصدیق کریں۔'));
+          rows.push('USD '+usd+' – '+(usd+1100));
+          return rows;
+        }
+      }
+      rows.push(t('Exit visa estimate|Оценка сбора за выезд|ایگزٹ کا اندازہ')+' · USD '+format.format(usd));
+      if(Number.isFinite(rate)) {
+        rows.push(money(usd*rate));
+        if(Number.isFinite(fine))rows.push(t('Estimated total|Итого ориентировочно|تخمینی کل')+' · '+money(usd*rate+fine));
+      }
+    }
+    return rows;
+  }
+  function calculate(form){
+    const mode=form.dataset.mode;
+    const values=Array.from(form.querySelectorAll('input[type=date],input[type=number]'),el=>el.valueAsNumber);
+    const [a,b,c,d]=values;
+    if(mode==='tax'){
+      if(b+c>100)return [t('Deductions exceed 100%|Вычеты больше 100%|کٹوتی 100 فیصد سے زیادہ ہے')];
+      return [t('Take-home pay|На руки|خالص تنخواہ')+' · '+money(a*(100-b-c)/100),
+        t('Income tax|Подоходный налог|ٹیکس')+' · '+money(a*b/100),
+        t('Worker contribution|Взнос работника|کارکن کا حصہ')+' · '+money(a*c/100),
+        t('Employer contribution|Взнос работодателя|آجر کا حصہ')+' · '+money(a*d/100),
+        t('Employer cost|Расходы работодателя|آجر کا خرچ')+' · '+money(a*(1+d/100))];
+    }
+    if(mode==='visa')return [form.elements.visaType.value,t('Converted fee|Сбор в сомах|فیس')+' · '+money(a*b),
+      t('Other charges|Другие расходы|دوسرے اخراجات')+' · '+money(c),
+      t('Total|Итого|کل')+' · '+money(a*b+c)];
+    if(mode==='permit')return [t('Document fees|За документы|کاغذات')+' · '+money(a+b),
+      t('Deposit|Залог|ضمانت')+' · '+money(c),t('Service|Услуга|خدمت')+' · '+money(d),
+      t('Total outlay|Общие расходы|کل خرچ')+' · '+money(a+b+c+d)];
+    return overstay(form,values,mode);
+  }
+  document.querySelectorAll('.compute').forEach(form=>{
+    const out=form.querySelector('output');
+    const initial=out.textContent;
+    const link=form.querySelector('.whatsapp');
+    const original=new URL(link.href);
+    link.addEventListener('click',event=>{
+      if (out.textContent===initial) return;
+      event.preventDefault();
+      const draft=new URL(original);
+      draft.searchParams.set('text',draft.searchParams.get('text')+'\n'+out.textContent);
+      window.open(draft.href,'_blank','noopener,noreferrer');
+    });
+    const copy=form.querySelector('.copy');
+    const copyLabel=copy.textContent;
+    copy.onclick=async()=>{
+      try {
+        await navigator.clipboard.writeText(out.textContent);
+        copy.textContent=t('Copied|Скопировано|کاپی ہو گیا');
+      } catch {
+        const selection=window.getSelection();
+        selection.selectAllChildren(out);
+        copy.textContent=t('Select Copy on your device|Выберите «Копировать»|کاپی کا بٹن دبائیں');
+      }
+    };
+    form.oninput=form.onreset=()=>{out.textContent=initial;copy.hidden=true;};
+    form.querySelectorAll('[data-preset]').forEach(btn=>btn.onclick=()=>{
+      const now=today();
+      const input=form.querySelector('input[type=date]');
+      input.valueAsNumber=[now-30*day,shift(now,-3),shift(now,-12),now+20*day][btn.dataset.preset];
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    form.onsubmit=e=>{
+      e.preventDefault();
+      const result=calculate(form).filter(Boolean);
+      copy.hidden=false;
+      copy.textContent=copyLabel;
+      out.textContent=result.join('\n');
+      // Keep estimates out of link attributes used by enhanced analytics.
+      document.dispatchEvent(new CustomEvent('kw-calculation',{detail:form.dataset.mode}));
+      if(innerWidth<760)out.scrollIntoView({block:'center'});
+    };
+  });
+})();

@@ -1,0 +1,187 @@
+"""Offline Playwright smoke tests. Static files only, all internet requests intercepted."""
+import json, shutil, sys
+from pathlib import Path
+from urllib.parse import urlsplit,parse_qs
+from playwright.sync_api import sync_playwright
+
+root=Path(__file__).resolve().parents[1]
+origin='https://kyrgyz.work'
+errors=[]
+drafts=[]
+def respond(route):
+    url=urlsplit(route.request.url)
+    if url.hostname=='kyrgyz.work':
+        file=root/url.path[1:]
+        if file.is_dir():file/='index.html'
+        if file.is_file() and file.resolve().is_relative_to(root):
+            route.fulfill(path=file)
+            return
+    if url.hostname=='wa.me':
+        assert url.path=='/996555746401'
+        drafts.append(parse_qs(url.query).get('text',[''])[0])
+        route.fulfill(status=204)
+    elif url.hostname=='www.googletagmanager.com':
+        route.fulfill(content_type='application/javascript',body='')
+    else:
+        errors.append(route.request.url)
+        route.abort()
+
+def visit(path,w=360):
+    page.set_viewport_size({'width':w,'height':800})
+    assert page.goto(origin+path).ok
+    page.evaluate('document.fonts.ready')
+
+def test_pages():
+    count=0
+    paths=sorted(root.rglob('*.html'))
+    for f in paths:
+        path='/'+str(f.relative_to(root)).removesuffix('index.html')
+        visit(path)
+        for w in (320,390,768,1080,1200,1440):
+            page.set_viewport_size({'width':w,'height':800})
+            assert page.evaluate("""()=>{
+                const el=document.documentElement;
+                return el.scrollWidth<=innerWidth+1 && document.querySelector('header').clientHeight<=86
+                  && (el.lang==='ur')===(el.dir==='rtl')
+                  && document.querySelector('.chat-link').href==='https://wa.me/996555746401'
+                  && document.querySelectorAll('h1').length===1;
+            }"""), (path,w)
+        form=page.locator('form.inquiry')
+        if form.count():
+            count+=1
+            kind=form.get_attribute('data-kind')
+            assert not form.evaluate("f=>f.checkValidity()")
+            assert form.evaluate("""f=>{
+                for(const d of f.querySelectorAll('details')) d.open=true;
+                if(f.parentNode.tagName==='DETAILS')f.parentNode.open=true;
+                for(const e of f.querySelectorAll('input,textarea,select')){
+                    if(e.type==='checkbox')e.checked=true;
+                    else if(e.tagName==='SELECT')e.selectedIndex=1;
+                    else e.value=({tel:'+996555000000',email:'example@example.org',date:'2026-12-30',number:'3'})[e.type]||'TestExample';
+                    e.dispatchEvent(new Event('input',{bubbles:true}));
+                }
+                return f.checkValidity();
+            }"""),path
+            with page.expect_request('https://wa.me/**') as req:
+                form.locator('.send').click()
+            data=parse_qs(urlsplit(req.value.url).query)['text'][0]
+            assert 'TestExample' in data and '+996555000000' in data
+            events=json.dumps(page.evaluate("window.dataLayer.map(e=>Array.from(e))"),default=str)
+            event={'worker':'worker_application','employer':'employer_enquiry','contact':'contact_submission'}[kind]
+            assert event in events and 'whatsapp_click' in events and 'TestExample' not in events and '555000000' not in events
+        assert not errors,(path,errors)
+    print('Passed',len(paths),'pages at six widths and',count,'enquiry forms')
+
+def test_ui(prefix):
+    visit(prefix)
+    page.click('#openNav')
+    assert page.is_visible('#nav')
+    for summary in page.locator('#nav summary').all():
+        summary.click()
+        assert page.is_visible('#nav details[open] a')
+    page.keyboard.press('Escape')
+    page.keyboard.press('Escape')
+    assert not page.is_visible('#nav')
+    page.click('#languages summary')
+    assert page.locator('#languages a:visible').count()==3
+    page.keyboard.press('Escape')
+    assert page.locator('.need').get_attribute('href')==prefix+'employers/#request'
+    page.click('.slider-controls button:last-child')
+    page.wait_for_function('Math.abs(document.querySelector("#industry-list").scrollLeft)>5')
+    page.click('.slider-controls button:first-child')
+    for button in page.locator('[data-sector]').all():
+        button.click()
+        assert page.is_visible('dialog[open]')
+        page.select_option('dialog[open] select',index=0)
+        assert '?trade=' in page.locator('dialog[open] .actions a').first.get_attribute('href')
+        page.click('dialog[open] .close')
+    for btn in page.locator('.audiences button').all():
+        btn.click()
+        assert page.is_visible('#'+btn.get_attribute('aria-controls'))
+    for summary in page.locator('#faq summary').all():
+        summary.click()
+        assert summary.evaluate('el=>el.parentNode.open')
+    page.click('.need')
+    assert page.is_visible('#request .inquiry')
+    visit(prefix+'jobs/')
+    for btn in page.locator('[data-filter]').all():
+        btn.click()
+        key=btn.get_attribute('data-filter')
+        cards=page.locator('[data-group]:visible').all()
+        assert len(cards)>0 and (key=='all' or all(c.get_attribute('data-group')==key for c in cards))
+    visit(prefix+'pages/?q=visa')
+    assert page.locator('.results a:visible').count()
+    page.fill('#pagequery','unmatched297382')
+    assert not page.locator('.results a:visible').count()
+    page.fill('#pagequery','')
+    for btn in page.locator('[data-section]').all():
+        btn.click()
+        assert page.locator('.results:visible').count()>0
+    visit(prefix+'employers/?trade=masons#request',1440)
+    assert page.input_value('#industry') and page.input_value('#roles')
+    page.click('#languages summary')
+    page.click('#languages a[lang=ur]')
+    assert page.evaluate('localStorage.getItem("kw-language")')=='ur'
+    assert page.input_value('#roles') and page.input_value('#industry')
+    visit('/jobs/')
+    assert page.url==origin+'/jobs/' and page.is_visible('#suggest a[lang=ur]')
+    page.click('#suggest button')
+    assert not page.is_visible('#suggest')
+    print('Passed controls',prefix)
+
+def test_calculators(prefix):
+    for path in ['calculator/','help/exit-visa-calculator/']:
+        visit(prefix+path)
+        if path.startswith('help/'):
+            for preset,expiry in enumerate(['2026-11-16','2026-09-16','2025-12-16','2027-01-05']):
+                page.click(f'#panel-exit [data-preset="{preset}"]')
+                assert page.input_value('#exitExpiry')==expiry
+        for mode,values,expected in [
+            ('protocol',['2026-12-01','3000'],'3,000 KGS'),
+            ('exit',['2026-12-01','5500','87'],'22,900 KGS'),
+            ('visa',['10','80','0'],'800 KGS'),
+            ('tax',['10000','10','10','2.25'],'8,000 KGS'),
+            ('permit',['1','2','3','4'],'10 KGS')]:
+            page.click('#tab-'+mode)
+            form=page.locator('form[data-mode='+mode+']')
+            for field,value in zip(form.locator('[type=number],[type=date]').all(),values,strict=True):
+                field.fill(value)
+            if mode=='protocol':form.locator('[type=checkbox]').check()
+            form.locator('.btn').click()
+            output=form.locator('output')
+            assert expected in output.inner_text(),(mode,output.inner_text())
+            assert page.evaluate("dataLayer.some(e=>e[1]==='calculator_use')")
+            if mode=='protocol':
+                assert '5,500 KGS' in output.inner_text()
+                form.locator('.copy').click()
+                assert '5,500 KGS' in page.evaluate('navigator.clipboard.readText()')
+            if mode=='exit':
+                with page.context.expect_event('request',predicate=lambda req:req.url.startswith('https://wa.me/')) as req:
+                    form.locator('.whatsapp').click()
+                assert expected in parse_qs(urlsplit(req.value.url).query)['text'][0]
+                for date,expected2 in [('2026-12-17','0 KGS'),('2026-09-16',None),('2026-08-31','USD 1,100'),('2025-11-30','USD 2,200')]:
+                    page.fill('#exitExpiry',date)
+                    form.locator('.btn').click()
+                    result=output.inner_text()
+                    assert expected2 in result if expected2 else 'USD' not in result
+            form.locator('[type=reset]').click()
+            assert expected not in output.inner_text()
+    print('Passed both calculators',prefix)
+
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path=shutil.which('chromium'))
+    ctx=b.new_context(locale='en-US',reduced_motion='reduce',service_workers='block')
+    ctx.grant_permissions(['clipboard-read','clipboard-write'],origin=origin)
+    ctx.route('**/*',respond)
+    page=ctx.new_page()
+    page.set_default_timeout(4000)
+    page.clock.set_fixed_time('2026-12-16T13:00:00Z')
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    if '--pages' not in sys.argv:
+        for prefix in ['/','/ru/','/ur/']:
+            test_ui(prefix)
+            test_calculators(prefix)
+    if '--controls' not in sys.argv:test_pages()
+    assert not errors,errors
+    print('Intercepted',len(drafts),'WhatsApp requests. No network traffic sent.')
+    b.close()
