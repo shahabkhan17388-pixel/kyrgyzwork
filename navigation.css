@@ -291,3 +291,5 @@ footer.kwfoot{background:radial-gradient(ellipse at 90% 0%,#1a4165 0%,transparen
 @media(max-width:480px){html{scroll-padding-top:82px}.kwtop .kwbar{width:92%;gap:6px;min-height:64px}.kwtop .brand{width:clamp(125px,42vw,175px);max-width:46vw}.kwtop #chooseLang{min-width:54px;padding-inline:7px 18px;background-position:right 5px center}.kwtop #openNav{padding-inline:10px;font-size:14px;gap:5px}.kwtop .kwtools{gap:5px}.kwtop #openNav svg{display:inline-block;width:19px;height:19px}.kwfoot{padding-top:28px!important}.kwfoot .kw-footer-layout{gap:18px 12px}.kwfoot .kw-footer-brandline{max-width:36ch}.kwfoot .kw-footer-group>a{min-height:40px}.kwfoot .kw-footer-bottom{align-items:center}.kwfoot .kw-footer-layout .kwcontact{border-top:1px solid #ffffff25;padding-top:16px}}
 @media(max-width:340px){.kwtop #openNav svg{display:none}.kwtop .brand{width:122px}}
 @media(prefers-reduced-motion:reduce){.kwtop .kwlinks a::after{transition:none}}
+
+@media(max-width:1200px){.kwtop .kwbar{min-height:68px;display:flex;padding:0}.kwtop .kwlinks{display:none}}
