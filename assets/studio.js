@@ -65,9 +65,9 @@
       'form.note': 'Your details go straight to our team on WhatsApp. Never send money before written terms are agreed.',
 
       'jobs.breadcrumb': 'Find Jobs',
-      'jobs.kicker': 'Current pathways',
-      'jobs.title': 'What kind of work are you looking for?',
-      'jobs.lead': 'These are recruitment categories, not a guarantee that every role is open right now. Availability, salary and conditions must always be confirmed individually.',
+      'jobs.kicker': 'Job categories',
+      'jobs.title': 'Explore job categories',
+      'jobs.lead': 'Select a trade to see typical roles. Contact us to confirm vacancies, pay and working conditions.',
       'jobs.cat1': 'Construction',
       'jobs.title1': 'Construction workers',
       'jobs.desc1': 'Site work, concrete support, material handling and finishing assistance for active projects in Kyrgyzstan.',
@@ -91,12 +91,12 @@
       'jobs.view': 'View role',
       'jobs.viewall': 'See all job categories',
 
-      'jobhero.kicker': 'Careers · Kyrgyzstan · South Asia',
-      'jobhero.line1': 'Find work with',
-      'jobhero.line2': 'the facts in front of you.',
-      'jobhero.lead': 'Explore recruitment categories, understand what must be confirmed, and send one clear introduction to our team on WhatsApp.',
+      'jobhero.kicker': 'For workers',
+      'jobhero.line1': 'Find work',
+      'jobhero.line2': 'in Kyrgyzstan.',
+      'jobhero.lead': 'Explore nine trades and share your skills on WhatsApp. Workers pay no recruitment or placement fees.',
       'jobhero.apply': 'Apply via WhatsApp',
-      'jobhero.process': 'How the process works',
+      'jobhero.process': 'Browse trades',
       'jobhero.stat1': 'Recruitment categories',
       'jobhero.stat2': 'Languages supported',
       'jobhero.stat3': 'Worker placement fee',
@@ -291,11 +291,11 @@
       'jobs.viewall': 'تمام ملازمتوں کی اقسام دیکھیں',
 
       'jobhero.kicker': 'کیریئر · کرغزستان · جنوبی ایشیا',
-      'jobhero.line1': 'کام تلاش کریں،',
-      'jobhero.line2': 'حقائق کے ساتھ۔',
+      'jobhero.line1': 'کام تلاش کریں',
+      'jobhero.line2': 'کرغزستان میں',
       'jobhero.lead': 'بھرتی کی اقسام دیکھیں، جن باتوں کی تصدیق ضروری ہے انہیں سمجھیں اور ایک واضح تعارف واٹس ایپ پر ہماری ٹیم کو بھیجیں۔',
       'jobhero.apply': 'واٹس ایپ پر درخواست دیں',
-      'jobhero.process': 'طریقۂ کار',
+      'jobhero.process': 'کام کے شعبے',
       'jobhero.stat1': 'بھرتی کی اقسام',
       'jobhero.stat2': 'معاونت زبانیں',
       'jobhero.stat3': 'کارکن پلیسمنٹ فیس',
@@ -491,10 +491,10 @@
 
       'jobhero.kicker': 'Карьера · Кыргызстан · Южная Азия',
       'jobhero.line1': 'Найдите работу',
-      'jobhero.line2': 'с фактами на руках.',
+      'jobhero.line2': 'в Кыргызстане.',
       'jobhero.lead': 'Изучите направления подбора, поймите, что нужно подтвердить, и отправьте короткое представление команде в WhatsApp.',
       'jobhero.apply': 'Подать заявку в WhatsApp',
-      'jobhero.process': 'Как работает процесс',
+      'jobhero.process': 'Все профессии',
       'jobhero.stat1': 'Категории подбора',
       'jobhero.stat2': 'Поддерживаемые языки',
       'jobhero.stat3': 'Плата работника за подбор',
@@ -808,9 +808,13 @@
   var cards = Array.prototype.slice.call(document.querySelectorAll('[data-st-category]'));
   if (filters.length && cards.length) {
     filters.forEach(function (button) {
+      button.setAttribute('aria-pressed',button.classList.contains('active'));
       button.addEventListener('click', function () {
         var value = button.getAttribute('data-st-filter');
-        filters.forEach(function (b) { b.classList.toggle('active', b === button); });
+        filters.forEach(function (b) {
+          b.classList.toggle('active', b === button);
+          b.setAttribute('aria-pressed', b === button);
+        });
         cards.forEach(function (card) {
           card.hidden = value !== 'all' && card.getAttribute('data-st-category') !== value;
         });
