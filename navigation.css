@@ -191,3 +191,6 @@ body:has(.hero) #jobs .tile{min-height:78px;padding:12px 10px;font-size:15px}
 .kwfoot .kw-email-directory a{min-height:60px}
 }
 @media(prefers-reduced-motion:reduce){body:has(.hero) #jobs .tile:hover{transform:none}}
+
+.feature .btn:not(.outline):not(.dark){background:#102b4e;color:#fff}
+.kw-email-directory a:focus-visible{outline-offset:2px}
