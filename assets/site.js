@@ -6,15 +6,15 @@ window.dataLayer=window.dataLayer||[];
 window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
 window.gtag('js',new Date());
 window.gtag('config',GA_ID);
-// Track WhatsApp contact actions across pages using the shared site script.
-function trackWhatsApp(action,link){
+// Keep the prefilled WhatsApp message on the handoff path, never in analytics.
+const analyticsPage=()=>window.location.origin+window.location.pathname;
+function trackWhatsApp(action){
   if(typeof window.gtag!=='function')return;
   window.gtag('event','whatsapp_click',{
     contact_method:'WhatsApp',
     interaction_type:action,
-    link_url:link||'https://wa.me/'+PHONE,
     link_text:document.title,
-    page_location:window.location.href,
+    page_location:analyticsPage(),
     page_title:document.title,
     transport_type:'beacon'
   });
@@ -24,8 +24,8 @@ document.addEventListener('click',function(event){
   if(!target)return;
   const anchor=target.closest('a[href*="wa.me/"]');
   const button=target.closest('[data-wa]');
-  if(anchor)trackWhatsApp('whatsapp_link',anchor.href);
-  else if(button)trackWhatsApp('whatsapp_button','https://wa.me/'+PHONE);
+  if(button)trackWhatsApp('whatsapp_button');
+  else if(anchor)trackWhatsApp('whatsapp_link');
 },true);
 const gaScript=document.createElement('script');
 gaScript.async=true;
@@ -41,7 +41,14 @@ const labels={
 function getLang(){try{return localStorage.getItem('kw-language')||'en'}catch(e){return 'en'}}
 function setLang(lang){if(!labels[lang])lang='en';try{localStorage.setItem('kw-language',lang)}catch(e){}document.documentElement.lang=lang;document.documentElement.dir=lang==='ur'?'rtl':'ltr';document.body.dir=lang==='ur'?'rtl':'ltr';qsa('[data-lang]').forEach(b=>{b.classList.toggle('active',b.dataset.lang===lang);b.setAttribute('aria-pressed',String(b.dataset.lang===lang))});qsa('[data-locale]').forEach(el=>{el.hidden=el.dataset.locale!==lang});}
 qsa('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));setLang(getLang());
-qsa('[data-wa]').forEach(b=>b.addEventListener('click',()=>{location.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(b.dataset.wa||'Hello KYRGYZ WORK')}));
+document.addEventListener('click',event=>{
+ const button=event.target instanceof Element?event.target.closest('[data-wa]'):null;
+ if(!button)return;
+ event.preventDefault();
+ const destination='https://wa.me/'+PHONE+'?text='+encodeURIComponent(button.dataset.wa||'Hello KYRGYZ WORK');
+ if(button.hasAttribute('data-wa-new-tab'))window.open(destination,'_blank','noopener,noreferrer');
+ else window.location.href=destination;
+});
 qsa('[data-whatsapp-form]').forEach(form=>form.addEventListener('submit',e=>{
  e.preventDefault();
  if(!form.reportValidity())return;
@@ -51,11 +58,11 @@ qsa('[data-whatsapp-form]').forEach(form=>form.addEventListener('submit',e=>{
  const title=(form.dataset.title||'').toLowerCase();
  const leadType=title.includes('employer')?'employer_enquiry':'worker_registration';
  const eventName=leadType==='employer_enquiry'?'employer_enquiry_submit':'worker_registration_submit';
- trackWhatsApp('whatsapp_form',destination);
+ trackWhatsApp('whatsapp_form');
  let redirected=false;
  const goToWhatsApp=()=>{if(redirected)return;redirected=true;window.location.href=destination};
  if(typeof window.gtag==='function'){
-   const params={lead_type:leadType,form_name:form.dataset.title||'KYRGYZ WORK enquiry',page_location:window.location.href,transport_type:'beacon'};
+   const params={lead_type:leadType,form_name:form.dataset.title||'KYRGYZ WORK enquiry',page_location:analyticsPage(),transport_type:'beacon'};
    window.gtag('event','generate_lead',params);
    window.gtag('event',eventName,{...params,event_callback:goToWhatsApp,event_timeout:1500});
    window.setTimeout(goToWhatsApp,1800);
@@ -84,7 +91,7 @@ if(calc){
  qs('#mainAmount',calc).textContent=money(fine)+' KGS';
  const feeBox=qs('#exitAmountBox',calc),totalBox=qs('#totalAmountBox',calc);
  feeBox.hidden=mode!=='exit';totalBox.hidden=mode!=='exit';
- if(mode==='exit'){qs('#exitAmount',calc).textContent='$'+money(ex.usd)+' · '+money(ex.kgs)+' KGS';qs('#totalAmount',calc).textContent=money(fine+ex.kgs)+' KGS';wa.hidden=false;wa.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent('Hello KYRGYZ WORK. I need exit-visa assistance. Visa expiry date: '+date.value+'. Please advise the next steps and required documents.')}
+ if(mode==='exit'){qs('#exitAmount',calc).textContent='$'+money(ex.usd)+' · '+money(ex.kgs)+' KGS';qs('#totalAmount',calc).textContent=money(fine+ex.kgs)+' KGS';wa.hidden=false;wa.dataset.wa='Hello KYRGYZ WORK. I need exit-visa assistance. Visa expiry date: '+date.value+'. Please advise the next steps and required documents.'}
  else{wa.hidden=true}
  front.hidden=true;out.hidden=false;calc.classList.add('show-result');out.scrollIntoView({behavior:'smooth',block:'start'});
  };
