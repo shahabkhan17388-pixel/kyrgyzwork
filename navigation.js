@@ -128,8 +128,8 @@ if(pathname==='/guides/' && (['#library','#guide-help','#kwBlogSearch','#kwBlogG
    const children=Array.from(section.children).slice(1);
    const paragraphs=children.filter(e=>e.tagName==='P');
    // Additional paragraphs remain expanded; readers can collapse them without losing text or references.
-   if(children.length>=3&&paragraphs.length===children.length){
-    const details=document.createElement('details');details.className='kw-read-more';details.open=true;
+   if(children.length>=2&&paragraphs.length===children.length&&paragraphs.slice(1).some(p=>p.textContent.trim().length>150)){
+    const details=document.createElement('details');details.className='kw-read-more';details.open=!/hire-|jobs-in-kyrgyzstan-from-pakistan|avoid-recruitment-scams/.test(path);
     const summary=document.createElement('summary');summary.textContent=tr('Further details|Подробнее|مزید تفصیل');details.append(summary);
     paragraphs.slice(1).forEach(p=>details.append(p));section.append(details);
    }
