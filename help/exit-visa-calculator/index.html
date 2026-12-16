@@ -1,2 +1,336 @@
-<!doctype html><html lang="en" dir="ltr"><head><meta charset=utf-8><meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1b35"><title>Visa &amp; pay calculator | Kyrgyz Work</title><meta name="description" content="Estimate visa overstay fines in Kyrgyzstan, exit visa costs, currency conversion and monthly pay."><link rel="canonical" href="https://kyrgyz.work/calculator/"><link rel="alternate" hreflang="en" href="https://kyrgyz.work/calculator/"><link rel="alternate" hreflang="ru" href="https://kyrgyz.work/ru/calculator/"><link rel="alternate" hreflang="ur" href="https://kyrgyz.work/ur/calculator/"><meta property="og:title" content="Visa &amp; pay calculator"><meta property="og:image" content="https://kyrgyz.work/worker.webp"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/theme.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Visa & pay calculator","description":"Estimate visa overstay fines in Kyrgyzstan, exit visa costs, currency conversion and monthly pay.","url":"https://kyrgyz.work/calculator/","inLanguage":"en","publisher":{"@type":"Organization","name":"Kyrgyz Work","url":"https://kyrgyz.work/"}}</script></head><body><main><header class=wrap><a class="brand" dir=ltr href="/"><img src="/kw-brand.jpg" alt="Kyrgyz Work" width="1536" height="1024"></a><nav onclick="this.classList.remove('open')"><button onclick="ask(0)">Find work</button><a href="/#jobs">Industries</a><a href="/guides/">Guides</a><a href="/calculator/">Calculator</a></nav><div class=row><label class=lang><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .01 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg><select aria-label="Language" onchange="location.href=this.value"><option value="/calculator/" selected>EN</option><option value="/ru/calculator/" >RU</option><option value="/ur/calculator/" >اردو</option></select></label><a class="btn dark" href="https://wa.me/996555746401"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17a10 10 0 1 1 4 4l-6 1zM8 11h.1m4 0h.1m4 0h.1"/></svg> WhatsApp</a><button class=menu aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
-<div class="wrap tools"><a class=more href="/">‹ Home</a><h1>Visa & pay calculator</h1><div class=tabs><button onclick="choose(0)">Overstay fine</button><button onclick="choose(1)">Exit visa + fine</button><button onclick="choose(2)">USD to KGS</button><button onclick="choose(3)">Monthly pay</button></div><div class=machine><div><form id=numbers></form><small id=basis></small></div><div><div class=orbit><div id=answer aria-live=polite></div></div><button type="button" class="wa-help" style="width:100%"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17a10 10 0 1 1 4 4l-6 1zM8 11h.1m4 0h.1m4 0h.1"/></svg>Ask about this on WhatsApp ↗</button></div></div><details><summary>How estimates work</summary><p>We count from the day after expiry. Calendar month anniversaries are included in the earlier band. Confirm boundary dates. We use 100 KGS per unit. For stays over two years or after 31 Dec 2026, confirm exit fees separately. Payroll uses gross pay for each rate.</p><a class=more href="https://zakon.kg/law/kop-kr/st-431/">§ 431 ↗</a> · <a class=more href="https://cbd.minjust.gov.kg/7-54785/edition/52371/ru">№ 312 ↗</a> · <a class=more href="https://www.nbkr.kg/">NBKR ↗</a></details></div><footer><div class=wrap><a class="brand" dir=ltr href="/"><img src="/kw-brand.jpg" alt="Kyrgyz Work" width="1536" height="1024"></a><a href="https://wa.me/996555746401" dir=ltr>WhatsApp &nbsp; +996 555 746 401</a><a href="#">↑ Back to top</a><div class=morelinks><a href="/jobs/">Jobs</a><a href="/worker-registration/">Worker registration</a><a href="/employers/">Employer request</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></div></div></footer></main><dialog></dialog><script src="/site.js"></script><script src="/calc.js"></script></body></html>
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/theme.css"><title>Kyrgyzstan Visa Overstay &amp; Exit Visa Calculator | KYRGYZ WORK</title>
+<meta name="description" content="Estimate Kyrgyzstan overstay protocol fines and exit-visa fees using your visa expiry date. Confirm amounts with authorities.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KYRGYZ WORK">
+<meta property="og:title" content="Kyrgyzstan Visa Overstay &amp; Exit Visa Calculator | KYRGYZ WORK">
+<meta property="og:description" content="Estimate common immigration charges and a basic payroll illustration. Guidance only — confirm official amounts with the relevant authorities.">
+<meta property="og:url" content="https://kyrgyz.work/help/exit-visa-calculator/">
+<meta property="og:image" content="https://kyrgyz.work/header-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Kyrgyzstan Visa Overstay & Exit Visa Calculator","url":"https://kyrgyz.work/help/exit-visa-calculator/","inLanguage":["en","ur","ru"],"description":"Free guidance calculators for overstay protocol fines, exit-visa fees, visa payment conversion and payroll estimates. Estimates only; confirm official amounts with the relevant authorities.","publisher":{"@type":"Organization","name":"KYRGYZ WORK","url":"https://kyrgyz.work/"}}</script>
+<link rel="canonical" href="https://kyrgyz.work/help/exit-visa-calculator/"><script>try{let language=new URLSearchParams(location.search).get("lang");if(["en","ru","ur"].includes(language))localStorage.setItem("kw-language",language)}catch{}</script><link rel="stylesheet" href="/navigation.css?v=1"></head><body><header class="kwtop"><div class="kwbar"><a class="brand" href="/"><img src="/kw-brand.jpg" width="1536" height="1024" alt="Kyrgyz Work"></a><nav class="kwlinks"><a href="/jobs/">Jobs</a><a href="/employers/">Employers</a><a href="/kyrgyzstan-visa/">Visas</a><a href="/blog/">Blog</a><a href="/guides/">Guides</a><a href="/calculator/">Calculator</a></nav><div class="kwtools"><select id="chooseLang" aria-label="Language"><option value="/help/exit-visa-calculator/?lang=en" selected>EN</option><option value="/help/exit-visa-calculator/?lang=ru" >RU</option><option value="/help/exit-visa-calculator/?lang=ur" >اردو</option></select><button id="openNav" aria-controls="navigator" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Menu</button></div></div></header><main id="main" class="legacy ">
+
+  <section class="st-pagehero">
+    <div class="st-container st-pagehero__grid">
+      <div class="st-reveal">
+        <span class="st-kicker st-kicker--light"><span data-locale="en">KYRGYZ WORK · Practical tools</span><span data-locale="ur">KYRGYZ WORK · عملی ٹولز</span><span data-locale="ru">KYRGYZ WORK · Полезные инструменты</span></span>
+        <h1>
+          <span data-locale="en">Visa costs, <em>made clear.</em></span>
+          <span data-locale="ur">ویزا اخراجات، <em>واضح طور پر۔</em></span>
+          <span data-locale="ru">Расходы на визу — <em>понятно.</em></span>
+        </h1>
+        <p class="st-lead">
+          <span data-locale="en">Estimate common immigration charges and a basic payroll illustration. See each amount separately, understand the assumptions, and confirm official payments before acting.</span>
+          <span data-locale="ur">امیگریشن اخراجات اور تنخواہ کا بنیادی تخمینہ الگ الگ دیکھیں۔ کسی بھی ادائیگی سے پہلے سرکاری رقم کی تصدیق کریں۔</span>
+          <span data-locale="ru">Рассчитайте ориентировочные миграционные платежи и базовые начисления по зарплате. Проверяйте официальные суммы перед оплатой.</span>
+        </p>
+        <div class="st-actions">
+          <a class="st-btn st-btn--gold" href="#calculator"><span data-locale="en">Open the calculator</span><span data-locale="ur">کیلکولیٹر کھولیں</span><span data-locale="ru">Открыть калькулятор</span></a>
+          <a class="st-btn st-btn--ghost" href="https://wa.me/996555746401" target="_blank" rel="noopener"><span data-locale="en">Ask us on WhatsApp</span><span data-locale="ur">واٹس ایپ پر پوچھیں</span><span data-locale="ru">Спросите в WhatsApp</span></a>
+        </div>
+        <div class="st-pagehero__meta">
+          <span><span data-locale="en">4 separate calculators</span><span data-locale="ur">4 الگ کیلکولیٹر</span><span data-locale="ru">4 отдельных калькулятора</span></span>
+          <span><span data-locale="en">English · Urdu · Russian</span><span data-locale="ur">انگریزی · اردو · روسی</span><span data-locale="ru">Английский · Урду · Русский</span></span>
+          <span><span data-locale="en">No passport number required</span><span data-locale="ur">پاسپورٹ نمبر درکار نہیں</span><span data-locale="ru">Паспортные данные не нужны</span></span>
+        </div>
+      </div>
+      <div class="st-pagehero__art" aria-hidden="true">
+        <div class="st-hero-orbit"></div>
+        <div class="st-hero-card">
+          <small><span data-locale="en">Practical tools</span><span data-locale="ur">عملی ٹولز</span><span data-locale="ru">Практические инструменты</span></small>
+          <strong><span data-locale="en">Clear estimates. No surprises.</span><span data-locale="ur">واضح تخمینہ۔ کوئی تعجب نہیں۔</span><span data-locale="ru">Понятные расчёты. Без сюрпризов.</span></strong>
+          <p><span data-locale="en">Four separate calculations, each with its own assumptions and official sources.</span><span data-locale="ur">چار الگ تخمینے، ہر ایک کی اپنی شرائط اور سرکاری حوالہ جات کے ساتھ۔</span><span data-locale="ru">Четыре отдельных расчёта, у каждого — свои допущения и официальные источники.</span></p>
+          <ul>
+            <li><span data-locale="en">Overstay protocol fine</span><span data-locale="ur">زائد قیام پروٹوکول جرمانہ</span><span data-locale="ru">Штраф за просрочку визы</span></li>
+            <li><span data-locale="en">Exit visa + fine</span><span data-locale="ur">ایگزٹ ویزا + جرمانہ</span><span data-locale="ru">Выездная виза + штраф</span></li>
+            <li><span data-locale="en">Visa payment conversion</span><span data-locale="ur">ویزا رقم کی تبدیلی</span><span data-locale="ru">Пересчёт визового платежа</span></li>
+            <li><span data-locale="en">Monthly payroll estimate</span><span data-locale="ur">ماہانہ تنخواہ تخمینہ</span><span data-locale="ru">Расчёт зарплаты за месяц</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="st-section st-section--paper" id="calculator">
+    <div class="st-container">
+      <div class="st-section-head">
+        <span class="st-kicker"><span data-locale="en">Estimates · Verify official amounts</span><span data-locale="ur">تخمینہ · سرکاری رقم کی تصدیق کریں</span><span data-locale="ru">Оценка · Проверьте официальные суммы</span></span>
+        <h2><span data-locale="en">Choose the service you need</span><span data-locale="ur">اپنی مطلوبہ سروس منتخب کریں</span><span data-locale="ru">Выберите нужную услугу</span></h2>
+        <p class="st-lead"><span data-locale="en">Simple estimates. No passport number required.</span><span data-locale="ur">آسان تخمینہ۔ پاسپورٹ نمبر درکار نہیں۔</span><span data-locale="ru">Простые расчёты. Паспортные данные не нужны.</span></p>
+      </div>
+
+      <div class="st-actions">
+        <a class="st-btn st-btn--outline st-btn--sm" href="https://www.evisa.e-gov.kg/" target="_blank" rel="noopener"><span data-locale="en">Open official e-Visa portal ↗</span><span data-locale="ur">سرکاری ای ویزا پورٹل کھولیں ↗</span><span data-locale="ru">Открыть официальный портал e-Visa ↗</span></a>
+      </div>
+
+      <div class="st-calc-tabs" role="tablist" aria-label="Calculator type">
+        <button class="st-calc-tab" id="tab-protocol" type="button" role="tab" aria-selected="true" aria-controls="panel-protocol" data-calc-tab="protocol">
+          <span data-locale="en">Protocol fine</span><span data-locale="ur">پروٹوکول جرمانہ</span><span data-locale="ru">Штраф</span>
+        </button>
+        <button class="st-calc-tab" id="tab-exit" type="button" role="tab" aria-selected="false" aria-controls="panel-exit" data-calc-tab="exit">
+          <span data-locale="en">Exit visa + fine</span><span data-locale="ur">ایگزٹ ویزا + جرمانہ</span><span data-locale="ru">Выездная виза + штраф</span>
+        </button>
+        <button class="st-calc-tab" id="tab-visa" type="button" role="tab" aria-selected="false" aria-controls="panel-visa" data-calc-tab="visa">
+          <span data-locale="en">Visa fee</span><span data-locale="ur">ویزا فیس</span><span data-locale="ru">Визовый сбор</span>
+        </button>
+        <button class="st-calc-tab" id="tab-tax" type="button" role="tab" aria-selected="false" aria-controls="panel-tax" data-calc-tab="tax">
+          <span data-locale="en">Payroll tax</span><span data-locale="ur">تنخواہ ٹیکس</span><span data-locale="ru">Налоги с зарплаты</span>
+        </button>
+      </div>
+
+      <div class="st-calc-workspace">
+
+        <!-- 01 · Protocol fine -->
+        <section class="st-calc-panel" id="panel-protocol" role="tabpanel" aria-labelledby="tab-protocol" data-calc-panel="protocol">
+          <h2><span data-locale="en">Check your visa expiry date</span><span data-locale="ur">اپنے ویزا کی آخری تاریخ چیک کریں</span><span data-locale="ru">Проверьте срок действия визы</span></h2>
+          <p>
+            <span data-locale="en">Enter the expiry date written on your visa. We’ll show whether your visa is still valid and an indicative fine if it has expired.</span>
+            <span data-locale="ur">اپنے ویزا پر لکھی آخری تاریخ درج کریں۔ ہم بتائیں گے کہ ویزا ابھی درست ہے یا ختم ہو چکا ہے، اور ممکنہ جرمانے کا تخمینہ بھی دیں گے۔</span>
+            <span data-locale="ru">Введите дату окончания визы. Мы покажем, действует ли виза, и примерную сумму штрафа, если срок уже истёк.</span>
+          </p>
+          <div class="st-calc-fields">
+            <div class="st-calc-field">
+              <label for="protocolExpiry">
+                <span data-locale="en">Visa expiry date</span><span data-locale="ur">ویزا ختم ہونے کی تاریخ</span><span data-locale="ru">Дата окончания визы</span>
+              </label>
+              <input id="protocolExpiry" type="date" required>
+              <small>
+                <span data-locale="en">Use the date printed on your visa.</span><span data-locale="ur">ویزا پر لکھی ہوئی تاریخ استعمال کریں۔</span><span data-locale="ru">Укажите дату, напечатанную на визе.</span>
+              </small>
+            </div>
+          </div>
+          <div class="st-calc-action">
+            <button type="button" class="st-btn st-btn--navy" data-calc-run="protocol"><span data-locale="en">Check my visa</span><span data-locale="ur">ویزا چیک کریں</span><span data-locale="ru">Проверить визу</span></button>
+            <button type="button" class="st-btn st-btn--outline" data-calc-reset="protocol"><span data-locale="en">Clear</span><span data-locale="ur">صاف کریں</span><span data-locale="ru">Очистить</span></button>
+          </div>
+          <div class="st-calc-error" data-calc-error="protocol" role="alert"></div>
+          <div class="st-calc-result" data-calc-result="protocol" hidden aria-live="polite">
+            <h3><span data-locale="en">Your result</span><span data-locale="ur">آپ کا نتیجہ</span><span data-locale="ru">Ваш результат</span></h3>
+            <div class="st-calc-status" data-out="protocol-status" data-state="ok"></div>
+            <div class="st-calc-metrics">
+              <div class="st-calc-metric st-calc-metric--total">
+                <small><span data-locale="en">Estimated fine today</span><span data-locale="ur">آج کا تخمینی جرمانہ</span><span data-locale="ru">Ориентировочный штраф на сегодня</span></small>
+                <strong data-out="protocol-total">—</strong>
+              </div>
+              <div class="st-calc-metric">
+                <small><span data-locale="en">Calculation basis</span><span data-locale="ur">حساب کی بنیاد</span><span data-locale="ru">Основание расчёта</span></small>
+                <strong>Article 431</strong>
+              </div>
+              <div class="st-calc-metric">
+                <small><span data-locale="en">Currency</span><span data-locale="ur">کرنسی</span><span data-locale="ru">Валюта</span></small>
+                <strong>KGS</strong>
+              </div>
+            </div>
+            <p class="st-calc-next" data-out="protocol-next"></p>
+            <div class="st-alert">
+              <span data-locale="en">Important: the fine may increase the longer you stay after your visa expires. This is an estimate based on the website’s current guide amounts, not an official decision. The authorities confirm the actual amount.</span>
+              <span data-locale="ur">اہم: ویزا ختم ہونے کے بعد جتنا زیادہ قیام ہوگا، جرمانہ بڑھ سکتا ہے۔ یہ ویب سائٹ کے موجودہ تخمینی اعداد پر مبنی ہے، سرکاری فیصلہ نہیں۔ اصل رقم متعلقہ حکام طے کرتے ہیں۔</span>
+              <span data-locale="ru">Важно: чем дольше вы остаетесь после окончания визы, тем выше может стать штраф. Это ориентировочный расчёт по суммам на сайте, а не официальное решение. Точную сумму определяют компетентные органы.</span>
+            </div>
+            <div class="st-calc-action">
+              <button type="button" class="st-btn st-btn--navy" data-out="protocol-wa" data-wa="" data-wa-new-tab><span data-locale="en">Apply through us</span><span data-locale="ur">ہمارے ذریعے درخواست دیں</span><span data-locale="ru">Подать через нас</span></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 · Exit visa + fine -->
+        <section class="st-calc-panel" id="panel-exit" role="tabpanel" aria-labelledby="tab-exit" data-calc-panel="exit" hidden>
+          <h2><span data-locale="en">Exit visa + protocol fine</span><span data-locale="ur">ایگزٹ ویزا + پروٹوکول جرمانہ</span><span data-locale="ru">Выездная виза + штраф</span></h2>
+          <p>
+            <span data-locale="en">One date gives you the full estimated government cost. The protocol fine is included in the total.</span>
+            <span data-locale="ur">ایک تاریخ درج کریں اور سرکاری اخراجات کا مکمل تخمینہ دیکھیں۔ پروٹوکول جرمانہ بھی کل رقم میں شامل ہے۔</span>
+            <span data-locale="ru">Укажите одну дату и получите общую ориентировочную сумму государственных платежей. Штраф уже включён в итог.</span>
+          </p>
+          <div class="st-calc-fields">
+            <div class="st-calc-field">
+              <label for="exitExpiry">
+                <span data-locale="en">Visa expiry date</span><span data-locale="ur">ویزا ختم ہونے کی تاریخ</span><span data-locale="ru">Дата окончания визы</span>
+              </label>
+              <input id="exitExpiry" type="date" required>
+              <small>
+                <span data-locale="en">Enter the date printed on your visa.</span><span data-locale="ur">ویزا پر لکھی ہوئی تاریخ درج کریں۔</span><span data-locale="ru">Укажите дату, напечатанную на визе.</span>
+              </small>
+            </div>
+          </div>
+          <div class="st-calc-action">
+            <button type="button" class="st-btn st-btn--navy" data-calc-run="exit"><span data-locale="en">Calculate total cost</span><span data-locale="ur">کل اخراجات معلوم کریں</span><span data-locale="ru">Рассчитать общую сумму</span></button>
+            <button type="button" class="st-btn st-btn--outline" data-calc-reset="exit"><span data-locale="en">Clear</span><span data-locale="ur">صاف کریں</span><span data-locale="ru">Очистить</span></button>
+          </div>
+          <div class="st-calc-error" data-calc-error="exit" role="alert"></div>
+          <div class="st-calc-result" data-calc-result="exit" hidden aria-live="polite">
+            <h3><span data-locale="en">Your estimated exit cost</span><span data-locale="ur">آپ کے اخراجات کا تخمینہ</span><span data-locale="ru">Ориентировочная стоимость выезда</span></h3>
+            <div class="st-calc-status" data-out="exit-status" data-state="ok"></div>
+            <div class="st-calc-metrics">
+              <div class="st-calc-metric">
+                <small><span data-locale="en">Article 431 protocol fine</span><span data-locale="ur">آرٹیکل 431 پروٹوکول جرمانہ</span><span data-locale="ru">Штраф по статье 431</span></small>
+                <strong data-out="exit-protocol">—</strong>
+              </div>
+              <div class="st-calc-metric">
+                <small><span data-locale="en">Exit visa fee</span><span data-locale="ur">ایگزٹ ویزا فیس</span><span data-locale="ru">Сбор за выездную визу</span></small>
+                <strong data-out="exit-visa">—</strong>
+              </div>
+              <div class="st-calc-metric st-calc-metric--total">
+                <small><span data-locale="en">Estimated total (government fees)</span><span data-locale="ur">کل تخمینی سرکاری فیس</span><span data-locale="ru">Итого (государственные платежи)</span></small>
+                <strong data-out="exit-total">—</strong>
+              </div>
+            </div>
+            <p class="st-calc-next" data-out="exit-usd-note"></p>
+            <p class="st-calc-next" data-out="exit-next"></p>
+            <div class="st-alert">
+              <span data-locale="en">This is an estimate for individuals, not an official invoice. The Article 431 estimate uses a 100 KGS calculation unit. The authority decides the final protocol fine and applicable exit-visa fee. Translation, registration penalties, travel, bank charges and KYRGYZ WORK service fees are not included. The published temporary exit-visa schedule is stated to apply through 31 December 2026. Check again after that date.</span>
+              <span data-locale="ur">یہ افراد کے لیے تخمینہ ہے، سرکاری انوائس نہیں۔ آرٹیکل 431 کا تخمینہ 100 KGS فی حسابی یونٹ پر مبنی ہے۔ حتمی پروٹوکول جرمانہ اور ایگزٹ ویزا فیس متعلقہ ادارہ طے کرتا ہے۔ ترجمہ، رجسٹریشن جرمانے، سفر، بینک چارجز اور KYRGYZ WORK کی سروس فیس شامل نہیں۔ شائع شدہ عارضی ایگزٹ ویزا فیس شیڈول 31 دسمبر 2026 تک بتایا گیا ہے۔ اس تاریخ کے بعد دوبارہ تصدیق کریں۔</span>
+              <span data-locale="ru">Это оценка для физических лиц, а не официальный счёт. Расчёт по статье 431 использует расчётный показатель 100 KGS. Окончательный штраф и применимый сбор за выездную визу определяет уполномоченный орган. Перевод, штрафы за регистрацию, поездка, банковские сборы и сервисная плата KYRGYZ WORK не включены. Опубликованный временный тариф выездной визы действует до 31 декабря 2026 года. После этой даты проверьте его повторно.</span>
+            </div>
+            <div class="st-calc-action">
+              <button type="button" class="st-btn st-btn--navy" data-out="exit-wa" data-wa="" data-wa-new-tab><span data-locale="en">Apply through us</span><span data-locale="ur">ہمارے ذریعے درخواست دیں</span><span data-locale="ru">Подать через нас</span></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 · Visa fee -->
+        <section class="st-calc-panel" id="panel-visa" role="tabpanel" aria-labelledby="tab-visa" data-calc-panel="visa" hidden>
+          <h2><span data-locale="en">Visa and permit payment estimator</span><span data-locale="ur">ویزا اور اجازت نامے کی رقم کا تخمینہ</span><span data-locale="ru">Расчёт платежа за визу и разрешение</span></h2>
+          <p>The official e-Visa portal states that visa fees depend on visa category, type and duration. It does not publish one universal amount. Enter the government quote shown in your application or payment notice to calculate the total transparently.</p>
+          <div class="st-calc-fields">
+            <div class="st-calc-field">
+              <label for="visaType"><span data-locale="en">Document type</span><span data-locale="ur">دستاویز کی قسم</span><span data-locale="ru">Тип документа</span></label>
+              <select id="visaType">
+                <option value="e-Visa">e-Visa</option>
+                <option value="Sticker visa">Sticker visa</option>
+                <option value="Single permit">Single permit</option>
+                <option value="Resident card">Resident card</option>
+                <option value="Other government fee">Other government fee</option>
+              </select>
+            </div>
+            <div class="st-calc-field">
+              <label for="visaUsd"><span data-locale="en">Official government amount (USD)</span><span data-locale="ur">سرکاری رقم (امریکی ڈالر)</span><span data-locale="ru">Официальная сумма (USD)</span></label>
+              <input id="visaUsd" type="number" min="0" step="0.01" placeholder="Enter amount from official invoice">
+            </div>
+            <div class="st-calc-field">
+              <label for="visaRate"><span data-locale="en">Exchange rate (KGS per USD)</span><span data-locale="ur">تبادلے کی شرح (KGS فی USD)</span><span data-locale="ru">Курс обмена (KGS за USD)</span></label>
+              <input id="visaRate" type="number" min="0" step="0.0001" placeholder="Enter today’s NBKR rate">
+            </div>
+            <div class="st-calc-field">
+              <label for="visaService"><span data-locale="en">Additional service / bank charge (KGS)</span><span data-locale="ur">اضافی سروس / بینک چارج (KGS)</span><span data-locale="ru">Дополнительный сбор услуги / банка (KGS)</span></label>
+              <input id="visaService" type="number" min="0" step="0.01" value="0">
+            </div>
+          </div>
+          <div class="st-calc-action">
+            <button type="button" class="st-btn st-btn--navy" data-calc-run="visa"><span data-locale="en">Calculate total payment</span><span data-locale="ur">کل رقم معلوم کریں</span><span data-locale="ru">Рассчитать общую сумму</span></button>
+            <button type="button" class="st-btn st-btn--outline" data-calc-reset="visa"><span data-locale="en">Reset</span><span data-locale="ur">دوبارہ سیٹ کریں</span><span data-locale="ru">Сбросить</span></button>
+          </div>
+          <div class="st-calc-error" data-calc-error="visa" role="alert"></div>
+          <div class="st-calc-result" data-calc-result="visa" hidden aria-live="polite">
+            <h3><span data-locale="en">Payment breakdown</span><span data-locale="ur">رقم کی تفصیل</span><span data-locale="ru">Разбивка платежа</span></h3>
+            <div class="st-calc-metrics">
+              <div class="st-calc-metric">
+                <small><span data-locale="en">Document type</span><span data-locale="ur">دستاویز کی قسم</span><span data-locale="ru">Тип документа</span></small>
+                <strong data-out="visa-type">—</strong>
+              </div>
+              <div class="st-calc-metric">
+                <small><span data-locale="en">Government amount</span><span data-locale="ur">سرکاری رقم</span><span data-locale="ru">Государственная сумма</span></small>
+                <strong data-out="visa-gov">—</strong>
+              </div>
+              <div class="st-calc-metric">
+                <small><span data-locale="en">Exchange rate used</span><span data-locale="ur">استعمال شدہ تبادلے کی شرح</span><span data-locale="ru">Использованный курс</span></small>
+                <strong data-out="visa-rate">—</strong>
+              </div>
+              <div class="st-calc-metric">
+                <small><span data-locale="en">Additional charge</span><span data-locale="ur">اضافی چارج</span><span data-locale="ru">Дополнительный сбор</span></small>
+                <strong data-out="visa-service">—</strong>
+              </div>
+              <div class="st-calc-metric st-calc-metric--total">
+                <small><span data-locale="en">Estimated total in KGS</span><span data-locale="ur">KGS میں کل تخمینی رقم</span><span data-locale="ru">Итого в KGS</span></small>
+                <strong data-out="visa-total">—</strong>
+              </div>
+            </div>
+            <div class="st-alert">This calculator converts the amount you enter; it does not determine the official visa tariff or guarantee a bank exchange rate. The government portal shows the final fee during the application process.</div>
+          </div>
+        </section>
+
+        <!-- 04 · Payroll tax -->
+        <section class="st-calc-panel" id="panel-tax" role="tabpanel" aria-labelledby="tab-tax" data-calc-panel="tax" hidden>
+          <h2><span data-locale="en">Monthly salary and payroll estimate</span><span data-locale="ur">ماہانہ تنخواہ اور پے رول تخمینہ</span><span data-locale="ru">Расчёт зарплаты и начислений за месяц</span></h2>
+          <p>A general-regime illustration using default rates of 10% personal income tax, 10% employee social contributions and 2.25% employer social contributions. Actual tax base, exemptions, industry and employer status can change the calculation. Edit rates if your accountant confirms different ones.</p>
+          <div class="st-calc-fields">
+            <div class="st-calc-field">
+              <label for="grossSalary"><span data-locale="en">Gross monthly salary (KGS)</span><span data-locale="ur">کل ماہانہ تنخواہ (KGS)</span><span data-locale="ru">Оклад за месяц (KGS)</span></label>
+              <input id="grossSalary" type="number" min="0" step="1" placeholder="e.g. 30000">
+            </div>
+            <div class="st-calc-field">
+              <label for="pitRate"><span data-locale="en">Personal income tax (%)</span><span data-locale="ur">ذاتی آمدنی ٹیکس (%)</span><span data-locale="ru">Подоходный налог (%)</span></label>
+              <input id="pitRate" type="number" min="0" max="100" step="0.01" value="10">
+            </div>
+            <div class="st-calc-field">
+              <label for="employeeRate"><span data-locale="en">Employee social contribution (%)</span><span data-locale="ur">ملازم کی سماجی شراکت (%)</span><span data-locale="ru">Социальный взнос работника (%)</span></label>
+              <input id="employeeRate" type="number" min="0" max="100" step="0.01" value="10">
+            </div>
+            <div class="st-calc-field">
+              <label for="employerRate"><span data-locale="en">Employer social contribution (%)</span><span data-locale="ur">آجر کی سماجی شراکت (%)</span><span data-locale="ru">Социальный взнос работодателя (%)</span></label>
+              <input id="employerRate" type="number" min="0" max="100" step="0.01" value="2.25">
+            </div>
+          </div>
+          <div class="st-calc-action">
+            <button type="button" class="st-btn st-btn--navy" data-calc-run="tax"><span data-locale="en">Calculate payroll</span><span data-locale="ur">پے رول معلوم کریں</span><span data-locale="ru">Рассчитать начисления</span></button>
+            <button type="button" class="st-btn st-btn--outline" data-calc-reset="tax"><span data-locale="en">Reset</span><span data-locale="ur">دوبارہ سیٹ کریں</span><span data-locale="ru">Сбросить</span></button>
+          </div>
+          <div class="st-calc-error" data-calc-error="tax" role="alert"></div>
+          <div class="st-calc-result" data-calc-result="tax" hidden aria-live="polite">
+            <h3><span data-locale="en">Monthly payroll breakdown</span><span data-locale="ur">ماہانہ پے رول کی تفصیل</span><span data-locale="ru">Разбивка начислений за месяц</span></h3>
+            <div class="st-calc-metrics">
+              <div class="st-calc-metric">
+                <small><span data-locale="en">Personal income tax</span><span data-locale="ur">ذاتی آمدنی ٹیکس</span><span data-locale="ru">Подоходный налог</span></small>
+                <strong data-out="tax-pit">—</strong>
+              </div>
+              <div class="st-calc-metric">
+                <small><span data-locale="en">Employee social contribution</span><span data-locale="ur">ملازم کی سماجی شراکت</span><span data-locale="ru">Взнос работника</span></small>
+                <strong data-out="tax-employee">—</strong>
+              </div>
+              <div class="st-calc-metric">
+                <small><span data-locale="en">Estimated take-home pay</span><span data-locale="ur">متوقع حاصل شدہ تنخواہ</span><span data-locale="ru">Ожидаемая сумма на руки</span></small>
+                <strong data-out="tax-net">—</strong>
+              </div>
+              <div class="st-calc-metric">
+                <small><span data-locale="en">Employer social contribution</span><span data-locale="ur">آجر کی سماجی شراکت</span><span data-locale="ru">Взнос работодателя</span></small>
+                <strong data-out="tax-employer">—</strong>
+              </div>
+              <div class="st-calc-metric st-calc-metric--total">
+                <small><span data-locale="en">Estimated total employer cost</span><span data-locale="ur">آجر کی کل تخمینی لاگت</span><span data-locale="ru">Итого расходы работодателя</span></small>
+                <strong data-out="tax-cost">—</strong>
+              </div>
+            </div>
+            <div class="st-alert">Illustrative only. It does not model deductions, ceilings, sector-specific regimes, special economic zones, disability or other statutory exemptions, or all mandatory employer payments. Confirm payroll with a Kyrgyz tax accountant.</div>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="st-calc-sources">
+        <h2><span data-locale="en">Legal and official references</span><span data-locale="ur">قانونی اور سرکاری حوالہ جات</span><span data-locale="ru">Правовые и официальные источники</span></h2>
+        <ul>
+          <li><a href="https://cbd.minjust.gov.kg/7-54785/edition/52371/ru" target="_blank" rel="noopener">Cabinet Resolution No. 312 — Ministry of Justice legal database</a></li>
+          <li><a href="https://zakon.kg/law/kop-kr/st-431/" target="_blank" rel="noopener">Code of Offences, Article 431</a></li>
+          <li><a href="https://www.evisa.e-gov.kg/" target="_blank" rel="noopener">Kyrgyzstan official e-Visa portal</a></li>
+          <li><a href="https://www.nbkr.kg/index1.jsp?item=1562&amp;lang=ENG&amp;valuta_id=15" target="_blank" rel="noopener">National Bank — official USD/KGS exchange rate</a></li>
+          <li><a href="https://invest.gov.kg/en/invest-compass/taxes/taxation" target="_blank" rel="noopener">National Investment Agency — taxation and social contributions</a></li>
+        </ul>
+        <p><strong>Article 431 indicative fine bands:</strong> Up to 1 month · More than 1 to 3 months · More than 3 to 6 months · More than 6 months to 1 year · More than 1 year. The highest listed individual fine band is 20,000 KGS.</p>
+        <p><strong>Exit-visa schedule bands:</strong> Up to 3 months · More than 3 months to 1 year · More than 1 to 2 years · Each additional year. The published temporary exit-visa schedule was stated to apply through 31 December 2026.</p>
+        <p>Rates last reviewed 24 November 2026. The extra-year USD amount is converted using the NBKR rate of 87.45 KGS/USD published for 24 November 2026; the rate on the payment date may differ. Fee schedules and laws can change. This is not a real-time government quotation. Verify the current rule and amount with the competent authority before payment.</p>
+        <div class="st-alert">
+          <span data-locale="en">Disclaimer: every figure shown here is a guidance estimate, not an official invoice or decision. Official amounts, bands and rates must be confirmed with the relevant authorities before you pay or travel. KYRGYZ WORK service fees, translation, registration penalties, travel and bank charges are separate and are not included in these estimates.</span>
+          <span data-locale="ur">دستبرداری: یہاں دکھائی گئی ہر رقم صرف رہنمائی کا تخمینہ ہے، سرکاری انوائس یا فیصلہ نہیں۔ ادائیگی یا سفر سے پہلے سرکاری رقم، درجے اور ریٹ متعلقہ حکام سے تصدیق کریں۔ KYRGYZ WORK کی سروس فیس، ترجمہ، رجسٹریشن جرمانے، سفر اور بینک چارجز الگ ہیں اور ان تخمینوں میں شامل نہیں۔</span>
+          <span data-locale="ru">Дисклеймер: все суммы здесь являются ориентировочными расчётами, а не официальным счётом или решением. До оплаты или поездки подтвердите официальные суммы, категории и курсы в уполномоченных органах. Сервисная плата KYRGYZ WORK, перевод, штрафы за регистрацию, поездка и банковские сборы учитываются отдельно и не включены в эти расчёты.</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<div class="wrap jump"><a href="/calculator/">Quick calculator ↗</a><a href="https://wa.me/996555746401">WhatsApp ↗</a></div><dialog id="navigator" aria-label="Navigation"><div class="drawerTop"><a href="/">Home</a><button aria-label="Close" id="closeNav">×</button></div><form action="/pages/" role="search"><input name="q" type="search" aria-label="Search pages" placeholder="Search all pages"><button aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button></form><div class="columns"><section><h3>Work & recruitment</h3><a href="/jobs/">Find jobs</a><a href="/worker-registration/">Worker registration</a><a href="/employers/">Hire workers</a><a href="/jobs-in-kyrgyzstan/">Jobs for Pakistanis</a><a href="/how-it-works/">How it works</a></section><section><h3>Visas & tools</h3><a href="/kyrgyzstan-visa/">Visa requirements</a><a href="/kyrgyzstan-work-visa/">Work visa &amp; permits</a><a href="/kyrgyzstan-visa-price/">Visa costs</a><a href="/calculator/">Quick calculator</a><a href="/help/exit-visa-calculator/">Detailed calculator</a></section><section><h3>Read & explore</h3><a href="/blog/">Blog</a><a href="/guides/">Guides</a><a href="/guides/library/">Visa &amp; hiring library</a><a href="/help/">Help centre</a><a href="/pages/">All pages</a></section><section><h3>Kyrgyz Work</h3><a href="/services/">Services</a><a href="/about/">About us</a><a href="/overview/">Recruitment overview</a><a href="/contact/">Contact</a></section></div></dialog><footer class="kwfoot"><div class="wrap"><div class="kwcontact" id="footercontact"><a class="brand" href="/"><img src="/kw-brand.jpg" width="1536" height="1024" alt="Kyrgyz Work"></a><a dir="ltr" href="https://wa.me/996555746401">WhatsApp &nbsp;+996 555 746 401</a><a href="mailto:hello@kyrgyz.work">hello@kyrgyz.work</a></div><div class="columns"><section><h3>Work & recruitment</h3><a href="/jobs/">Find jobs</a><a href="/worker-registration/">Worker registration</a><a href="/employers/">Hire workers</a><a href="/jobs-in-kyrgyzstan/">Jobs for Pakistanis</a><a href="/how-it-works/">How it works</a></section><section><h3>Visas & tools</h3><a href="/kyrgyzstan-visa/">Visa requirements</a><a href="/kyrgyzstan-work-visa/">Work visa &amp; permits</a><a href="/kyrgyzstan-visa-price/">Visa costs</a><a href="/calculator/">Quick calculator</a><a href="/help/exit-visa-calculator/">Detailed calculator</a></section><section><h3>Read & explore</h3><a href="/blog/">Blog</a><a href="/guides/">Guides</a><a href="/guides/library/">Visa &amp; hiring library</a><a href="/help/">Help centre</a><a href="/pages/">All pages</a></section><section><h3>Kyrgyz Work</h3><a href="/services/">Services</a><a href="/about/">About us</a><a href="/overview/">Recruitment overview</a><a href="/contact/">Contact</a></section></div><div class="fine">Independent recruitment in Bishkek. Workers pay no recruitment or placement fee. Verify official fees and requirements with the authorities.</div></div></footer><script src="/assets/site.js?v=6" defer></script>
+<script src="/assets/site-enhancements.js" defer></script>
+<script src="/assets/calculator.js?v=3" defer></script>
+<script src="/assets/premium-calculator.js" defer></script>
+<script src="/assets/studio.js?v=6" defer></script>
+<script src="/navigation.js?v=1" defer></script></body></html>

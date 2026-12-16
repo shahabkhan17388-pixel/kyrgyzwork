@@ -3,7 +3,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.query
 const DAY=86400000, NBKR_USD_RATE=87.45, NBKR_RATE_DATE='24 Nov 2026';
 const utc=(y,m,d)=>new Date(Date.UTC(y,m,d));
 const parseDate=s=>{if(!s)return null;const p=s.split('-').map(Number);if(p.length!==3)return null;const d=utc(p[0],p[1]-1,p[2]);return d.getUTCFullYear()===p[0]&&d.getUTCMonth()===p[1]-1&&d.getUTCDate()===p[2]?d:null};
-const today=()=>{const d=new Date();return utc(d.getFullYear(),d.getMonth(),d.getDate())};
+const today=()=>parseDate(new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Bishkek'}).format(new Date()));
 const dateValue=d=>[d.getUTCFullYear(),String(d.getUTCMonth()+1).padStart(2,'0'),String(d.getUTCDate()).padStart(2,'0')].join('-');
 const addDays=(d,n)=>utc(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+n);
 const addMonths=(d,n)=>{const first=utc(d.getUTCFullYear(),d.getUTCMonth()+n,1),last=utc(first.getUTCFullYear(),first.getUTCMonth()+1,0).getUTCDate();return utc(first.getUTCFullYear(),first.getUTCMonth(),Math.min(d.getUTCDate(),last))};
@@ -60,7 +60,7 @@ const calcProtocol=()=>{
  set('protocol-total',info.days?fmt(info.amount):c.noFine);
  const next=protocolNextText(info,c,expiry);set('protocol-next',next);
  const msg=c.wa(dateValue(expiry),info.days,info.days?fmt(info.amount):c.noFine,next);
- const button=$('[data-out="protocol-wa"]');if(button)button.dataset.wa=msg;
+ const button=$('[data-out="protocol-wa"]');if(button)button.dataset.wa=({en:'Hello, I need help with my visa overstay estimate.',ru:'Здравствуйте! Помогите уточнить расчёт штрафа.',ur:'سلام، مجھے جرمانے کا حساب سمجھنے میں مدد چاہیے۔'})[language()];
  result('protocol',true);
 };
 const exitFeeInfo=(expiry,now)=>{
@@ -97,7 +97,7 @@ const calcExit=()=>{
  else if(overdue&&fee.band===3&&fee.nextDate)nextText+=' '+c.extraYearNext+dateFmt(fee.nextDate)+'.';
  set('exit-next',nextText);
  const message=c.waExit(dateValue(expiry),overdue,overdue?fmt(fine.amount):c.noFine,overdue?fmt(fee.kgs)+' ('+usd(fee.usd)+')':c.noExit,fmt(total));
- const button=$('[data-out="exit-wa"]');if(button)button.dataset.wa=message;
+ const button=$('[data-out="exit-wa"]');if(button)button.dataset.wa=({en:'Hello, I need help checking my exit visa estimate.',ru:'Здравствуйте! Помогите уточнить стоимость выездной визы.',ur:'سلام، مجھے ایگزٹ ویزا کی فیس معلوم کرنی ہے۔'})[language()];
  result('exit',true);
 };
 const calcVisa=()=>{

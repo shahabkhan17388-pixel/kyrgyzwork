@@ -9,7 +9,7 @@ const icons=[
 icons.push('M3 17h11a2 2 0 0 1 0 4H3a2 2 0 0 1 0-4ZM3 17v-6h4V6h4l3 6v5M7 11h6M12 8l5-5 5 11-5 2 1 3h4v-5M7 17v-3','M6 8V3h12v5M6 17H2V8h20v9h-4M6 13h12v8H6zM9 17h6m2-6h1','M2 7l10-5 10 5v10l-10 5-10-5zM2 7l10 5 10-5M12 12v10M7 5l10 5v4')
 const i=n=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[n]+'"/></svg>'
 const brand='<a class="brand" dir=ltr href="#"><img src="/kw-brand.jpg" alt="Kyrgyz Work" width="1536" height="1024"></a>'
-const wa='https://wa.me/996555746401',main=document.querySelector('main'),d=document.querySelector('dialog')
+const wa='https://wa.me/996555746401',main=document.querySelector('main'),d=document.querySelector('dialog:not(#navigator)')
 let l=0,t=s=>s.split('|')[l],work,hire,sectors,roles,help,steps
 function render(n){
 l=n
@@ -68,3 +68,4 @@ ga.src='https://www.googletagmanager.com/gtag/js?id=G-G3L2J73322'
 document.head.append(ga)
 document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me/"],button.wa-help');if(a)gtag('event','whatsapp_click',{contact_method:'WhatsApp',page_location:location.origin+location.pathname,transport_type:'beacon',interaction_type:a.matches('.wa-help')?'calculator':'contact'})})
 }
+
