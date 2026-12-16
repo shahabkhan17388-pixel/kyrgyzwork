@@ -1,0 +1,94 @@
+construction-workers construction trade-3
+Construction workers|Строители|تعمیراتی کارکن
+Describe your site tasks, from preparing materials and formwork to assisting concrete crews.|Уточните, готовили ли вы материалы и опалубку, работали ли с бетонщиками.|بتائیں کہ آپ نے سامان تیار کیا، سانچے لگائے یا کنکریٹ ٹیم کے ساتھ کام کیا ہے۔
+Specify the construction phase, safety induction, protective equipment and whether work stops in winter.|Укажите этап стройки, порядок инструктажа, выдачу спецодежды и занятость зимой.|منصوبے کا مرحلہ، حفاظتی تربیت، لباس اور سردیوں میں کام کی صورت بتائیں۔
+
+masons construction trade-2
+Masons and bricklayers|Каменщики и мастера по кладке блоков|راج مستری اور اینٹ لگانے والے
+Name the blocks you use and describe reading plans, setting corners and checking levels.|Укажите виды блоков, опыт чтения чертежей, вывода углов и проверки уровня.|بلاک کی قسم، نقشہ سمجھنے، کونے بنانے اور سطح جانچنے کا تجربہ لکھیں۔
+Agree how openings and rework affect measured output and how a crew shares piece rates.|Согласуйте вычет проёмов, оплату переделок и распределение сдельного заработка.|دروازوں کی کٹوتی، دوبارہ کام اور ٹیم میں اجرت کی تقسیم طے کریں۔
+
+painters construction trade-0
+Painters and finishers|Маляры и отделочники|پینٹر اور فنشنگ کے کاریگر
+Distinguish plaster repair, sanding, priming and finishing. List surfaces and tools you know.|Укажите опыт шпаклёвки, шлифовки, грунтовки и окраски разных поверхностей.|پلستر کی مرمت، رگڑائی، پرائمر، رنگ اور اوزار کا تجربہ بتائیں۔
+Specify inside or outside work, number of coats, surface standard and who supplies access equipment.|Укажите внутренние или фасадные работы, число слоёв, требования к качеству и кто предоставляет подмости.|اندر یا باہر کا کام، تہیں، معیار اور اونچائی پر کام کے سامان کی ذمہ داری بتائیں۔
+
+tailors garments trade-1
+Tailors and cutters|Портные и закройщики|درزی اور کٹنگ ماسٹر
+Explain pattern reading, cutting, fitting and alterations. Name the fabrics and garments you know.|Опишите работу с лекалами, раскрой, примерку и подгонку. Укажите ткани и изделия.|پیٹرن، کٹائی، ناپ، ترمیم اور کپڑوں کی اقسام کا تجربہ لکھیں۔
+Offer a sample garment for assessment and explain how the workshop pays for complex styles and alterations.|Подготовьте образец для проверки навыков и расценки за сложные фасоны и переделки.|مہارت جانچنے کے لیے نمونہ اور مشکل ڈیزائن یا ترمیم کی اجرت بتائیں۔
+
+sewing-operators garments 4
+Sewing machine operators|Швеи и операторы швейных машин|سلائی مشین آپریٹر
+List straight stitch, overlock or coverstitch experience and the operations you can complete independently.|Перечислите освоенные операции на прямострочной машине, оверлоке или распошивальной машине.|سنگل نیڈل، اوورلاک یا کور سلائی اور وہ کام بتائیں جو آپ خود کر سکتے ہیں۔
+Show a seam sample. Explain line targets, training pay, rejection rules and pay per accepted piece.|Покажите образец шва. Укажите норму, оплату обучения, правила приёмки и ставку за годное изделие.|سلائی کا نمونہ، ہدف، تربیت کی اجرت، مسترد مال کا اصول اور فی منظور شدہ پیس رقم بتائیں۔
+
+factory-workers manufacturing 5
+Factory and production workers|Рабочие на производство|فیکٹری اور پیداوار کے کارکن
+Describe assembly, machine monitoring, product inspection and shift handover on your last line.|Опишите сборку, наблюдение за оборудованием, контроль продукции и передачу смены на прошлой линии.|پچھلی لائن پر جوڑنے، مشین کی نگرانی، جانچ اور شفٹ کی تبدیلی کا کام بتائیں۔
+Name the product, line speed, night shifts, paid breaks and how operators report defects.|Укажите продукцию, темп линии, ночные смены, оплачиваемые перерывы и порядок сообщения о браке.|مصنوعات، لائن کی رفتار، رات کی شفٹ، وقفے اور خرابی بتانے کا طریقہ لکھیں۔
+
+printing printing 2
+Printing production specialists|Специалисты по полиграфии|پرنٹنگ ماہرین
+Describe press type, paper sizes, colour checks, changeovers and finishing tasks.|Укажите тип печатной машины, форматы бумаги, контроль цвета, переналадку и послепечатную обработку.|پریس، کاغذ کا سائز، رنگ کی جانچ، کام کی تبدیلی اور فنشنگ بتائیں۔
+Define who approves the first print, checks waste and trains new staff on the press.|Уточните, кто согласует первый оттиск, учитывает отходы и обучает работе на машине.|پہلے پرنٹ کی منظوری، ضائع مال کا حساب اور مشین کی تربیت کی ذمہ داری بتائیں۔
+
+packing packing 3
+Packing and labelling workers|Упаковщики и маркировщики|پیکنگ اور لیبل لگانے والے
+Give examples of weighing, barcode checks, sealing and carton counts.|Приведите примеры взвешивания, сверки штрихкодов, запайки и подсчёта коробок.|وزن، بارکوڈ کی جانچ، سیل اور ڈبوں کی گنتی کا تجربہ بتائیں۔
+State expected loads, shift targets, break arrangements and how damaged stock is recorded.|Укажите вес груза, норму за смену, перерывы и порядок учёта повреждённого товара.|وزن، فی شفٹ ہدف، وقفے اور خراب مال درج کرنے کا طریقہ لکھیں۔
+
+warehouse logistics 7
+Warehouse workers|Складские рабочие и комплектовщики|گودام کے کارکن
+Describe receiving goods, scanning, order picking and stock counts. List any equipment qualifications separately.|Опишите приёмку, работу со сканером, сбор заказов и инвентаризацию. Отдельно укажите допуски к технике.|مال وصولی، اسکین، آرڈر جمع کرنے اور گنتی کی تفصیل دیں۔ مشین کی اہلیت الگ لکھیں۔
+Confirm storage temperatures, lifting limits, transport after late shifts and inventory responsibilities.|Уточните температуру склада, допустимые нагрузки, развозку после ночной смены и ответственность за учёт.|گودام کا درجہ حرارت، وزن، رات کی سواری اور سامان کی ذمہ داری طے کریں۔
+
+agricultural-workers agriculture 6
+Agricultural workers|Сельскохозяйственные рабочие|زرعی کارکن
+Name the crop, growing season and your experience with planting, harvesting, grading and irrigation.|Назовите культуры, сезон и опыт посадки, сбора, сортировки и полива.|فصل، موسم، بوائی، کٹائی، چھانٹی اور آبپاشی کا تجربہ بتائیں۔
+Set harvest dates, housing location, water access, transport and payment rules for bad weather.|Укажите сроки сбора, расположение жилья, доступ к воде, проезд и оплату в непогоду.|کٹائی کی تاریخ، رہائش، پانی، سواری اور خراب موسم کی اجرت لکھیں۔
+
+electricians construction 0
+Electricians|Электромонтажники|الیکٹریشن
+List your training and experience reading diagrams, installing cables and documenting inspections.|Опишите подготовку, чтение схем, прокладку кабеля и оформление результатов проверок.|تربیت، نقشہ پڑھنے، کیبل لگانے اور معائنے کا ریکارڈ بتائیں۔
+Define the work scope and have a qualified supervisor verify local authorisations before assigning duties.|Определите участок работы и поручите ответственному специалисту проверить допуски до начала работ.|کام کا دائرہ لکھیں۔ کام سے پہلے ماہر نگران سے مقامی اجازت کی تصدیق کرائیں۔
+
+plumbers construction trade-3
+Plumbers|Сантехники|پلمبر
+Describe residential or commercial projects, pipe materials, fixture installation and leak testing.|Укажите жилые или коммерческие объекты, материалы труб, монтаж приборов и проверку герметичности.|گھر یا تجارتی منصوبہ، پائپ کی قسم، فٹنگ اور رساؤ کی جانچ بتائیں۔
+Clarify whether the role covers new installations or repairs and who supplies tools and signs off work.|Уточните, нужен монтаж или ремонт, кто выдаёт инструмент и принимает работу.|نئی تنصیب یا مرمت، اوزار اور کام کی منظوری کی ذمہ داری واضح کریں۔
+
+welders manufacturing 5
+Welders and steel fabricators|Сварщики и сборщики металлоконструкций|ویلڈر اور اسٹیل کاریگر
+Name your welding processes, materials, drawing experience and certificate validity.|Назовите способы сварки, материалы, опыт работы по чертежам и сроки действия удостоверений.|ویلڈنگ کی اقسام، دھات، ڈرائنگ کا تجربہ اور سند کی مدت لکھیں۔
+Arrange a supervised skills assessment and explain weld inspection, workshop conditions and protective equipment.|Организуйте проверку навыков под наблюдением. Укажите контроль швов, условия цеха и средства защиты.|نگرانی میں ٹیسٹ لیں اور جوڑ کی جانچ، ورکشاپ اور حفاظتی سامان بتائیں۔
+
+mechanics machinery 1
+Vehicle and machinery mechanics|Механики по ремонту техники|گاڑی اور مشین کے مکینک
+Describe fleet types, diagnostics, maintenance records and workshop experience.|Перечислите виды техники, опыт диагностики, ведения журнала обслуживания и работы в мастерской.|گاڑی یا مشین، خرابی کی تشخیص، دیکھ بھال کے ریکارڈ اور ورکشاپ کا تجربہ لکھیں۔
+Confirm the equipment list, workshop location, field callouts, tools and overtime arrangements.|Согласуйте парк техники, место мастерской, выезды, инструменты и оплату переработок.|مشینوں کی فہرست، ورکشاپ، باہر کام، اوزار اور اوور ٹائم طے کریں۔
+
+drivers logistics 7
+Drivers|Водители|ڈرائیور
+Specify vehicle class, load type, route experience and licence categories without sharing document numbers.|Укажите класс транспорта, грузы, маршруты и категории прав без номеров документов.|گاڑی، سامان، راستے اور لائسنس کی قسم بتائیں۔ دستاویز کا نمبر نہ لکھیں۔
+Check local licence recognition, routes, insurance, rest times and any overnight duties before selection.|До отбора проверьте признание прав, маршруты, страхование, время отдыха и ночёвки.|انتخاب سے پہلے لائسنس کی مقامی منظوری، راستہ، بیمہ، آرام اور رات کی ڈیوٹی جانچیں۔
+
+excavator-operators machinery 1
+Excavator operators|Машинисты экскаватора|ایکسکیویٹر آپریٹر
+Name machine models, weight class and experience on foundations, roads or utilities.|Назовите модели, массу машин и опыт на котлованах, дорогах или инженерных сетях.|ماڈل، وزن اور بنیاد، سڑک یا پائپ لائن کے کام کا تجربہ لکھیں۔
+Specify attachments, supervision, shift length, site language and how downtime is paid.|Укажите навесное оборудование, надзор, длину смены, язык на площадке и оплату простоев.|اٹیچمنٹ، نگرانی، شفٹ، سائٹ کی زبان اور مشین بند ہونے کی اجرت بتائیں۔
+
+heavy-machinery machinery 1
+Heavy machinery operators|Машинисты спецтехники|ہیوی مشینری آپریٹر
+List loaders, rollers or other machines you have used, hours on each and relevant operator training.|Перечислите погрузчики, катки и другую технику, часы на каждой машине и профильное обучение.|لوڈر، رولر یا دوسری مشین، ہر ایک پر گھنٹے اور متعلقہ تربیت لکھیں۔
+Check qualification requirements for each machine and agree on transport to remote sites and weather delays.|Проверьте допуски для каждой машины. Согласуйте доставку на удалённые объекты и оплату простоев из-за погоды.|ہر مشین کی اجازت، دور کی سائٹ تک سواری اور موسم سے تاخیر کی اجرت طے کریں۔
+
+general-labourers construction 0
+General labourers|Разнорабочие|عام مزدور
+Describe materials handling, unloading, site cleaning and previous team tasks.|Опишите перемещение материалов, разгрузку, уборку площадки и работу в бригаде.|سامان اٹھانے، اتارنے، جگہ صاف کرنے اور ٹیم کے کام کا تجربہ بتائیں۔
+List exact daily tasks, lifting expectations, reporting point, work clothing and shift pay.|Перечислите ежедневные задачи, вес грузов, место сбора, спецодежду и оплату смены.|روزانہ کام، وزن، حاضری کی جگہ، لباس اور شفٹ کی اجرت بتائیں۔
+
+food-production food 8
+Food processing workers|Рабочие пищевого производства|غذائی فیکٹری کے کارکن
+Describe sorting ingredients, portioning, packaging and hygiene training.|Расскажите о сортировке сырья, фасовке, упаковке и гигиенической подготовке.|اجزا کی چھانٹی، مقدار، پیکنگ اور صفائی کی تربیت بتائیں۔
+Check required health documents, production temperatures, cleaning schedules and protective clothing.|Проверьте медицинские документы, температурный режим, график уборки и спецодежду.|ضروری طبی کاغذات، درجہ حرارت، صفائی کا وقت اور حفاظتی لباس جانچیں۔
