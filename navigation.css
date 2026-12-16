@@ -235,3 +235,6 @@ body:has(.hero) #jobs .tile{min-height:78px;padding:12px 10px;font-size:15px}
 [dir=rtl] .kw-pathcard h3,[dir=rtl] .kw-support h3,[dir=rtl] .kw-partnerhero h1{letter-spacing:0;line-height:1.6}
 @media(max-width:850px){.kw-pathgrid{grid-template-columns:1fr}.kw-pathcard{padding:19px}.kw-supportgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.kw-pathcard p{margin-bottom:12px}}
 @media(max-width:550px){.kw-trust{gap:8px;display:grid;margin-bottom:22px}.kw-supportgrid,.kw-partnersteps{grid-template-columns:1fr}.kw-partnerhero .actions,.kw-partnercontact .actions{display:grid;grid-template-columns:1fr}.kw-partnerhero .btn,.kw-partnercontact .btn{width:100%}}
+
+/* Keep the public contact footer compact, including older cached navigation scripts. */
+.kwfoot .kw-email-directory,.kwfoot .kw-email-more{display:none!important}
