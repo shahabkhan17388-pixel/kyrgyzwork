@@ -131,7 +131,7 @@ footer b{color:var(--gold)}
 .fine a{flex:none}
 [dir=rtl] :is(h1,h2,p,summary,a,button,label){letter-spacing:normal;line-height:1.8}
 [dir=rtl] body{line-height:1.95}
-@media(max-width:1230px){
+@media(max-width:1260px){
  body{--frame:93%}
  nav{gap:14px}
  header .tools{gap:13px}
