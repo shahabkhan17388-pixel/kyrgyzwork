@@ -3,7 +3,7 @@
   const $ = s => document.querySelector(s);
   const all = s => Array.from(document.querySelectorAll(s));
   const lang = document.documentElement.lang;
-  const t = s => s.split('|')[['en','ru','ur'].indexOf(lang)];
+  const t = (s,locale=lang) => s.split('|')[['en','ru','ur'].indexOf(locale)];
   const params = new URLSearchParams(location.search);
   const path = location.pathname;
   const prefix=lang==='en'?'/':'/'+lang+'/';
@@ -118,10 +118,18 @@
       d.onclick=e=>{if(e.target===d && !d.matches(':hover'))d.close();};
     });
     const tabs=all('.audiences button');
-    tabs.forEach(tab=>tab.onclick=()=>tabs.forEach(el=>{
-      el.setAttribute('aria-pressed',String(el===tab));
-      document.getElementById(el.getAttribute('aria-controls')).hidden=el!==tab;
-    }));
+    const heading=$('#process h2');
+    const workerHeading=heading.textContent;
+    tabs.forEach(tab=>tab.onclick=()=>{
+      const hiring=tab.getAttribute('aria-controls')==='steps-1';
+      heading.lang=hiring?'ru':lang;
+      heading.dir=hiring?'ltr':document.documentElement.dir;
+      heading.textContent=hiring?'Как это работает':workerHeading;
+      tabs.forEach(el=>{
+        el.setAttribute('aria-pressed',String(el===tab));
+        document.getElementById(el.getAttribute('aria-controls')).hidden=el!==tab;
+      });
+    });
   }
   const filters=all('[data-filter]');
   filters.forEach(button=>button.onclick=()=>{
@@ -168,12 +176,13 @@
       form.elements.roles.value=tradeName.textContent;
       if(form.elements.industry)form.elements.industry.value=tradeName.dataset.industry;
     }
+    const formLang=form.closest('[lang]').lang;
     const phone=form.elements.phone;
-    phone.oninput=()=>phone.setCustomValidity(phone.value.replace(/\D/g,'').length>=7?'':t('Enter at least 7 digits.|Введите минимум 7 цифр.|کم از کم سات ہندسے لکھیں۔'));
+    phone.oninput=()=>phone.setCustomValidity(phone.value.replace(/\D/g,'').length>=7?'':t('Enter at least 7 digits.|Введите минимум 7 цифр.|کم از کم سات ہندسے لکھیں۔',formLang));
     form.addEventListener('submit',event=>{
       event.preventDefault();
       const kind=form.dataset.kind;
-      const lines=[document.title.split(' · ')[0],form.dataset.title];
+      const lines=kind==='employer' ? ['KYRGYZ WORK · '+form.dataset.title] : [document.title.split(' · ')[0],form.dataset.title];
       for(const field of form.querySelectorAll('[data-label]')){
         if(field.value.trim()) lines.push(field.dataset.label+' — '+field.value.trim());
       }

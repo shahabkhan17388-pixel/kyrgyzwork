@@ -58,10 +58,10 @@ steps:'How to apply for work in Kyrgyzstan|Этапы трудоустройст
 dates='16 December 2026|16 декабря 2026 г.|16 دسمبر 2026'
 money='Workers pay KYRGYZ WORK no recruitment or placement fee. Government charges, travel and optional services are separate. Confirm the payer in writing.|Работники не платят KYRGYZ WORK за подбор и трудоустройство. Госплатежи, дорога и дополнительные услуги оплачиваются отдельно. Письменно согласуйте, кто за что платит.|کارکن KYRGYZ WORK کو بھرتی یا ملازمت کی فیس نہیں دیتے۔ سرکاری فیس، سفر اور اختیاری خدمات الگ ہیں۔ تحریری طور پر طے کریں کہ کون ادا کرے گا۔'
 vacancy='Recruitment category only. Ask us to confirm a current opening, employer, pay and conditions before applying.|Это направление подбора. Перед откликом уточните наличие вакансии, работодателя, зарплату и условия.|یہ کام کا شعبہ ہے۔ درخواست سے پہلے خالی جگہ، آجر، اجرت اور شرائط کی تصدیق کریں۔'
-hire='Hire foreign workers|Нанять работников|کارکن بھرتی کریں'
+hire='Hire foreign workers|Нанять рабочих|کارکن بھرتی کریں'
 apply='Apply for work|Заполнить анкету|درخواست دیں'
 request='Request workers|Оставить заявку|کارکنوں کی درخواست'
-find='Find work in Kyrgyzstan|Найти работу|کام تلاش کریں'
+find='Find work|Найти работу|کام تلاش کریں'
 process='How it works|Как это работает|طریقہ کار'
 worker='For workers|Работникам|کارکنوں کے لیے'
 owner='For employers|Работодателям|آجروں کے لیے'
@@ -73,21 +73,26 @@ browse='Explore trades|Все профессии|تمام پیشے'
 sectorTitle='Industries we serve|Отрасли|کام کے شعبے'
 official='Official sources|Официальные источники|سرکاری ذرائع'
 noinfo='Do not send passports, document numbers, bank details or confidential records.|Не отправляйте паспорт, номера документов, банковские и конфиденциальные данные.|پاسپورٹ، دستاویز نمبر، بینک یا خفیہ معلومات نہ بھیجیں۔'
-def t(s):
+def t(s,locale=None):
     if '|' not in s: return s
     a=s.split('|')
     assert len(a)==3,s
-    return a[langs.index(lang)]
+    return a[langs.index(locale or lang)]
 def url(key,locale=None):
     loc=locale or lang
     assert key in titles,key
     if key=='overview' and loc!='en':return '/overview/'+loc+'/'
     if key=='guides/excavator-operator' and loc=='ru':return '/ru/guides/mashinist-ekskavatora/'
     return ('/' if loc=='en' else '/'+loc+'/')+key+('' if not key or key.endswith('.html') else '/')
-def link(key,label=None,cls='',anchor=''):
-    return f'<a href="{url(key)}{anchor}" class="{cls}">{t(label or titles[key])}</a>'
-def cta(key='employers',label=request,role=''):
-    return link(key,label,'btn',('?trade='+role if role else '')+('#request' if key=='employers' else '#register'))
+def language_attrs(locale):
+    if not locale:return ''
+    direction='rtl' if locale=='ur' else 'ltr'
+    return f' lang="{locale}" dir="{direction}"'
+def link(key,label=None,cls='',anchor='',locale=None):
+    attrs=language_attrs(locale)+(f' hreflang="{locale}"' if locale else '')
+    return f'<a href="{url(key,locale)}{anchor}" class="{cls}"{attrs}>{t(label or titles[key],locale)}</a>'
+def cta(key='employers',label=request,role='',locale=None):
+    return link(key,label,'btn',('?trade='+role if role else '')+('#request' if key=='employers' else '#register'),locale)
 def p(msg,cls=''):return f'<p class="{cls}">{t(msg)}</p>'
 def h(msg):return '<h2>'+t(msg)+'</h2>'
 def wrap(body,cls=''):return f'<section class="wrap {cls}">{body}</section>'
@@ -101,7 +106,13 @@ def menu(key):
     (owner,[('employers',hire,'','#request'),('employers',sectorTitle,'','#industries'),('overview',process),('partners',None)]),
     (tools,[('kyrgyzstan-visa',None),(registration,None),(exitguide,None),('calculator',None),(detail,None)]),
     (helptext,[('guides',None),('help',None),('blog',None),('pages',None)])]
-    nav=link('',home)+''.join('<details name="nav"><summary>'+t(label)+'</summary><div>'+''.join(link(*r) for r in resources)+'</div></details>' for label,resources in parts)
+    if lang=='ru':parts[0],parts[1]=parts[1],parts[0]
+    nav=link('',home)
+    for label,resources in parts:
+        # Employers enter in Russian regardless of the worker's page language.
+        locale='ru' if label==owner else None
+        items=''.join(link(*r,locale=locale) for r in resources)
+        nav+=f'<details name="nav"{language_attrs(locale)}><summary>{t(label,locale)}</summary><div>{items}</div></details>'
     nav+=link('about','About|О нас|تعارف')+link('contact',contact,'mobile')
     logo=f'<a class="brand" href="{url("")}"><img src="/assets/logo.webp" height="500" width="750" alt="KYRGYZ WORK"></a>'
     switch=''.join(f'<a lang="{l}" hreflang="{l}" href="{url(key,l)}" data-locale="{l}" aria-current="{str(l==lang).lower()}">{v}</a>' for l,v in zip(langs,['English','Русский','اردو']))
@@ -115,7 +126,7 @@ def menu(key):
 <aside id="suggest" hidden><a></a><button aria-label="{t('Dismiss|Закрыть|بند کریں')}">×</button></aside>"""
 def footer():
     return f"""<footer><div class="wrap columns"><div><b>{brand}</b>{p('Independent recruitment in Bishkek, Kyrgyzstan|Независимый подбор персонала в Бишкеке, Кыргызстан|بشکیک، کرغزستان میں آزاد بھرتی سروس')}{email()}</div>
-<div>{link('jobs',worker)}{link('employers',owner)}{link('services')}{link('partners')}</div>
+<div>{link('jobs',worker)}{link('employers',owner,locale='ru')}{link('services')}{link('partners')}</div>
 <div>{link('pages')}{link('calculator')}{link('guides/library')}{link('blog')}</div>
 <div>{link('contact',contact)}{chat('+996 555 746 401')}{link('privacy')}{link('terms')}</div></div>
 <div class="wrap fine">© 2026 KYRGYZ WORK · {t('No worker placement fees|Для работников подбор бесплатный|کارکن کے لیے بھرتی مفت ہے')} <a href="#top">{t('Back to top|Наверх|اوپر جائیں')}</a></div></footer>"""
@@ -157,7 +168,7 @@ def render(key,desc,body):
     alternates=''.join(f'<link rel="alternate" hreflang="{l}" href="{origin+url(key,"en" if l=="x-default" else l)}">' for l in (*langs,'x-default'))
     tags={'type':'article' if item['@type']=='Article' else 'website','title':title,'url':canonical,'description':desc,'image':image,'site_name':brand,'locale':t('en_US|ru_KG|ur_PK')}
     og=''.join(f'<meta property="og:{k}" content="{escape(v)}">' for k,v in tags.items())
-    css='<link rel="stylesheet" href="/assets/home.css?v=2">' if not key else ''
+    css='<link rel="stylesheet" href="/assets/home.css?v=3">' if not key else ''
     if not key:
         css+='<link rel="preload" as="image" href="/assets/bishkek-mobile.webp" media="(max-width:700px)"><link rel="preload" as="image" href="/assets/bishkek.webp" media="(min-width:701px)">'
     html=f"""<!doctype html>
@@ -166,9 +177,9 @@ def render(key,desc,body):
 <title>{escape(title)}</title><meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{canonical}">{alternates}
 {og}<meta name="twitter:card" content="summary_large_image"><meta name="referrer" content="strict-origin">
-<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/navigation.css?v=11">{css}
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/navigation.css?v=12">{css}
 <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)}</script>
-<script src="/navigation.js?v=11" defer></script>{'<script src="/calc.js?v=4" defer></script>' if key in ['calculator',detail] else ''}
+<script src="/navigation.js?v=12" defer></script>{'<script src="/calc.js?v=4" defer></script>' if key in ['calculator',detail] else ''}
 </head><body id="top" data-topic="{'trade' if key in jobs else 'employer' if key in sectors+['employers'] else 'worker' if key in ['jobs','worker-registration',steps,*countries] else 'information'}">
 {menu(key)}
 <noscript><div class="wrap">{link('pages')} · {link('contact')} · {chat()}<p>{t('Enable JavaScript to use forms and calculators.|Для работы форм и калькуляторов включите JavaScript.|فارم اور حساب کے لیے جاوا اسکرپٹ چلائیں۔')}</p></div></noscript>
@@ -191,13 +202,13 @@ def input_field(id,label,kind='text',required=True,options=(),value='',attrs='')
         if kind=='text':attr+=' maxlength="100" pattern=".*\\S.*"'
         field=f'<input {attr} type="{kind}" value="{escape(value)}">'
     return f'<label>{label}{" *" if required else ""}{field}</label>'
-def form(kind,role='',quick=False):
+def form(kind,role=''):
     employer=kind=='employer'
     picker=kind=='contact'
     phone='Phone or WhatsApp|Телефон или WhatsApp|فون یا واٹس ایپ'
     name='Name|Имя|نام'
     place='Work location|Место работы|کام کی جگہ'
-    title=t(request if employer else ('Contact enquiry|Обращение|رابطہ' if picker else apply))
+    title=t('Staffing request|Заявка на подбор персонала|کارکنوں کی درخواست' if employer else ('Contact enquiry|Обращение|رابطہ' if picker else apply))
     f=input_field
     extra=''
     if employer:
@@ -208,9 +219,8 @@ def form(kind,role='',quick=False):
         options=['Included|Предоставляем бесплатно|مفت دستیاب','Paid by worker|За счёт работника|کارکن کے خرچ پر','Allowance|Компенсация|الاؤنس','To discuss|Обсудим|بات کریں گے']
         extra=f('salary','Proposed pay and currency|Зарплата и валюта|تنخواہ اور کرنسی',required=False)+f('paybasis','Pay basis|Система оплаты|اجرت کا طریقہ',required=False,options=['Monthly|За месяц|ماہانہ','Daily|За день|روزانہ','Hourly|За час|فی گھنٹہ','Piece rate|Сдельная|فی پیس'])
         extra+=f('accommodation','Housing|Проживание|رہائش',required=False,options=options)+f('meals','Meals|Питание|کھانا',required=False,options=options)
-        if not quick:
-            fields+=extra
-            extra=''.join(f(k,v,required=False) for k,v in zip(['skills','duration','hours','transport','permits'],['Required skills|Требования|مہارت','Contract period|Срок договора|معاہدے کی مدت','Shift and hours|Смены и часы|شفٹ اور وقت','Transport|Развозка|سواری','Quota and permits|Квота и разрешения|کوٹہ اور اجازت']))
+        fields+=extra
+        extra=''.join(f(k,v,required=False) for k,v in zip(['skills','duration','hours','transport','permits'],['Required skills|Требования|مہارت','Contract period|Срок договора|معاہدے کی مدت','Shift and hours|Смены и часы|شفٹ اور وقت','Transport|Развозка|سواری','Quota and permits|Квота и разрешения|کوٹہ اور اجازت']))
     else:
         fields=f('applicant',name)+f('phone',phone,'tel')
         if picker:
@@ -223,7 +233,7 @@ def form(kind,role='',quick=False):
     extra+=f('details','Message|Сообщение|پیغام','textarea',picker)
     if employer:extra='<details class="wide"><summary>'+t('More details (optional)|Дополнительно|مزید تفصیل')+'</summary><div class="fields">'+extra+'</div></details>'
     consent=t('I agree to be contacted about this request.|Я согласен на обратную связь по этой заявке.|اس درخواست کے بارے میں مجھ سے رابطے کی اجازت ہے۔')
-    presets=''.join(f'<span hidden data-trade="{slug}" data-industry="{t(industries[values[0]][0])}">{t(values[2])}</span>' for slug,values in trades.items()) if not picker and not quick and not role else ''
+    presets=''.join(f'<span hidden data-trade="{slug}" data-industry="{t(industries[values[0]][0])}">{t(values[2])}</span>' for slug,values in trades.items()) if not picker and not role else ''
     return f"""{presets}<form class="inquiry" data-kind="{kind}" data-title="{title}" method="post">
 <div class="fields">{fields}{extra}</div>
 {p(noinfo,'small')}<label class="consent"><input type="checkbox" required> {consent} *</label>
@@ -254,13 +264,20 @@ def journey(business=False):
     'Issue a written offer and assign responsibility for permits and government payments. Allow time for corrections.|Подготовьте письменное предложение. Назначьте ответственных за разрешения и платежи. Заложите время на исправления.|تحریری پیشکش دیں۔ پرمٹ اور فیس کا ذمہ دار مقرر کریں۔ تصحیح کا وقت رکھیں۔',
     'After approvals, coordinate travel, registration, safety training and payroll. Confirm milestones separately as dates depend on the case.|После одобрения организуйте дорогу, регистрацию, инструктаж и начисление зарплаты. Сроки этапов согласуйте отдельно по каждой заявке.|منظوری پر سفر، رجسٹریشن، حفاظتی تربیت اور تنخواہ کا بندوبست کریں۔ ہر مرحلے کی تاریخ الگ طے کریں۔']
     return '<ol class="stages">'+''.join('<li>'+t(s)+'</li>' for s in (business_steps if business else worker_steps))+'</ol>'
-def faq():
+def faq(for_employers=False):
     pairs=[
     ('Do workers pay a fee?|Нужно ли работнику платить?|کیا کارکن کو فیس دینی ہے؟',money),
     ('Is there a job available now?|Есть ли открытая вакансия?|کیا ابھی نوکری ہے؟','Ask about your trade. Availability depends on employer demand. No job or visa is guaranteed.|Уточните по вашей профессии. Наличие вакансий зависит от заявок компаний. Работу и визу не гарантируем.|اپنے ہنر کے بارے میں پوچھیں۔ کام آجر کی ضرورت پر ہے۔ نوکری یا ویزے کی ضمانت نہیں۔'),
     ('What documents are needed?|Какие документы нужны?|کون سے کاغذات چاہییں؟','Start with experience and contact details. Later, check passport, offer, photo, certificates and any medical requirements with the authority.|Сначала укажите опыт и контакты. Затем уточните требования к паспорту, предложению, фото, удостоверениям и медосмотру.|پہلے تجربہ اور رابطہ دیں۔ پھر پاسپورٹ، پیشکش، تصویر، سند اور طبی شرائط حکام سے پوچھیں۔'),
     ('Is accommodation included?|Жильё предоставляется?|رہائش ملتی ہے؟','It depends on the offer. Confirm rent, utilities, room occupancy and transport in writing.|Зависит от предложения. Уточните письменно аренду, коммунальные платежи, число жильцов и проезд.|پیشکش پر ہے۔ کرایہ، بل، افراد اور سواری لکھوا لیں۔'),
     ('How long does hiring take?|Сколько занимает найм?|بھرتی میں کتنا وقت لگتا ہے؟','Selection, quota review and permit decisions have separate timelines. We discuss each stage after reviewing the request.|Отбор, квота и разрешение занимают разное время. Обсудим каждый этап после изучения заявки.|انتخاب، کوٹہ اور اجازت کا وقت الگ ہے۔ درخواست پر ہر مرحلہ بتائیں گے۔')]
+    if for_employers:
+        pairs=[
+            ('Как подать заявку на подбор рабочих?', 'Укажите профессию, количество работников, город и телефон в короткой форме выше. Проверьте сообщение в WhatsApp и нажмите «Отправить».'),
+            ('Как проверить навыки кандидатов?', 'Опишите оборудование и задачи на смене. Мы подберём анкеты по вашему запросу и поможем организовать собеседование. Можно заранее согласовать практическое задание.'),
+            ('Как узнать, нужна ли квота?', 'Уточните в уполномоченном органе требования для вашей компании, профессии и гражданства кандидата. До согласования даты выхода проверьте право каждого работника на работу.'),
+            ('Кто оплачивает подбор и оформление?', 'Подбор оплачивает работодатель. С работников мы плату за трудоустройство не берём. Отдельно согласуйте, кто оплачивает госпошлины, проезд и проживание.'),
+            ('Когда работники смогут приступить к работе?', 'Срок зависит от поиска кандидатов, собеседований и оформления документов. После получения заявки обсудим сроки каждого этапа. Дату выхода можно подтвердить после получения необходимых разрешений.')]
     return ''.join(f'<details><summary>{t(q)}</summary>{p(a)}</details>' for q,a in pairs)
 def country_links():
     return '<div class="chips">'+''.join(link(k,n) for k,n in zip(countries,names))+'</div>'
@@ -271,17 +288,66 @@ def trade_grid():
     for k,(sector,pic,title,*_) in trades.items():
         cards+=f'<a href="{url("jobs/"+k)}" data-group="{sector}" aria-label="{t(title)}"><img loading="lazy" alt="{t(title)}" src="/assets/industries/{pic}.webp" width="408" height="210"><span>{t(title)}</span></a>'
     return f'<div class="chips filters">{buttons}</div><div class="trade-grid">{cards}</div>'
+def home_steps():
+    # The full requirements and permit timelines stay on the dedicated pages.
+    worker_steps=[
+        'Register your trade and experience.|Расскажите о профессии и стаже.|اپنا ہنر اور تجربہ درج کریں۔',
+        'Interview with a suitable employer.|Пройдите собеседование с работодателем.|مناسب آجر کے ساتھ انٹرویو دیں۔',
+        'Confirm pay, hours and housing in writing.|Письменно согласуйте зарплату, график и жильё.|تنخواہ، اوقات اور رہائش تحریری طور پر طے کریں۔',
+        'Complete the required documents before travel.|Оформите документы до поездки.|سفر سے پہلے ضروری دستاویزات مکمل کریں۔']
+    employer_steps=[
+        'Укажите, кто вам нужен, сколько человек и к какой дате.',
+        'Проверьте квоту и требования к оформлению.',
+        'Выберите кандидатов и проведите собеседования.',
+        'Согласуйте зарплату, график и жильё письменно.',
+        'Оформите разрешения и организуйте приезд.']
+    audiences=[(False,worker,worker_steps),(True,owner,employer_steps)]
+    if lang=='ru':audiences.reverse()
+    tabs=panels=''
+    for business,label,items in audiences:
+        active=business==(lang=='ru')
+        attrs=language_attrs('ru' if business else None)
+        panel='steps-'+str(int(business))
+        tab=t(label,'ru' if business else None)
+        tabs+=f'<button{attrs} aria-pressed="{str(active).lower()}" aria-controls="{panel}">{tab}</button>'
+        rows=''.join('<li>'+t(item)+'</li>' for item in items)
+        action='<a href="#request" class="btn">Оставить заявку</a>' if business else cta('worker-registration','Register your skills|Заполнить анкету|اپنا ہنر درج کریں')
+        panels+=f'<div id="{panel}"{attrs}{"" if active else " hidden"}><ol>{rows}</ol>{action}</div>'
+    return f"""<section id="process"><div class="wrap">
+<div class="strip-heading">{h(process)}<div class="audiences">{tabs}</div></div>
+{panels}{link('partners',None,'agency')}</div></section>"""
+
+def quick_request():
+    # Russian, including field labels in the WhatsApp draft, in every locale.
+    fields=[
+        input_field('company','Компания',attrs='autocomplete="organization"'),
+        input_field('roles','Профессия'),
+        input_field('quantity','Количество работников','number',attrs='min="1" max="100000"'),
+        input_field('start','Дата начала (если известна)','date',False),
+        input_field('location','Город'),
+        input_field('phone','Телефон или WhatsApp','tel')]
+    return f"""<section id="request" class="wrap request-section" lang="ru" dir="ltr">
+<div><h2>Заявка на подбор персонала</h2>
+<p>Укажите, какие работники вам нужны. Перед отправкой вы сможете проверить заявку в WhatsApp.</p>
+<div class="request-links">{link('employers','Подробная заявка','external','#request',locale='ru')}{email('employers')}</div></div>
+<form class="inquiry" data-kind="employer" data-title="Заявка на подбор персонала" method="post">
+<div class="fields">{''.join(fields)}</div>
+<label class="consent"><input type="checkbox" required>Согласен на обратную связь по заявке. *</label>
+<button type="submit" class="send">{icon}Перейти в WhatsApp</button>
+<p class="small">{link('privacy',locale='ru')}</p></form></section>"""
+
 def home_body():
     mast=(src/'home.tpl').read_text().replace('alt=""','alt="'+logo_alt()+'"')
     mast=mast.replace('Bishkek, Kyrgyzstan',t('Bishkek, Kyrgyzstan|Бишкек, Кыргызстан|بشکیک، کرغزستان'))
-    mast=re.sub('<h1>.*?</h1>','<h1>'+t('Skilled workers<br>for <span>Kyrgyzstan.</span>|Рабочие для<br><span>Кыргызстана</span>|کرغزستان میں<br><span>ہنرمندوں کے لیے کام</span>')+'</h1>',mast)
+    mast=re.sub('<h1>.*?</h1>','<h1>'+t('Skilled workers<br>for <span>Kyrgyzstan.</span>|Подбор рабочих<br><span>для бизнеса</span>|کرغزستان میں<br><span>ہنرمندوں کے لیے کام</span>')+'</h1>',mast)
     mast=re.sub('<p>.*?</p>',p(lead),mast)
     buttons=re.findall('<a .*?</a>',mast)
-    hirebtn=buttons[0].replace('Hire workers',t(hire)).replace('/employers/',url('employers'))
+    hirebtn=link('employers',re.search('<svg.*?</svg>',buttons[0])[0]+t(hire,'ru'),anchor='#request',locale='ru')
     workbtn=buttons[1].replace('Find work',t(find)).replace('/jobs/',url('jobs'))
     mast=re.sub('<div class="choices">.*?</div>','<div class="choices">'+(hirebtn+workbtn if lang=='ru' else workbtn+hirebtn)+'</div>',mast)
     mast=mast.replace('No recruitment fees for workers',t('No recruitment fees for workers|Для работников подбор бесплатный|کارکنوں کے لیے بھرتی مفت ہے'))
-    need=link('employers','Need workers for your business? Hire skilled foreign workers.|Нужны работники для вашего бизнеса? Подберём квалифицированный персонал.|اپنے کاروبار کے لیے ورکرز کی ضرورت ہے؟','need','#request')
+    hint='Нужны работники для вашего бизнеса? <span>Подберём квалифицированный персонал.</span>'
+    need=link('employers',hint,'need','#request',locale='ru')
     mast=mast.replace('</div>\n  </section>',need+'</div>\n  </section>')
     tiles=''
     for j,(sector,(label,*_)) in enumerate(industries.items()):
@@ -294,17 +360,14 @@ def home_body():
         roles=group(['jobs/'+r for r,a in trades.items() if a[0]==k])
         options=''.join(f'<option value="{r}">{t(a[2])}</option>' for r,a in trades.items() if a[0]==k)
         picker=f'<label>{t("Choose a profession|Выберите профессию|پیشہ منتخب کریں")}<select>{options}</select></label>'
-        mast+=f'<dialog id="sector-{k}" aria-labelledby="name-{k}"><button class="close" aria-label="{t("Close|Закрыть|بند کریں")}">×</button><h2 id="name-{k}">{t(label)}</h2>{roles}{picker}<div class="actions">{cta()}{cta("worker-registration",apply)}</div>{link("employers/"+k,owner,"external")}</div></dialog>'
-    mast+='<section id="process"><div class="wrap"><div class="strip-heading">'+h(process)+'<div class="audiences">'
-    for isbiz,tab in [(False,worker),(True,owner)]:
-        mast+=f'<button aria-pressed="{str(isbiz==(lang=="ru")).lower()}" aria-controls="steps-{int(isbiz)}">{t(tab)}</button>'
-    mast+='</div></div>'
-    for b in (False,True):
-        mast+=f'<div id="steps-{int(b)}" {"" if b==(lang=="ru") else "hidden"}>'+journey(b)+(cta() if b else cta('worker-registration',apply))+'</div>'
-    mast+=link('partners',None,'agency')+'</div></section>'
-    mast+=f'<section id="request" class="wrap"><details><summary>{t("Quick employer request|Быстрая заявка работодателя|آجر کی فوری درخواست")}</summary>{form("employer",quick=True)}</details></section>'
+        mast+=f'<dialog id="sector-{k}" aria-labelledby="name-{k}"><button class="close" aria-label="{t("Close|Закрыть|بند کریں")}">×</button><h2 id="name-{k}">{t(label)}</h2>{roles}{picker}<div class="actions">{cta(locale="ru")}{cta("worker-registration",apply)}</div>{link("employers/"+k,owner,"external",locale="ru")}</dialog>'
+    mast+=home_steps()+quick_request()
     mast+='<aside class="estimate"><div class="wrap">'+h(titles['calculator'])+link('calculator','Open calculator|Открыть калькулятор|کیلکولیٹر کھولیں','btn')+'</div></aside>'
-    return mast+wrap('<div id="visa">'+h(helptext)+group([visa,price,'guides','blog',scams])+'</div><div id="faq">'+h(titles['help'])+faq()+'</div>','split')
+    hiring=lang=='ru'
+    resources=[permit,'guides/edinoe-razreshenie','guides/stoimost-naima','guides/rabochie-iz-pakistana','guides/rabotniki-iz-indii'] if hiring else [visa,price,'guides','blog',scams]
+    guides_title='Руководства для работодателей' if hiring else helptext
+    faq_title='Вопросы о найме' if hiring else titles['help']
+    return mast+wrap('<div id="visa">'+h(guides_title)+group(resources)+'</div><div id="faq">'+h(faq_title)+faq(hiring)+'</div>','split')
 
 
 def article_body(key):
@@ -414,8 +477,8 @@ def build_page(key):
         slug=key.split('/')[1]
         sector,pic,name,skill,brief=trades[slug]
         lead=skill
-        body=hero(name,vacancy,link(key,apply,'btn','#apply')+cta(role=slug),'worker')
-        body+=wrap('<div>'+h(worker)+p(skill)+p(money,'notice')+link(steps)+'</div><div>'+h(owner)+p(brief)+p('Send requirements, compare relevant profiles and interview before signing written terms and arranging permits.|Отправьте заявку, сравните анкеты и проведите интервью до подписания договора и оформления разрешений.|ضرورت بھیجیں، امیدوار ملائیں اور معاہدے اور اجازت سے پہلے انٹرویو لیں۔')+link('employers/'+sector)+'</div>','split')
+        body=hero(name,vacancy,link(key,apply,'btn','#apply')+cta(label=hire,role=slug,locale='ru'),'worker')
+        body+=wrap('<div>'+h(worker)+p(skill)+p(money,'notice')+link(steps)+'</div><div lang="ru" dir="ltr">'+h(t(owner,'ru'))+p(t(brief,'ru'))+p(t('Send requirements, compare relevant profiles and interview before signing written terms and arranging permits.|Отправьте заявку, сравните анкеты и проведите интервью до подписания договора и оформления разрешений.|ضرورت بھیجیں، امیدوار ملائیں اور معاہدے اور اجازت سے پہلے انٹرویو لیں۔','ru'))+link('employers/'+sector,locale='ru')+'</div>','split')
         return lead,body+wrap('<div id="apply">'+h(apply)+form('worker',name)+'</div>'+group(['jobs',cost,visa]),'narrow')
     if key in sectors:
         sector=key.split('/')[1]
@@ -425,7 +488,7 @@ def build_page(key):
             if category==sector:body+=wrap(h(name)+p(brief)+link('jobs/'+code,None,'external')+cta(role=code),'narrow trade')
         return lead,body+wrap(h(process)+journey(True)+group([permit,visa,'employers','about']),'narrow')
     if key=='':
-        lead='We connect Kyrgyz employers with skilled workers from Pakistan, India, Bangladesh, Nepal and Sri Lanka.|Помогаем компаниям Кыргызстана найти специалистов из Пакистана, Индии, Бангладеш, Непала и Шри-Ланки.|ہم پاکستان، بھارت، بنگلہ دیش، نیپال اور سری لنکا کے ہنرمندوں کو کرغزستان کے آجروں سے ملاتے ہیں۔'
+        lead='We connect Kyrgyz employers with skilled workers from Pakistan, India, Bangladesh, Nepal and Sri Lanka.|Подберём для вашей компании в Кыргызстане специалистов из Пакистана, Индии, Бангладеш, Непала и Шри-Ланки.|ہم پاکستان، بھارت، بنگلہ دیش، نیپال اور سری لنکا کے ہنرمندوں کو کرغزستان کے آجروں سے ملاتے ہیں۔'
         return lead,home_body()
     if key=='jobs':
         lead='Explore jobs in Kyrgyzstan for foreigners by trade. Confirm vacancies directly. Workers pay no recruitment fees.|Выберите профессию и уточните открытые вакансии для иностранцев в Кыргызстане. Для работников подбор бесплатный.|کرغزستان میں پیشہ چنیں اور موجودہ نوکری کی تصدیق کریں۔ کارکن کے لیے بھرتی مفت ہے۔'
@@ -446,7 +509,7 @@ def build_page(key):
         lead={steps:'Follow seven steps from choosing your profession to arriving at your workplace.|Семь шагов от выбора профессии до первого рабочего дня.|پیشہ چننے سے کام پر پہنچنے تک سات مراحل۔','overview':'Plan candidate selection, interviews, employment terms and permits for your business.|Спланируйте отбор, интервью, условия работы и оформление сотрудников.|کاروبار کے لیے انتخاب، انٹرویو، شرائط اور پرمٹ کی منصوبہ بندی کریں۔','help':'Get answers about jobs, housing, worker fees and document checks.|Ответы о вакансиях, жилье, оплате и проверке документов.|نوکری، رہائش، فیس اور کاغذات کے جواب حاصل کریں۔'}[key]
         body='<div id="pathways"><h1>'+alt(key)+'</h1>'+p(lead,'lead')+'</div>'
         if key!='help':body+='<div id="how-it-works">'+journey(b)+'</div>'+p(money,'notice')
-        body+='<div class="actions">'+cta()+cta('worker-registration',apply)+'</div><div id="jobs">'+group(['jobs','employers'])+'</div><div id="visa-information">'+group([visa,price,cost,permit,registration,detail])+'</div>'
+        body+='<div class="actions">'+cta(label=hire,locale='ru')+cta('worker-registration',apply)+'</div><div id="jobs">'+group(['jobs','employers'])+'</div><div id="visa-information">'+group([visa,price,cost,permit,registration,detail])+'</div>'
         return lead,wrap(body+'<div id="faq">'+h(titles['help'])+faq()+'</div><div class="actions" id="contact">'+chat()+link('contact')+'</div>','narrow')
     if key in ['calculator',detail]:
         lead='Check your expiry date or work out take-home pay and invoice costs in som.|Проверьте дату окончания документа или рассчитайте зарплату и расходы в сомах.|تاریخ ختم ہونے، خالص تنخواہ اور سوم میں بل کا حساب کریں۔' if key=='calculator' else 'Compare an overstay assessment with the exit visa schedule, conversion rates and separate charges.|Сверьте штраф, тариф выездной визы, пересчёт валюты и дополнительные расходы.|قیام کا جرمانہ، ایگزٹ ویزا، شرح اور الگ اخراجات دیکھیں۔'

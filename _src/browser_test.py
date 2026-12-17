@@ -66,6 +66,9 @@ def test_pages():
                 form.locator('.send').click()
             data=parse_qs(urlsplit(req.value.url).query)['text'][0]
             assert 'TestExample' in data and '+996555000000' in data
+            if path in ['/', '/ru/', '/ur/']:
+                assert 'Заявка на подбор персонала' in data and 'Компания' in data
+                assert 'Company' not in data and 'کمپنی' not in data
             events=json.dumps(page.evaluate("window.dataLayer.map(e=>Array.from(e))"),default=str)
             event={'worker':'worker_application','employer':'employer_enquiry','contact':'contact_submission'}[kind]
             assert event in events and 'whatsapp_click' in events and 'TestExample' not in events and '555000000' not in events
@@ -85,7 +88,24 @@ def test_ui(prefix):
     page.click('#languages summary')
     assert page.locator('#languages a:visible').count()==3
     page.keyboard.press('Escape')
-    assert page.locator('.need').get_attribute('href')==prefix+'employers/#request'
+    for selector in ['.need','.choices [lang=ru][href*="employers"]','.request-links a.external','#nav [lang=ru] a:first-child']:
+        assert page.locator(selector).first.get_attribute('href')=='/ru/employers/#request'
+    assert page.locator('.choices a[href*="jobs"]').get_attribute('href')==prefix+'jobs/'
+    assert 'Нужны работники' in page.inner_text('.need')
+    assert 'Работодателям' in page.inner_text('[aria-controls=steps-1]')
+    assert page.is_visible('#request #company')
+    assert page.locator('#request .fields input').count()==6
+    assert page.locator('#steps-0 li').count()==4
+    assert page.locator('#steps-1 li').count()==5
+    assert page.is_visible('#steps-1')==(prefix=='/ru/')
+    assert page.is_visible('#steps-0')==(prefix!='/ru/')
+    assert page.locator('.choices a').first.get_attribute('href')==('/ru/employers/#request' if prefix=='/ru/' else prefix+'jobs/')
+    assert page.get_attribute('#request','lang')=='ru'
+    assert page.locator('#request form').evaluate('f=>getComputedStyle(f).direction')=='ltr'
+    assert page.get_attribute('#company','data-label')=='Компания'
+    assert page.get_attribute('#request form a','href')=='/ru/privacy/'
+    page.fill('#phone','---')
+    assert 'Введите' in page.locator('#phone').evaluate('f=>f.validationMessage')
     page.click('.slider-controls button:last-child')
     page.wait_for_function('Math.abs(document.querySelector("#industry-list").scrollLeft)>5')
     page.click('.slider-controls button:first-child')
@@ -98,10 +118,15 @@ def test_ui(prefix):
     for btn in page.locator('.audiences button').all():
         btn.click()
         assert page.is_visible('#'+btn.get_attribute('aria-controls'))
+    page.click('[aria-controls=steps-1]')
+    assert page.inner_text('#process h2')=='Как это работает'
+    page.click('#steps-1 a')
+    assert page.url==origin+prefix+'#request' and page.is_visible('#request #company')
     for summary in page.locator('#faq summary').all():
         summary.click()
         assert summary.evaluate('el=>el.parentNode.open')
     page.click('.need')
+    assert page.url==origin+'/ru/employers/#request' and page.get_attribute('html','lang')=='ru'
     assert page.is_visible('#request .inquiry')
     visit(prefix+'jobs/')
     for btn in page.locator('[data-filter]').all():
