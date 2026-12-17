@@ -37,11 +37,12 @@ The existing Google Analytics measurement ID is retained on the production host.
 
 | Event | Interpretation |
 | --- | --- |
-| worker_application, employer_enquiry, contact_submission | A valid form opened a WhatsApp draft. |
-| generate_lead | Same draft, grouped by lead_type. Count once across reports. |
-| whatsapp_click | Contact link or form handoff. |
+| whatsapp_draft | A visitor requested a draft from a valid form. One event per attempt, grouped by lead_type (worker, employer or contact) and form_language. |
+| whatsapp_click | A direct WhatsApp link was clicked outside a form submission. |
 | language_select | Deliberate language choice. |
 | calculator_use | Calculation mode only. |
 | recruitment_category_view | Trade or employer industry viewed. |
 
 The tracking code sends the pathname and language without form values, drafts, amounts, phone numbers, search parameters or documents. The site cannot observe whether a message was sent or received. The form prepares a WhatsApp message on the visitor’s device. The recipient and WhatsApp receive the relevant information through that service. Do not request sensitive documents through these forms.
+
+A draft is not a confirmed enquiry. Do not count GA4 automatic form interactions or outbound clicks as received messages. Use separate WhatsApp Business labels for received requests, confirmed hiring needs and worker registrations. Review aggregate weekly counts without exporting personal data to analytics. A confirmed hiring need includes trade, number, location and viable terms.
