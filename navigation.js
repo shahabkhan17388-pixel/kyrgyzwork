@@ -76,7 +76,13 @@
   }
   for(const link of languageLinks){
     if (location.hash && document.getElementById(location.hash.substring(1))) link.hash=location.hash;
-    if (/^[a-z-]+$/.test(params.get('trade')||'')) link.search='?trade='+params.get('trade');
+    for(const key of ['trade','sector']){
+      const value=params.get(key);
+      if(value && all('[data-trade]').some(el=>el.dataset[key==='trade'?'trade':'category']===value)){
+        link.search='?'+key+'='+value;
+        break;
+      }
+    }
   }
   if (preferred && preferred!==lang) {
     const next=languageLinks.find(a=>a.lang===preferred);
@@ -88,7 +94,21 @@
     suggest.hidden=false;
     suggest.querySelector('button').onclick=()=>{suggest.hidden=true; remember(lang);};
   }
-  all('a[data-locale]').forEach(a=>a.addEventListener('click',()=>{
+  // Leave personal details on this page. Never put drafts into URLs or storage.
+  let edited=false;
+  all('a[data-locale]').forEach(a=>a.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    if(a.dataset.locale===lang){
+      event.preventDefault();
+      $('#languages').open=false;
+      remember(lang);
+      return;
+    }
+    if(edited && !confirm(t('Changing language clears this form. Cancel to keep editing, or OK to switch.|При смене языка введённые данные будут удалены. Нажмите «Отмена», чтобы остаться на странице, или «ОК», чтобы сменить язык.|زبان بدلنے سے فارم میں لکھی معلومات مٹ جائیں گی۔ فارم پر رہنے کے لیے منسوخ کریں یا زبان بدلنے کے لیے اوکے دبائیں۔'))){
+      event.preventDefault();
+      $('#languages').open=false;
+      return;
+    }
     remember(a.dataset.locale);
     track('language_select',{selected_language:a.dataset.locale});
   }));
@@ -145,40 +165,109 @@
     query.dispatchEvent(new Event('input'));
   });
   if(query) {
-    const aliases=['visa виза ویزا','jobs работа کام نوکری','permit разрешение پرمٹ','hire нанять بھرتی','fine штраф جرمانہ','швеи sewing سلائی','mason каменщик مستری','excavator экскаватор ایکسکیویٹر','salary зарплата تنخواہ'];
-    const normalise=s=>s.toLocaleLowerCase().replace(/[-/]/g,' ');
+    // Index the translated title and the permanent English slug once per page.
+    const aliases=[
+      'visa виза ویزا','job jobs naukri nokri kaam работа вакансии вакансия کام نوکری نوکریاں روزگار',
+      'permit разрешение پرمٹ','hire нанять найм работники рабочих بھرتی',
+      'price cost fees fee kharcha kitne kitna qeemat цена стоимость قیمت فیس خرچہ',
+      'fine штраф جرمانہ','швеи швей швея швею швейное garments sewing silai سلائی',
+      'tailors tailor درزی darzi портные','mason каменщик مستری','excavator экскаватор ایکسکیویٹر',
+      'salary зарплата تنخواہ','welding welder welders сварщик сварщика сварщиков сварщики ویلڈر',
+      'driver drivers водитель водители водителей ڈرائیور','factory manufacturing производство فیکٹری',
+      'construction стройка стройку строители строителей تعمیرات','plumber сантехник پلمبر'
+    ].map(row=>row.split(' '));
+    const filler=new Set('mein main me ka ki ke se hai hain liye kya for in the a нужны нужен нужна нужно ищу на в для по میں کا کی کے ہے لیے'.split(' '));
+    const normalise=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[-/.,?!؟،]+/g,' ').trim();
+    const index=all('.results').map(section=>({
+      section,
+      items:Array.from(section.querySelectorAll('a'),a=>({
+        a, text:normalise(a.textContent+' '+a.pathname+' '+section.querySelector('h2').textContent)
+      }))
+    }));
     function search(){
-      const words=normalise(query.value.trim()).split(/\s+/);
-      let matches=0;
-      all('.results').forEach((section,i)=>{
+      const raw=normalise(query.value).split(/\s+/).filter(Boolean);
+      const specific=raw.filter(w=>!filler.has(w));
+      const words=(specific.length?specific:raw).filter(w=>
+        !(specific.length>1 && ['kyrgyzstan','киргизия','кыргызстан','کرغزستان','hire','нанять'].includes(w))
+        && !(w==='work' && raw.includes('visa')));
+      const terms=words.map(w=>aliases.find(set=>set.includes(w))||[w]);
+      let best=0,matches=0;
+      for(const [i,{items}] of index.entries()){
+        for(const item of items){
+          item.score=sectionIndex==='all'||sectionIndex===String(i)
+            ?terms.filter(set=>set.some(v=>item.text.includes(v))).length:-1;
+          best=Math.max(best,item.score);
+        }
+      }
+      const partial=best>0 && best<terms.length;
+      for(const {section,items} of index){
         let visible=0;
-        section.querySelectorAll('a').forEach(a=>{
-          const content=normalise(a.textContent+' '+a.pathname+' '+section.querySelector('h2').textContent);
-          a.hidden=(sectionIndex!=='all' && sectionIndex!==String(i)) || !words.every(w=>content.includes(w)||aliases.some(row=>{
-            const set=row.split(' ');
-            return set.includes(w)&&set.some(v=>content.includes(v));
-          }));
+        for(const {a,score} of items){
+          a.hidden=score!==best || (terms.length>0 && best===0);
           if(!a.hidden)visible++;
-        });
+        }
         matches+=visible;
         section.hidden=!visible;
-      });
-      $('#matches').textContent=matches ? t('Results|Найдено|نتائج')+' · '+matches : t('No results. Try a shorter word.|Ничего не найдено. Сократите запрос.|چھوٹا لفظ استعمال کریں۔');
+      }
+      const label=partial?t('Closest matches|Похожие результаты|ملتے جلتے نتائج'):t('Results|Найдено|نتائج');
+      $('#matches').textContent=matches ? label+' · '+matches : t('No results. Try a shorter word.|Ничего не найдено. Сократите запрос.|چھوٹا لفظ استعمال کریں۔');
     }
     query.value=params.get('q')||'';
     query.oninput=search;
     search();
   }
-  const trade=params.get('trade');
-  const tradeName=all('[data-trade]').find(a=>a.dataset.trade===trade);
+  const trades=all('[data-trade]');
+  const selected=trades.find(a=>a.dataset.trade===params.get('trade'));
+  const sector=selected?.dataset.category||params.get('sector');
   all('.inquiry').forEach(form=>{
-    if(tradeName && form.elements.roles) {
-      form.elements.roles.value=tradeName.textContent;
-      if(form.elements.industry)form.elements.industry.value=tradeName.dataset.industry;
-    }
     const formLang=form.closest('[lang]').lang;
-    const phone=form.elements.phone;
-    phone.oninput=()=>phone.setCustomValidity(phone.value.replace(/\D/g,'').length>=7?'':t('Enter at least 7 digits.|Введите минимум 7 цифр.|کم از کم سات ہندسے لکھیں۔',formLang));
+    const {phone,roles,industry}=form.elements;
+    if(selected && roles)roles.value=selected.textContent;
+    if(industry){
+      const choices=trades.filter(item=>item.dataset.category===sector);
+      const options=form.querySelector('.trade-options');
+      const list=form.querySelector('datalist');
+      if(choices.length)industry.value=choices[0].dataset.industry;
+      if(choices.length===1)roles.value=choices[0].textContent;
+      for(const item of trades){
+        list.append(new Option(item.textContent,item.textContent));
+      }
+      if(choices.length>1 && !selected){
+        options.hidden=false;
+        for(const item of choices){
+          const button=document.createElement('button');
+          button.type='button';
+          button.textContent=item.textContent;
+          button.onclick=()=>{
+            roles.value=item.textContent;
+            roles.dispatchEvent(new Event('input',{bubbles:true}));
+            roles.focus();
+          };
+          options.append(button);
+        }
+      }
+      roles.addEventListener('input',()=>{
+        const match=trades.find(item=>item.textContent===roles.value);
+        if(match)industry.value=match.dataset.industry;
+        options.hidden=!!roles.value||options.childElementCount===0;
+      });
+    }
+    form.addEventListener('input',()=>{edited=true;});
+    // Accept both Arabic-Indic digit sets on Urdu and international keyboards.
+    phone.oninput=()=>{
+      const digits=phone.value.replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16));
+      if(digits!==phone.value){
+        const pos=phone.selectionStart;
+        phone.value=digits;
+        phone.setSelectionRange(pos,pos);
+      }
+      phone.setCustomValidity(!digits||digits.replace(/\D/g,'').length>=7?'':t('Enter at least 7 digits.|Введите минимум 7 цифр.|کم از کم سات ہندسے لکھیں۔',formLang));
+    };
+    // An invalid optional field should remain reachable after folding its panel.
+    form.addEventListener('invalid',e=>{
+      const details=e.target.closest('details');
+      if(details)details.open=true;
+    },true);
     form.addEventListener('submit',event=>{
       event.preventDefault();
       const kind=form.dataset.kind;
@@ -186,10 +275,8 @@
       for(const field of form.querySelectorAll('[data-label]')){
         if(field.value.trim()) lines.push(field.dataset.label+' — '+field.value.trim());
       }
-      const action={worker:'worker_application',employer:'employer_enquiry',contact:'contact_submission'}[kind];
-      track(action,{stage:'whatsapp_draft'});
-      track('generate_lead',{lead_type:kind,stage:'whatsapp_draft'});
-      track('whatsapp_click',{lead_type:kind});
+      // Only a draft. Receipt and qualification are known to the team in WhatsApp.
+      track('whatsapp_draft',{lead_type:kind,form_language:formLang});
       location.assign(wa+'?text='+encodeURIComponent(lines.join('\n')));
     });
   });

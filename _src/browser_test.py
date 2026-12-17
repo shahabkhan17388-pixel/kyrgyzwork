@@ -70,8 +70,9 @@ def test_pages():
                 assert 'Заявка на подбор персонала' in data and 'Компания' in data
                 assert 'Company' not in data and 'کمپنی' not in data
             events=json.dumps(page.evaluate("window.dataLayer.map(e=>Array.from(e))"),default=str)
-            event={'worker':'worker_application','employer':'employer_enquiry','contact':'contact_submission'}[kind]
-            assert event in events and 'whatsapp_click' in events and 'TestExample' not in events and '555000000' not in events
+            drafts_tracked=page.evaluate("dataLayer.filter(e=>e[1]==='whatsapp_draft').map(e=>e[2].lead_type)")
+            assert drafts_tracked==[kind],path
+            assert all(k not in events for k in ['whatsapp_click','generate_lead','worker_application','employer_enquiry','contact_submission','TestExample','555000000','example@example.org'])
         assert not errors,(path,errors)
     print('Passed',len(paths),'pages at six widths and',count,'enquiry forms')
 
@@ -88,13 +89,19 @@ def test_ui(prefix):
     page.click('#languages summary')
     assert page.locator('#languages a:visible').count()==3
     page.keyboard.press('Escape')
-    for selector in ['.need','.choices [lang=ru][href*="employers"]','.request-links a.external','#nav [lang=ru] a:first-child']:
+    for selector in ['.need','.choices [lang=ru][href*="employers"]','#nav [lang=ru] a:first-child']:
         assert page.locator(selector).first.get_attribute('href')=='/ru/employers/#request'
     assert page.locator('.choices a[href*="jobs"]').get_attribute('href')==prefix+'jobs/'
     assert 'Нужны работники' in page.inner_text('.need')
     assert 'Работодателям' in page.inner_text('[aria-controls=steps-1]')
+    assert page.get_attribute('.request-links a.external','href')=='/ru/employers/#hiring-process'
+    assert page.is_visible('#request #roles')
+    assert page.locator('#request [data-label]:visible').count()==4
+    assert page.locator('#request [data-label]').count()==19
+    assert not page.is_visible('#request #company')
+    page.click('#request summary')
     assert page.is_visible('#request #company')
-    assert page.locator('#request .fields input').count()==6
+    page.click('#request summary')
     assert page.locator('#steps-0 li').count()==4
     assert page.locator('#steps-1 li').count()==5
     assert page.is_visible('#steps-1')==(prefix=='/ru/')
@@ -121,14 +128,22 @@ def test_ui(prefix):
     page.click('[aria-controls=steps-1]')
     assert page.inner_text('#process h2')=='Как это работает'
     page.click('#steps-1 a')
-    assert page.url==origin+prefix+'#request' and page.is_visible('#request #company')
+    assert page.url==origin+prefix+'#request' and page.is_visible('#request #roles')
     for summary in page.locator('#faq summary').all():
         summary.click()
         assert summary.evaluate('el=>el.parentNode.open')
     page.click('.need')
     assert page.url==origin+'/ru/employers/#request' and page.get_attribute('html','lang')=='ru'
     assert page.is_visible('#request .inquiry')
+    assert page.locator('#request [data-label]:visible').count()==4
+    assert page.locator('#request [data-label]:required').count()==4
+    visit(prefix+'employers/garments/')
+    page.click('.intro .btn')
+    assert page.input_value('#industry') and page.locator('.trade-options button:visible').count()==2
+    page.locator('.trade-options button').last.click()
+    assert page.input_value('#roles')==page.inner_text('[data-trade="sewing-operators"]')
     visit(prefix+'jobs/')
+    assert page.is_visible('#vacancies')
     for btn in page.locator('[data-filter]').all():
         btn.click()
         key=btn.get_attribute('data-filter')
@@ -136,6 +151,10 @@ def test_ui(prefix):
         assert len(cards)>0 and (key=='all' or all(c.get_attribute('data-group')==key for c in cards))
     visit(prefix+'pages/?q=visa')
     assert page.locator('.results a:visible').count()
+    searches={'/':{'welding':'jobs/welders/'},'/ru/':{'нужны швеи':'employers/garments/','нанять сварщиков':'jobs/welders/'},'/ur/':{'Kyrgyzstan mein job':'jobs/','work visa kitne ka hai':'kyrgyzstan-visa-price/'}}
+    for term,target in searches[prefix].items():
+        page.fill('#pagequery',term)
+        assert page.is_visible(f'.results a[href="{prefix+target}"]'),term
     page.fill('#pagequery','unmatched297382')
     assert not page.locator('.results a:visible').count()
     page.fill('#pagequery','')
@@ -152,6 +171,17 @@ def test_ui(prefix):
     assert page.url==origin+'/jobs/' and page.is_visible('#suggest a[lang=ur]')
     page.click('#suggest button')
     assert not page.is_visible('#suggest')
+    visit(prefix+'worker-registration/')
+    for number in ['۰۳۰۰۱۲۳۴۵۶۷','٠٣٠٠١٢٣٤٥٦٧']:
+        page.fill('#phone',number)
+        assert page.input_value('#phone')=='03001234567'
+        assert page.locator('#phone').evaluate("p=>p.checkValidity()")
+    page.fill('#applicant','Private example')
+    page.once('dialog',lambda d:d.dismiss())
+    page.click('#languages summary')
+    page.click('#languages a[lang="'+('ru' if prefix=='/' else 'en')+'"]')
+    assert page.input_value('#applicant')=='Private example'
+    assert 'Private example' not in page.evaluate('JSON.stringify([localStorage,sessionStorage])')
     print('Passed controls',prefix)
 
 def test_calculators(prefix):

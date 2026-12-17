@@ -59,7 +59,7 @@ dates='16 December 2026|16 декабря 2026 г.|16 دسمبر 2026'
 money='Workers pay KYRGYZ WORK no recruitment or placement fee. Government charges, travel and optional services are separate. Confirm the payer in writing.|Работники не платят KYRGYZ WORK за подбор и трудоустройство. Госплатежи, дорога и дополнительные услуги оплачиваются отдельно. Письменно согласуйте, кто за что платит.|کارکن KYRGYZ WORK کو بھرتی یا ملازمت کی فیس نہیں دیتے۔ سرکاری فیس، سفر اور اختیاری خدمات الگ ہیں۔ تحریری طور پر طے کریں کہ کون ادا کرے گا۔'
 vacancy='Recruitment category only. Ask us to confirm a current opening, employer, pay and conditions before applying.|Это направление подбора. Перед откликом уточните наличие вакансии, работодателя, зарплату и условия.|یہ کام کا شعبہ ہے۔ درخواست سے پہلے خالی جگہ، آجر، اجرت اور شرائط کی تصدیق کریں۔'
 hire='Hire foreign workers|Нанять рабочих|کارکن بھرتی کریں'
-apply='Apply for work|Заполнить анкету|درخواست دیں'
+apply='Register your skills|Заполнить анкету|اپنا ہنر درج کریں'
 request='Request workers|Оставить заявку|کارکنوں کی درخواست'
 find='Find work|Найти работу|کام تلاش کریں'
 process='How it works|Как это работает|طریقہ کار'
@@ -91,8 +91,9 @@ def language_attrs(locale):
 def link(key,label=None,cls='',anchor='',locale=None):
     attrs=language_attrs(locale)+(f' hreflang="{locale}"' if locale else '')
     return f'<a href="{url(key,locale)}{anchor}" class="{cls}"{attrs}>{t(label or titles[key],locale)}</a>'
-def cta(key='employers',label=request,role='',locale=None):
-    return link(key,label,'btn',('?trade='+role if role else '')+('#request' if key=='employers' else '#register'),locale)
+def cta(key='employers',label=request,role='',locale=None,sector=''):
+    query='?trade='+role if role else '?sector='+sector if sector else ''
+    return link(key,label,'btn',query+('#request' if key=='employers' else '#register'),locale)
 def p(msg,cls=''):return f'<p class="{cls}">{t(msg)}</p>'
 def h(msg):return '<h2>'+t(msg)+'</h2>'
 def wrap(body,cls=''):return f'<section class="wrap {cls}">{body}</section>'
@@ -102,7 +103,7 @@ def chat(label='WhatsApp',msg=''):
 def email(user='hello'):return f'<a dir="ltr" href="mailto:{user}@kyrgyz.work">{user}@kyrgyz.work</a>'
 def alt(k):return t(titles[k])
 def menu(key):
-    parts=[(worker,[('jobs',browse),(visa,'Work visa & permit|Рабочая виза и разрешение|ورک ویزا اور پرمٹ'),(price,'Costs & requirements|Расходы и требования|خرچ اور شرائط'),(steps,process),('worker-registration',apply)]),
+    parts=[(worker,[('jobs','Current vacancies|Открытые вакансии|موجودہ نوکریاں','','#vacancies'),('jobs',browse,'','#categories'),(visa,'Work visa & permit|Рабочая виза и разрешение|ورک ویزا اور پرمٹ'),(price,'Costs & requirements|Расходы и требования|خرچ اور شرائط'),(steps,process),('worker-registration',apply)]),
     (owner,[('employers',hire,'','#request'),('employers',sectorTitle,'','#industries'),('overview',process),('partners',None)]),
     (tools,[('kyrgyzstan-visa',None),(registration,None),(exitguide,None),('calculator',None),(detail,None)]),
     (helptext,[('guides',None),('help',None),('blog',None),('pages',None)])]
@@ -123,7 +124,7 @@ def menu(key):
 <nav id="nav" aria-label="{t('Navigation|Навигация|مینو')}">{nav}</nav>
 <div class="tools"><details id="languages" name="nav"><summary aria-label="{language} · {t('EN|RU|اردو')}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg>{t('EN|RU|اردو')}</summary><div>{switch}</div></details>
 {link('contact',contact,'contact')}<a class="chat-link" href="{wa}" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">{icon}</a></div></div></header>
-<aside id="suggest" hidden><a></a><button aria-label="{t('Dismiss|Закрыть|بند کریں')}">×</button></aside>"""
+<aside id="suggest" aria-label="{language}" hidden><a></a><button aria-label="{t('Dismiss|Закрыть|بند کریں')}">×</button></aside>"""
 def footer():
     return f"""<footer><div class="wrap columns"><div><b>{brand}</b>{p('Independent recruitment in Bishkek, Kyrgyzstan|Независимый подбор персонала в Бишкеке, Кыргызстан|بشکیک، کرغزستان میں آزاد بھرتی سروس')}{email()}</div>
 <div>{link('jobs',worker)}{link('employers',owner,locale='ru')}{link('services')}{link('partners')}</div>
@@ -168,7 +169,7 @@ def render(key,desc,body):
     alternates=''.join(f'<link rel="alternate" hreflang="{l}" href="{origin+url(key,"en" if l=="x-default" else l)}">' for l in (*langs,'x-default'))
     tags={'type':'article' if item['@type']=='Article' else 'website','title':title,'url':canonical,'description':desc,'image':image,'site_name':brand,'locale':t('en_US|ru_KG|ur_PK')}
     og=''.join(f'<meta property="og:{k}" content="{escape(v)}">' for k,v in tags.items())
-    css='<link rel="stylesheet" href="/assets/home.css?v=3">' if not key else ''
+    css='<link rel="stylesheet" href="/assets/home.css?v=4">' if not key else ''
     if not key:
         css+='<link rel="preload" as="image" href="/assets/bishkek-mobile.webp" media="(max-width:700px)"><link rel="preload" as="image" href="/assets/bishkek.webp" media="(min-width:701px)">'
     html=f"""<!doctype html>
@@ -177,9 +178,9 @@ def render(key,desc,body):
 <title>{escape(title)}</title><meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{canonical}">{alternates}
 {og}<meta name="twitter:card" content="summary_large_image"><meta name="referrer" content="strict-origin">
-<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/navigation.css?v=12">{css}
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/navigation.css?v=13">{css}
 <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)}</script>
-<script src="/navigation.js?v=12" defer></script>{'<script src="/calc.js?v=4" defer></script>' if key in ['calculator',detail] else ''}
+<script src="/navigation.js?v=13" defer></script>{'<script src="/calc.js?v=4" defer></script>' if key in ['calculator',detail] else ''}
 </head><body id="top" data-topic="{'trade' if key in jobs else 'employer' if key in sectors+['employers'] else 'worker' if key in ['jobs','worker-registration',steps,*countries] else 'information'}">
 {menu(key)}
 <noscript><div class="wrap">{link('pages')} · {link('contact')} · {chat()}<p>{t('Enable JavaScript to use forms and calculators.|Для работы форм и калькуляторов включите JavaScript.|فارم اور حساب کے لیے جاوا اسکرپٹ چلائیں۔')}</p></div></noscript>
@@ -190,11 +191,11 @@ def render(key,desc,body):
     dest.write_text('\n'.join(line.rstrip() for line in html.splitlines())+'\n')
     generated.add(path)
 
-def input_field(id,label,kind='text',required=True,options=(),value='',attrs=''):
-    label=t(label)
+def input_field(id,label,kind='text',required=True,options=(),value='',attrs='',locale=None):
+    label=t(label,locale)
     attr=f'id="{id}" name="{id}" data-label="{escape(label)}" '+('required ' if required else '')+attrs
     if options:
-        choices=('<option value="">'+t('Choose|Выберите|منتخب کریں')+'</option>')+''.join('<option>'+t(o)+'</option>' for o in options)
+        choices=('<option value="">'+t('Choose|Выберите|منتخب کریں',locale)+'</option>')+''.join('<option>'+t(o,locale)+'</option>' for o in options)
         field=f'<select {attr}>{choices}</select>'
     elif kind=='textarea':field=f'<textarea rows="3" maxlength="600" {attr}></textarea>'
     else:
@@ -202,43 +203,61 @@ def input_field(id,label,kind='text',required=True,options=(),value='',attrs='')
         if kind=='text':attr+=' maxlength="100" pattern=".*\\S.*"'
         field=f'<input {attr} type="{kind}" value="{escape(value)}">'
     return f'<label>{label}{" *" if required else ""}{field}</label>'
+def trade_presets(locale):
+    return ''.join(f'<span hidden data-trade="{slug}" data-category="{values[0]}" data-industry="{t(industries[values[0]][0],locale)}">{t(values[2],locale)}</span>' for slug,values in trades.items())
+
+def inquiry(kind,title,fields,locale,role=''):
+    consent=t('I agree to be contacted about this request.|Согласен на обратную связь по заявке.|اس درخواست کے بارے میں مجھ سے رابطے کی اجازت ہے۔',locale)
+    submit=t('Open WhatsApp|Открыть WhatsApp|واٹس ایپ کھولیں',locale)
+    review=t('Check the message and tap Send in WhatsApp.|Проверьте сообщение и нажмите «Отправить» в WhatsApp.|واٹس ایپ میں پیغام پڑھ کر بھیجیں۔',locale)
+    presets=trade_presets(locale) if kind!='contact' and not role else ''
+    policy=link('privacy',locale=locale)
+    return f"""{presets}<form class="inquiry" data-kind="{kind}" data-title="{t(title,locale)}" method="post">
+<div class="fields">{fields}</div>
+<label class="consent"><input type="checkbox" required> {consent} *</label>
+<button type="submit" class="send">{icon}{submit}</button>
+<p class="small">{review} {policy}</p></form>"""
+
+def employer_form(locale):
+    def field(*args,**kwargs):
+        return input_field(*args,locale=locale,**kwargs)
+    def optional(*args,**kwargs):
+        return field(*args,required=False,**kwargs)
+    roles=field('roles','Profession|Профессия|پیشہ',attrs='list="trade-list" autocomplete="off"')
+    quantity=field('quantity','Workers needed|Количество|کارکنوں کی تعداد','number',attrs='min="1" max="100000" inputmode="numeric"')
+    city=field('location','City or worksite|Город|شہر')
+    phone=field('phone','Phone or WhatsApp|Телефон или WhatsApp|فون یا واٹس ایپ','tel')
+    fields=f'<div class="role-field">{roles}<datalist id="trade-list"></datalist><div class="trade-options" hidden></div></div><div class="job-site">{quantity}{city}</div>{phone}'
+    options=['Included|Предоставляем бесплатно|مفت دستیاب','Paid by worker|За счёт работника|کارکن کے خرچ پر','Allowance|Компенсация|الاؤنس','To discuss|Обсудим|بات کریں گے']
+    extra=optional('company','Company|Компания|کمپنی',attrs='autocomplete="organization"')
+    extra+=optional('person','Contact person|Контактное лицо|نمائندہ',attrs='autocomplete="name"')
+    extra+=optional('industry','Industry|Отрасль|شعبہ',options=[v[0] for v in industries.values()]+['Other|Другое|دیگر'])
+    extra+=optional('start','Start date|Дата начала|آغاز کی تاریخ','date')
+    extra+=optional('salary','Proposed pay and currency|Зарплата и валюта|تنخواہ اور کرنسی')
+    extra+=optional('paybasis','Pay basis|Система оплаты|اجرت کا طریقہ',options=['Monthly|За месяц|ماہانہ','Daily|За день|روزانہ','Hourly|За час|فی گھنٹہ','Piece rate|Сдельная|فی پیس'])
+    extra+=optional('accommodation','Housing|Проживание|رہائش',options=options)+optional('meals','Meals|Питание|کھانا',options=options)
+    extra+=''.join(optional(k,v) for k,v in zip(['skills','duration','hours','transport','permits'],['Required skills|Требования|مہارت','Contract period|Срок договора|معاہدے کی مدت','Shift and hours|Смены и часы|شفٹ اور وقت','Transport|Развозка|سواری','Quota and permits|Квота и разрешения|کوٹہ اور اجازت']))
+    extra+=optional('email','Email|Электронная почта|ای میل','email')
+    extra+=optional('details','Message|Сообщение|پیغام','textarea')
+    summary=t('Add job details|Добавить условия работы|کام کی تفصیل شامل کریں',locale)
+    fields+=f'<details class="wide"><summary>{summary}</summary><div class="fields">{extra}</div><p class="small">{t(noinfo,locale)}</p></details>'
+    return inquiry('employer','Staffing request|Заявка на подбор персонала|کارکنوں کی درخواست',fields,locale)
+
 def form(kind,role=''):
-    employer=kind=='employer'
     picker=kind=='contact'
-    phone='Phone or WhatsApp|Телефон или WhatsApp|فون یا واٹس ایپ'
-    name='Name|Имя|نام'
-    place='Work location|Место работы|کام کی جگہ'
-    title=t('Staffing request|Заявка на подбор персонала|کارکنوں کی درخواست' if employer else ('Contact enquiry|Обращение|رابطہ' if picker else apply))
+    title='Contact enquiry|Обращение|رابطہ' if picker else apply
     f=input_field
-    extra=''
-    if employer:
-        fields=f('company','Company|Компания|کمپنی')+f('person','Contact person|Контактное лицо|نمائندہ')+f('phone',phone,'tel')
-        fields+=f('industry','Industry|Отрасль|شعبہ',options=[v[0] for v in industries.values()]+['Other|Другое|دیگر'])
-        fields+=f('roles','Profession|Профессия|پیشہ')+f('quantity','Number of workers|Число работников|کارکنوں کی تعداد','number',attrs='min="1" max="100000"')
-        fields+=f('location',place)+f('start','Start date|Дата начала|آغاز کی تاریخ','date',False)
-        options=['Included|Предоставляем бесплатно|مفت دستیاب','Paid by worker|За счёт работника|کارکن کے خرچ پر','Allowance|Компенсация|الاؤنس','To discuss|Обсудим|بات کریں گے']
-        extra=f('salary','Proposed pay and currency|Зарплата и валюта|تنخواہ اور کرنسی',required=False)+f('paybasis','Pay basis|Система оплаты|اجرت کا طریقہ',required=False,options=['Monthly|За месяц|ماہانہ','Daily|За день|روزانہ','Hourly|За час|فی گھنٹہ','Piece rate|Сдельная|فی پیس'])
-        extra+=f('accommodation','Housing|Проживание|رہائش',required=False,options=options)+f('meals','Meals|Питание|کھانا',required=False,options=options)
-        fields+=extra
-        extra=''.join(f(k,v,required=False) for k,v in zip(['skills','duration','hours','transport','permits'],['Required skills|Требования|مہارت','Contract period|Срок договора|معاہدے کی مدت','Shift and hours|Смены и часы|شفٹ اور وقت','Transport|Развозка|سواری','Quota and permits|Квота и разрешения|کوٹہ اور اجازت']))
+    fields=f('applicant','Name|Имя|نام',attrs='autocomplete="name"')+f('phone','Phone or WhatsApp|Телефон или WhatsApp|فون یا واٹس ایپ','tel')
+    if picker:
+        fields+=f('topic','Topic|Тема|موضوع',options=[worker,owner,titles['partners'],tools,'Other|Другое|دیگر'])
+        fields+=f('email','Email|Электронная почта|ای میل','email',False)
     else:
-        fields=f('applicant',name)+f('phone',phone,'tel')
-        if picker:
-            fields+=f('topic','Topic|Тема|موضوع',options=[worker,owner,titles['partners'],tools,'Other|Другое|دیگر'])
-        else:
-            fields+=f('country','Country of residence|Страна проживания|موجودہ ملک')+f('nationality','Nationality|Гражданство|شہریت',required=False)
-            fields+=f('roles','Profession|Профессия|پیشہ',value=t(role))+f('years','Years of experience|Стаж в годах|تجربہ سال','number',False,attrs='min="0" max="80" step="0.5"')
-            fields+=f('available','Available from|Готовы с|دستیابی کی تاریخ','date',False)
-    if picker or employer:extra+=f('email','Email|Электронная почта|ای میل','email',False)
-    extra+=f('details','Message|Сообщение|پیغام','textarea',picker)
-    if employer:extra='<details class="wide"><summary>'+t('More details (optional)|Дополнительно|مزید تفصیل')+'</summary><div class="fields">'+extra+'</div></details>'
-    consent=t('I agree to be contacted about this request.|Я согласен на обратную связь по этой заявке.|اس درخواست کے بارے میں مجھ سے رابطے کی اجازت ہے۔')
-    presets=''.join(f'<span hidden data-trade="{slug}" data-industry="{t(industries[values[0]][0])}">{t(values[2])}</span>' for slug,values in trades.items()) if not picker and not role else ''
-    return f"""{presets}<form class="inquiry" data-kind="{kind}" data-title="{title}" method="post">
-<div class="fields">{fields}{extra}</div>
-{p(noinfo,'small')}<label class="consent"><input type="checkbox" required> {consent} *</label>
-<button type="submit" class="send">{icon}{t('Continue to WhatsApp|Перейти в WhatsApp|واٹس ایپ کھولیں')}</button>
-<p class="small">{t('Review your message in WhatsApp before sending. No account here is needed.|Проверьте текст в WhatsApp перед отправкой. Аккаунт на сайте не нужен.|بھیجنے سے پہلے واٹس ایپ پر پیغام پڑھیں۔ یہاں اکاؤنٹ کی ضرورت نہیں۔')} {link('privacy')}</p></form>"""
+        fields+=f('country','Country of residence|Страна проживания|موجودہ ملک')+f('nationality','Nationality|Гражданство|شہریت',required=False)
+        fields+=f('roles','Profession|Профессия|پیشہ',value=t(role))+f('years','Years of experience|Стаж в годах|تجربہ سال','number',False,attrs='min="0" max="80" step="0.5"')
+        fields+=f('available','Available from|Готовы с|دستیابی کی تاریخ','date',False)
+    fields+=f('details','Message|Сообщение|پیغام','textarea',picker)
+    return p(noinfo,'small')+inquiry(kind,title,fields,lang,role)
+
 def sources():
     links=[
     ('https://www.evisa.e-gov.kg/get_information.php?lng='+('ru' if lang=='ru' else 'en'),'Kyrgyz e-Visa portal|Портал электронной визы КР|کرغزستان ای ویزا پورٹل'),
@@ -286,7 +305,7 @@ def trade_grid():
     buttons=''.join(f'<button data-filter="{k}" aria-pressed="{str(k=="all").lower()}">{t(label)}</button>' for k,label in filters)
     cards=''
     for k,(sector,pic,title,*_) in trades.items():
-        cards+=f'<a href="{url("jobs/"+k)}" data-group="{sector}" aria-label="{t(title)}"><img loading="lazy" alt="{t(title)}" src="/assets/industries/{pic}.webp" width="408" height="210"><span>{t(title)}</span></a>'
+        cards+=f'<a href="{url("jobs/"+k)}" data-group="{sector}" aria-label="{t(title)}"><img loading="lazy" alt="" src="/assets/industries/{pic}.webp" width="408" height="210"><span>{t(title)}</span></a>'
     return f'<div class="chips filters">{buttons}</div><div class="trade-grid">{cards}</div>'
 def home_steps():
     # The full requirements and permit timelines stay on the dedicated pages.
@@ -296,7 +315,7 @@ def home_steps():
         'Confirm pay, hours and housing in writing.|Письменно согласуйте зарплату, график и жильё.|تنخواہ، اوقات اور رہائش تحریری طور پر طے کریں۔',
         'Complete the required documents before travel.|Оформите документы до поездки.|سفر سے پہلے ضروری دستاویزات مکمل کریں۔']
     employer_steps=[
-        'Укажите, кто вам нужен, сколько человек и к какой дате.',
+        'Укажите профессию, количество работников и город.',
         'Проверьте квоту и требования к оформлению.',
         'Выберите кандидатов и проведите собеседования.',
         'Согласуйте зарплату, график и жильё письменно.',
@@ -311,30 +330,20 @@ def home_steps():
         tab=t(label,'ru' if business else None)
         tabs+=f'<button{attrs} aria-pressed="{str(active).lower()}" aria-controls="{panel}">{tab}</button>'
         rows=''.join('<li>'+t(item)+'</li>' for item in items)
-        action='<a href="#request" class="btn">Оставить заявку</a>' if business else cta('worker-registration','Register your skills|Заполнить анкету|اپنا ہنر درج کریں')
+        action='<a href="#request" class="btn">Оставить заявку</a>' if business else cta('worker-registration',apply)
         panels+=f'<div id="{panel}"{attrs}{"" if active else " hidden"}><ol>{rows}</ol>{action}</div>'
     return f"""<section id="process"><div class="wrap">
 <div class="strip-heading">{h(process)}<div class="audiences">{tabs}</div></div>
 {panels}{link('partners',None,'agency')}</div></section>"""
 
+hiring_title='Who do you need to hire?|Какие работники вам нужны?|آپ کو کن کارکنوں کی ضرورت ہے؟'
+hiring_intro='Share the basics. We can discuss the details in WhatsApp.|Укажите основное. Остальные детали обсудим в WhatsApp.|بنیادی معلومات دیں۔ باقی تفصیل واٹس ایپ پر طے کر لیں گے۔'
+
 def quick_request():
-    # Russian, including field labels in the WhatsApp draft, in every locale.
-    fields=[
-        input_field('company','Компания',attrs='autocomplete="organization"'),
-        input_field('roles','Профессия'),
-        input_field('quantity','Количество работников','number',attrs='min="1" max="100000"'),
-        input_field('start','Дата начала (если известна)','date',False),
-        input_field('location','Город'),
-        input_field('phone','Телефон или WhatsApp','tel')]
     return f"""<section id="request" class="wrap request-section" lang="ru" dir="ltr">
-<div><h2>Заявка на подбор персонала</h2>
-<p>Укажите, какие работники вам нужны. Перед отправкой вы сможете проверить заявку в WhatsApp.</p>
-<div class="request-links">{link('employers','Подробная заявка','external','#request',locale='ru')}{email('employers')}</div></div>
-<form class="inquiry" data-kind="employer" data-title="Заявка на подбор персонала" method="post">
-<div class="fields">{''.join(fields)}</div>
-<label class="consent"><input type="checkbox" required>Согласен на обратную связь по заявке. *</label>
-<button type="submit" class="send">{icon}Перейти в WhatsApp</button>
-<p class="small">{link('privacy',locale='ru')}</p></form></section>"""
+<div><h2>{t(hiring_title,'ru')}</h2><p>{t(hiring_intro,'ru')}</p>
+<div class="request-links">{link('employers','Как мы подбираем персонал','external','#hiring-process',locale='ru')}{email('employers')}</div></div>
+{employer_form('ru')}</section>"""
 
 def home_body():
     mast=(src/'home.tpl').read_text().replace('alt=""','alt="'+logo_alt()+'"')
@@ -351,11 +360,14 @@ def home_body():
     mast=mast.replace('</div>\n  </section>',need+'</div>\n  </section>')
     tiles=''
     for j,(sector,(label,*_)) in enumerate(industries.items()):
-        tiles+=f'<button type="button" data-sector="{sector}" aria-label="{t(label)}" aria-haspopup="dialog"><img loading="lazy" alt="{t(label)}" src="/assets/industries/{j}.webp" width="408" height="408"><span>{t(label)}<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>'
+        tiles+=f'<button type="button" data-sector="{sector}" aria-label="{t(label)}" aria-haspopup="dialog"><img loading="lazy" alt="" src="/assets/industries/{j}.webp" width="408" height="408"><span>{t(label)}<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>'
     prev=t('Previous|Назад|پچھلا')
     nxt=t('Next|Далее|اگلا')
     arrows=''.join(f'<button aria-label="{label}"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>' for label in (prev,nxt))
-    mast+=f'<section class="wrap" id="jobs"><div class="strip-heading">{h(sectorTitle)}<div class="slider-controls">{arrows}</div></div><div id="industry-list">{tiles}</div></section>'
+    hiring_links=''
+    if lang=='ru':
+        hiring_links='<div class="sector-links">'+''.join(link('employers/'+slug,text) for slug,text in [('garments','Швеи для цехов Бишкека'),('construction','Строительные бригады'),('manufacturing','Рабочие на производство')])+'</div>'
+    mast+=f'<section class="wrap" id="jobs"><div class="strip-heading">{h(sectorTitle)}<div class="slider-controls">{arrows}</div></div><div id="industry-list">{tiles}</div>{hiring_links}</section>'
     for k,(label,*_) in industries.items():
         roles=group(['jobs/'+r for r,a in trades.items() if a[0]==k])
         options=''.join(f'<option value="{r}">{t(a[2])}</option>' for r,a in trades.items() if a[0]==k)
@@ -384,9 +396,12 @@ def article_body(key):
     if key=='guides/excavator-operator':related=['jobs/excavator-operators','jobs/heavy-machinery',cost]
     category='blog' if key in blog else '' if key in company else 'guides'
     actions=cta() if business else cta('worker-registration',apply)
+    if key==registration:related.insert(0,'worker-registration')
     if key in company:actions=email('partners' if key=='partners' else 'hello')+chat(msg='Agency partnership|Партнёрство|شراکت داری' if key=='partners' else '')
     if key in [registration,'kyrgyzstan-visa','blog/kyrgyzstan-migration-department-2027']:
         actions=chat(msg=title)
+    if key in [cost,registration,'guides/kyrgyzstan-work-visa-pakistan.html']:
+        actions+=link('jobs','Check vacancies|Проверить вакансии|نوکریاں دیکھیں','external','#vacancies')
     if key in [price,exitguide,blog[0]]:actions=link(detail if key!=price else 'calculator',None,'btn')
     body=link(category,home if not category else None,'crumb')+'<h1>'+t(title)+'</h1>'+p(desc,'lead')
     if key==visa:
@@ -394,9 +409,17 @@ def article_body(key):
     for j,paragraph in enumerate(paras):
         heading=['What to check|Что проверить|کیا جانچیں','Before you proceed|Перед следующим шагом|اگلا قدم اٹھانے سے پہلے','Your information|Ваши данные|آپ کی معلومات'][j]
         if key==visa:heading=['Documents|Документы|کاغذات','Application and review|Подача и рассмотрение|درخواست اور جانچ'][j]
+        if key=='about':heading='Who pays and who decides?|Кто оплачивает подбор и принимает решения?|خرچ کون دیتا ہے اور فیصلہ کون کرتا ہے؟'
         if key=='privacy':heading=['Who receives your message?|Кто получает сообщение?|پیغام کسے ملتا ہے؟','Browser data and your choices|Данные браузера и ваши права|براؤزر اور آپ کا اختیار'][j]
         if key=='partners':heading=['Working together|Порядок работы|مل کر کام کرنا','Candidate protection|Защита кандидатов|امیدوار کا تحفظ'][j]
         body+=h(heading)+p(paragraph)
+    if key=='about':
+        body+=h('What happens after you write?|Что будет после обращения?|پیغام کے بعد کیا ہوگا؟')
+        body+=p('Employers can send a short request in Russian. We clarify pay, shifts and housing before suggesting candidates. We help workers compare the written offer with what was discussed in the interview.|Оставьте заявку на русском языке. До подбора кандидатов мы уточним оплату, график и условия проживания. Работникам поможем сверить письменное предложение с договорённостями на собеседовании.|آجر روسی میں مختصر درخواست بھیج سکتے ہیں۔ امیدوار تجویز کرنے سے پہلے ہم تنخواہ، شفٹ اور رہائش کی تفصیل پوچھتے ہیں۔ ہم کارکن کو تحریری پیشکش اور انٹرویو میں طے شدہ شرائط ملانے میں مدد دیتے ہیں۔')
+        body+=h('Verify a message from us|Как проверить, кто вам пишет|ہمارے نام سے آنے والے پیغام کی تصدیق')
+        body+=p('If someone asks for a placement fee in our name, stop. Check with us directly using the contacts below. Never send a passport scan or bank details to verify a job.|Если от нашего имени просят деньги за трудоустройство, не платите. Свяжитесь с нами по контактам ниже. Для проверки вакансии не отправляйте скан паспорта или банковские данные.|اگر کوئی ہمارے نام پر نوکری دلانے کے پیسے مانگے تو ادائیگی نہ کریں۔ نیچے دیے گئے رابطوں پر ہم سے تصدیق کریں۔ نوکری کی تصدیق کے لیے پاسپورٹ کی نقل یا بینک کی تفصیل نہ بھیجیں۔')
+        actions=email()+chat('+996 555 746 401')
+        related=['contact',scams,'services','partners','privacy','terms']
     if key==blog[0]:
         body+=p('The 2026 schedule needs a fresh check for dates after 31 December. Paying a fee does not extend your stay.|Для дат после 31 декабря тарифы 2026 года нужно уточнять заново. Оплата сбора не продлевает срок пребывания.|31 دسمبر کے بعد 2026 کی شرح دوبارہ چیک کریں۔ فیس دینے سے قیام نہیں بڑھتا۔','notice')
     if key==visa:
@@ -483,7 +506,11 @@ def build_page(key):
     if key in sectors:
         sector=key.split('/')[1]
         _,_,lead=industries[sector]
-        body=hero(label,lead,cta(),'business')
+        body=hero(label,lead,cta(sector=sector),'business')
+        if sector=='garments':
+            example='Sample skills test|Пример проверки навыков|ہنر کی جانچ کی مثال'
+            test='For an overlock operator, use the same fabric and seam length for each candidate. Compare evenness, missed stitches and time. To explain piece rates, multiply accepted items by the agreed rate and list deductions separately.|Для проверки работы на оверлоке дайте всем кандидатам одинаковую ткань и задание на шов одной длины. Сравните ровность, пропуски стежков и время. Покажите расчёт сдельной оплаты за принятые изделия по согласованной ставке. Удержания укажите отдельно.|اوورلاک کے امتحان میں ہر امیدوار کو ایک ہی قسم کا کپڑا اور برابر لمبائی کی سلائی دیں۔ صفائی، چھوٹے ہوئے ٹانکے اور وقت دیکھیں۔ اجرت کے لیے منظور شدہ پیس گن کر طے شدہ فی پیس نرخ سے ضرب دیں۔ کٹوتیاں الگ دکھائیں۔'
+            body+=wrap('<details><summary>'+t(example)+'</summary>'+p(test)+'</details>','narrow')
         for code,(category,_,name,_,brief) in trades.items():
             if category==sector:body+=wrap(h(name)+p(brief)+link('jobs/'+code,None,'external')+cta(role=code),'narrow trade')
         return lead,body+wrap(h(process)+journey(True)+group([permit,visa,'employers','about']),'narrow')
@@ -493,11 +520,15 @@ def build_page(key):
     if key=='jobs':
         lead='Explore jobs in Kyrgyzstan for foreigners by trade. Confirm vacancies directly. Workers pay no recruitment fees.|Выберите профессию и уточните открытые вакансии для иностранцев в Кыргызстане. Для работников подбор бесплатный.|کرغزستان میں پیشہ چنیں اور موجودہ نوکری کی تصدیق کریں۔ کارکن کے لیے بھرتی مفت ہے۔'
         body=hero(label,lead,link(key,apply,'btn','#apply')+link(key,browse,'outline','#categories'),'worker')
+        current='Current vacancies|Открытые вакансии|موجودہ نوکریاں'
+        status='There are no verified openings listed here right now. Register your skills for future opportunities or ask us about your trade.|Сейчас на сайте нет подтверждённых вакансий. Заполните анкету на будущее или уточните спрос по своей профессии.|فی الحال یہاں کوئی تصدیق شدہ نوکری درج نہیں۔ آئندہ مواقع کے لیے اپنا ہنر درج کریں یا اپنے پیشے کے بارے میں ہم سے پوچھیں۔'
+        question='Are there any verified openings for my trade in Kyrgyzstan?|Есть ли сейчас подтверждённые вакансии по моей профессии в Кыргызстане?|کیا کرغزستان میں میرے پیشے کی کوئی تصدیق شدہ نوکری ہے؟'
+        body+=wrap('<div id="vacancies">'+h(current)+p(status)+chat('Ask about openings|Уточнить в WhatsApp|واٹس ایپ پر پوچھیں',question)+'</div>','openings')
         return lead,body+wrap('<div id="categories">'+h(browse)+p(vacancy)+trade_grid()+'</div>'+country_links())+wrap('<div id="how">'+link(steps,process)+'</div><div id="apply">'+h(apply)+form('worker')+'</div>','narrow')
     if key=='employers':
-        lead='Recruit skilled staff from Pakistan, India, Bangladesh, Nepal and Sri Lanka. Tell us your trade, worksite and start date.|Подберём персонал из Пакистана, Индии, Бангладеш, Непала и Шри-Ланки. Сообщите профессию, место и дату начала работ.|پاکستان، بھارت، بنگلہ دیش، نیپال اور سری لنکا سے کارکن چنیں۔ پیشہ، جگہ اور تاریخ بتائیں۔'
+        lead='Recruit skilled staff from Pakistan, India, Bangladesh, Nepal and Sri Lanka. Tell us how many workers you need and where.|Подберём персонал из Пакистана, Индии, Бангладеш, Непала и Шри-Ланки. Укажите профессию, количество работников и город.|پاکستان، بھارت، بنگلہ دیش، نیپال اور سری لنکا سے کارکن چنیں۔ پیشہ، تعداد اور شہر بتائیں۔'
         body=hero(label,lead,cta()+link(key,sectorTitle,'outline','#industries'),'business')
-        body+=wrap('<div id="request">'+h(request)+form('employer')+'</div><aside>'+h(process)+journey(True)+email('employers')+group([permit,'guides/edinoe-razreshenie','guides/stoimost-naima'])+'</aside>','reading')
+        body+=wrap('<div id="request">'+h(hiring_title)+p(hiring_intro,'hiring-intro')+employer_form(lang)+'</div><aside id="hiring-process">'+h(process)+journey(True)+email('employers')+group([permit,'guides/edinoe-razreshenie','guides/stoimost-naima'])+'</aside>','reading')
         return lead,body+wrap('<div id="industries">'+h(sectorTitle)+group(sectors)+'</div><div>'+h('Recruiting abroad|Подбор за рубежом|بیرون ملک بھرتی')+group(employer_guides[:4])+'</div>','split')
     if key in ['contact','worker-registration']:
         iscontact=key=='contact'

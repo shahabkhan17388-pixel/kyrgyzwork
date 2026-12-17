@@ -209,3 +209,15 @@ dialog .btn {flex:1; min-height:52px; padding:10px}
 @media(min-width:390px) and (max-width:700px){
  .mast .choices svg{display:block;width:17px;height:17px}
 }
+
+.sector-links{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:16px}
+.sector-links a{padding-block:7px;font-size:.95rem;color:#204267;text-decoration:underline;text-decoration-color:#8da5bb;text-underline-offset:4px}
+.home #request .inquiry{margin:0}
+@media(max-width:700px){
+ .home #request h2{font-size:1.5rem}
+ .request-section p{margin:10px 0 0}
+ .request-section{gap:16px}
+ .request-section>div{display:contents}
+ .request-section>div p{margin:0}
+ .request-links{order:1;font-size:.89rem}
+}
