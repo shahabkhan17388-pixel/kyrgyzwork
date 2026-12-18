@@ -194,7 +194,8 @@ footer b{color:var(--gold)}
 .inquiry[data-kind=employer]{margin-top:16px}
 .inquiry[data-kind=employer]>.fields{grid-template-columns:minmax(0,1fr);gap:13px}
 .inquiry[data-kind=employer] label{line-height:1.45}
-.inquiry[data-kind=employer] .send{color:var(--ink);background:var(--gold);min-height:52px}
+.inquiry[data-kind=employer] .send{color:white;background:#087b52;min-height:52px}
+.inquiry[data-kind=employer] .send:is(:hover,:active){background:#066644;opacity:1}
 .job-site{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;align-items:end}
 .role-field{min-width:0}
 .trade-options{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
