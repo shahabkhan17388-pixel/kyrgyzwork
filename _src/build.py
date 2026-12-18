@@ -1,5 +1,6 @@
 """Render static language variants into the original GitHub Pages tree."""
 import json, re, os
+from hashlib import sha256
 from pathlib import Path
 from html import escape
 from urllib.parse import quote
@@ -7,6 +8,7 @@ from xml.etree import ElementTree as ET
 
 src=Path(__file__).resolve().parent
 os.chdir(src.parent)
+style_version=sha256(Path('navigation.css').read_bytes()).hexdigest()[:12]
 langs=('en','ru','ur')
 origin='https://kyrgyz.work'
 wa='https://wa.me/996555746401'
@@ -179,7 +181,7 @@ def render(key,desc,body):
 <title>{escape(title)}</title><meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{canonical}">{alternates}
 {og}<meta name="twitter:card" content="summary_large_image"><meta name="referrer" content="strict-origin">
-<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/navigation.css?v=13">{css}
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/navigation.css?v={style_version}">{css}
 <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)}</script>
 <script src="/navigation.js?v=13" defer></script>{'<script src="/calc.js?v=5" defer></script>' if key in ['calculator',detail] else ''}
 </head><body id="top" data-topic="{'trade' if key in jobs else 'employer' if key in sectors+['employers'] else 'worker' if key in ['jobs','worker-registration',steps,*countries] else 'information'}">
