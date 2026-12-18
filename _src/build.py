@@ -47,7 +47,7 @@ titles={
 'guides':'Employment and visa guides|Инструкции по найму и визам|ملازمت اور ویزا کی رہنمائی',
 'guides/library':'Visa and recruitment library|Библиотека по визам и найму|ویزا اور بھرتی کی لائبریری',
 'pages':'Search all pages|Поиск по сайту|تمام صفحات تلاش کریں',
-'calculator':'Visa fine and salary calculator|Калькулятор штрафа и зарплаты|ویزا جرمانہ اور تنخواہ کا حساب',
+'calculator':'Protocol, exit visa & salary calculator|Калькулятор штрафа, выездной визы и зарплаты|پروٹوکول، ایگزٹ ویزا اور تنخواہ کا حساب',
 detail:'Exit visa and overstay cost breakdown|Расчёт стоимости выездной визы и штрафа|ایگزٹ ویزا اور جرمانے کی تفصیل',
 steps:'How to apply for work in Kyrgyzstan|Этапы трудоустройства в Кыргызстане|کرغزستان میں درخواست دینے کا طریقہ',
 'overview':'International recruitment in Bishkek|Как проходит подбор персонала в Бишкеке|بشکیک میں بین الاقوامی بھرتی',
@@ -170,6 +170,7 @@ def render(key,desc,body):
     tags={'type':'article' if item['@type']=='Article' else 'website','title':title,'url':canonical,'description':desc,'image':image,'site_name':brand,'locale':t('en_US|ru_KG|ur_PK')}
     og=''.join(f'<meta property="og:{k}" content="{escape(v)}">' for k,v in tags.items())
     css='<link rel="stylesheet" href="/assets/home.css?v=4">' if not key else ''
+    if key in ['calculator',detail]:css+='<link rel="stylesheet" href="/calculator.css?v=1">'
     if not key:
         css+='<link rel="preload" as="image" href="/assets/bishkek-mobile.webp" media="(max-width:700px)"><link rel="preload" as="image" href="/assets/bishkek.webp" media="(min-width:701px)">'
     html=f"""<!doctype html>
@@ -180,7 +181,7 @@ def render(key,desc,body):
 {og}<meta name="twitter:card" content="summary_large_image"><meta name="referrer" content="strict-origin">
 <link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/navigation.css?v=13">{css}
 <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)}</script>
-<script src="/navigation.js?v=13" defer></script>{'<script src="/calc.js?v=4" defer></script>' if key in ['calculator',detail] else ''}
+<script src="/navigation.js?v=13" defer></script>{'<script src="/calc.js?v=5" defer></script>' if key in ['calculator',detail] else ''}
 </head><body id="top" data-topic="{'trade' if key in jobs else 'employer' if key in sectors+['employers'] else 'worker' if key in ['jobs','worker-registration',steps,*countries] else 'information'}">
 {menu(key)}
 <noscript><div class="wrap">{link('pages')} · {link('contact')} · {chat()}<p>{t('Enable JavaScript to use forms and calculators.|Для работы форм и калькуляторов включите JavaScript.|فارم اور حساب کے لیے جاوا اسکرپٹ چلائیں۔')}</p></div></noscript>
@@ -442,27 +443,74 @@ def article_body(key):
     if key in employer_guides[:4]:side+=h(sectorTitle)+group(['employers/construction','employers/garments','employers/manufacturing'])
     return wrap('<article>'+body+'</article><aside>'+side+'</aside>','reading')
 
+def expiry_panel():
+    f=input_field
+    label=t('Visa expiry date|Дата окончания визы|ویزا ختم ہونے کی تاریخ')
+    clear=t('Clear|Очистить|صاف کریں')
+    icon_date='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>'
+    hint=t('Use the last day you are allowed to stay.|Укажите последний разрешённый день пребывания.|قیام کی آخری قانونی تاریخ منتخب کریں۔')
+    shortcuts=['30 days ago|30 дней назад|30 دن پہلے','3 months ago|3 месяца назад|3 ماہ پہلے','1 year ago|Год назад|ایک سال پہلے','In 20 days|Через 20 дней|20 دن بعد']
+    presets=''.join(f'<button type="button" data-preset="{k}">{t(text)}</button>' for k,text in enumerate(shortcuts))
+    fine=f('protocolFine','Fine on your notice (KGS)|Штраф по постановлению (сом)|نوٹس پر درج جرمانہ (سوم)','number',False,attrs='min="0" step="0.01" inputmode="decimal"')
+    fee=f('exitAmount','Exit fee on your invoice (USD)|Сбор по счёту (USD)|بل پر ایگزٹ فیس (ڈالر)','number',False,attrs='min="0" step="0.01" inputmode="decimal"')
+    rate=f('exitRate','KGS per US dollar|Сомов за доллар США|ایک امریکی ڈالر کی قیمت سوم میں','number',False,attrs='min="0.0001" step="any" inputmode="decimal" placeholder="87.4493"')
+    question='Can you help me check my protocol fine and exit visa fee?|Помогите проверить штраф по протоколу и сбор за выездную визу.|کیا آپ پروٹوکول کے جرمانے اور ایگزٹ ویزا فیس کی جانچ میں مدد کر سکتے ہیں؟'
+    ask=chat('Ask on WhatsApp|Спросить в WhatsApp|واٹس ایپ پر پوچھیں',question)
+    copy='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg>'
+    return f"""<section id="panel-protocol">
+<form id="expiry-form" data-mode="protocol">
+<div class="date-side">
+<div class="date-top"><label for="protocolExpiry">{label}</label><button type="reset" hidden>{clear}</button></div>
+<div class="date-control">{icon_date}<input aria-describedby="expiry-hint" type="date" id="protocolExpiry" name="expiry" required min="1900-01-01" max="2100-12-31"></div>
+<p id="expiry-hint">{hint}</p>
+<details id="adjust"><summary>{t('Edit amounts or exchange rate|Изменить суммы или курс|رقم یا شرح بدلیں')}</summary>
+<p>{t('Optional. Leave blank to use the estimates.|Необязательно. Оставьте поля пустыми для расчёта по ставкам.|اختیاری۔ تخمینے کے لیے خانے خالی چھوڑ دیں۔')}</p>
+{fine}{fee}{rate}</details>
+<details class="examples"><summary>{t('Try an example date|Примеры дат|مثال کی تاریخیں')}</summary><div class="chips presets">{presets}</div></details>
+</div>
+<div class="quote-wrap">
+<div class="fee-card">
+<div role="status" id="estimate" aria-live="polite" aria-atomic="true">
+<span class="duration">{icon_date}<span id="duration">{t('Select a date to see your estimate|Выберите дату для расчёта|تخمینے کے لیے تاریخ منتخب کریں')}</span></span>
+<span class="fee-row"><span>{t('Protocol (fine)|Штраф по протоколу|پروٹوکول (جرمانہ)')}</span><bdi id="fine-amount">—</bdi></span>
+<span class="fee-row"><span>{t('Exit visa fee|Сбор за выездную визу|ایگزٹ ویزا فیس')}</span><bdi id="fee-amount">—</bdi></span>
+<span class="fee-row combined"><span>{t('Estimated total|Итого примерно|کل تخمینہ')}</span><bdi id="total-amount">—</bdi></span>
+<span id="fee-note" hidden></span>
+</div>
+<div class="quote-actions"><span id="rate-caption"></span><button type="button" class="copy" hidden>{copy}<span>{t('Copy|Копировать|کاپی کریں')}</span></button></div>
+</div>
+{ask}<p class="advice">{t('Confirm charges with the authorities before paying.|Перед оплатой уточните суммы в уполномоченном органе.|ادائیگی سے پہلے متعلقہ دفتر سے رقم کی تصدیق کریں۔')}</p></div>
+</form></section>"""
+
+def fee_references():
+    links=[
+    ('https://cbd.minjust.gov.kg/4-5527/edition/31344/ru','Ministry of Justice · Law No. 80|Минюст · Закон № 80|وزارت انصاف · قانون نمبر 80'),
+    ('https://zakon.kg/law/kop-kr/st-431/','Article 431 · text on Zakon.kg|Статья 431 · текст на Zakon.kg|دفعہ 431 · Zakon.kg'),
+    ('https://ru.kabar.kg/news/kamchybek-tashiev-provel-soveshanie-na-temu-migracionnoj-obstanovki-v-kyrgyzstane/','Kabar · government briefing on fines|Кабар · разъяснения по штрафам|کابار · جرمانوں پر سرکاری بریفنگ'),
+    ('https://indembbishkek.gov.in/docs/1781168326ADV-VISA%20REGLTN.pdf','Indian embassy · exit visa fees (PDF)|Посольство Индии · сборы за выезд (PDF)|بھارتی سفارت خانہ · ایگزٹ ویزا فیس (PDF)'),
+    ('https://www.nbkr.kg/XML/daily.xml','National Bank · daily exchange rates|Нацбанк · ежедневные курсы|نیشنل بینک · روزانہ کی شرح تبادلہ'),
+    ('https://www.evisa.e-gov.kg/','Kyrgyz e-Visa portal|Портал электронной визы КР|کرغزستان ای ویزا پورٹل')]
+    intro='The protocol is the record of a violation. Here “protocol” means the estimated overstay fine for an individual. An exit visa is a separate fee if required. Dates follow Bishkek time. Paying does not extend your stay.|Протокол фиксирует нарушение. Здесь показан примерный штраф за просрочку для физического лица. Сбор за выездную визу взимается отдельно, если она нужна. Считаем по времени Бишкека. Оплата не продлевает срок пребывания.|پروٹوکول خلاف ورزی کا ریکارڈ ہے۔ یہاں اس سے مراد زائد قیام کا تخمینی جرمانہ ہے۔ اگر ایگزٹ ویزا ضروری ہو تو اس کی فیس الگ ہے۔ دن بشکیک کے وقت سے گنے جاتے ہیں۔ ادائیگی سے قیام نہیں بڑھتا۔'
+    period='Overstay|Просрочка|زائد قیام'
+    labels=['Up to 1 month|До 1 месяца|ایک ماہ تک','1–3 months|1–3 месяца|1 سے 3 ماہ','3–6 months|3–6 месяцев|3 سے 6 ماہ','6–12 months|6–12 месяцев|6 سے 12 ماہ','Over 1 year|Более года|ایک سال سے زیادہ']
+    rows=''.join(f'<tr><td>{t(name)}</td><td><bdi>{amount:,} KGS</bdi></td></tr>' for name,amount in zip(labels,[5500,10000,15000,17500,20000]))
+    table=f'<table><thead><tr><th>{t(period)}</th><th>{t("Protocol|Штраф|پروٹوکول")}</th></tr></thead><tbody>{rows}</tbody></table>'
+    checked='Rates reviewed on 19 December 2026 (Bishkek). The conversion uses the National Bank reference rate on that date, 87.4493 KGS per USD. Your payment rate may differ. Enter the amounts on your notice or invoice to replace estimates.|Ставки сверены 19 декабря 2026 г. по Бишкеку. Расчётный курс Нацбанка на эту дату — 87,4493 сома за доллар США. Курс при оплате может отличаться. Вместо расчётных сумм можно ввести данные из постановления и счёта.|شرحیں 19 دسمبر 2026 کو بشکیک کے وقت کے مطابق دیکھی گئیں۔ اس دن نیشنل بینک کی شرح 87.4493 سوم فی ڈالر تھی۔ ادائیگی کا نرخ مختلف ہو سکتا ہے۔ آپ نوٹس اور بل پر درج رقم بھی لکھ سکتے ہیں۔'
+    refs=''.join(f'<a href="{href}">{t(text)}</a>' for href,text in links)
+    return '<details class="fee-info"><summary>'+t('How are the fees calculated?|Как рассчитываются суммы?|حساب کیسے ہوتا ہے؟')+'</summary>'+p(intro)+table+p(articles[blog[0]][2])+p(checked)+'<div class="listing">'+refs+'</div></details>'
+
 def tools_body():
     f=input_field
-    labels=['Overstay fine|Штраф|جرمانہ','Exit visa + fine|Выездная виза|ایگزٹ ویزا','Visa fee · USD to KGS|Доллары в сомы|ڈالر سے سوم','Monthly pay|Зарплата|تنخواہ','Work permit|Разрешение|پرمٹ']
+    labels=['USD to KGS|Доллары в сомы|ڈالر سے سوم','Monthly pay|Зарплата|تنخواہ','Work permit|Разрешение|پرمٹ']
     tabs=panels=''
-    first=1 if key==detail else 0
-    for i,id in enumerate(['protocol','exit','visa','tax','permit']):
-        tabs+=f'<button id="tab-{id}" aria-controls="panel-{id}" aria-pressed="{str(i==first).lower()}">{t(labels[i])}</button>'
-        if i<2:
-            fields=f(id+'Expiry','Last permitted day|Последний день пребывания|قیام کا آخری دن','date',attrs='min="1900-01-01" max="2100-12-31"')
-            if key==detail:
-                shortcuts=['30 days ago|30 дней назад|30 دن پہلے','3 months ago|3 месяца назад|3 ماہ پہلے','1 year ago|Год назад|1 سال پہلے','In 20 days|Через 20 дней|20 دن بعد']
-                fields+='<div class="chips presets">'+''.join(f'<button type="button" data-preset="{k}">{t(label)}</button>' for k,label in enumerate(shortcuts))+'</div>'
-            fields+=f(id+'Fine','Confirmed fine, KGS (if known)|Подтверждённый штраф, сом (если известен)|تصدیق شدہ جرمانہ سوم میں، اگر معلوم ہو','number',False,attrs='min="0" step="0.01"')
-            fields+=p('Article 431 bands could not be independently verified. For an estimate only, you can compare the previous schedule. The authority decides the actual fine.|Текущие ставки по статье 431 не подтверждены. Для сравнения можно использовать прежнюю шкалу. Штраф назначает уполномоченный орган.|دفعہ 431 کی موجودہ شرح کی تصدیق نہیں ہوئی۔ صرف موازنے کے لیے پرانا حساب دیکھ سکتے ہیں۔ جرمانہ حکام طے کرتے ہیں۔','small')
-            fields+='<label class="consent"><input type="checkbox" name="historical">'+t('Compare previous bands (unverified)|Сравнить по прежней шкале (не подтверждена)|پرانی غیر مصدقہ شرح دیکھیں')+'</label>'
-            if i==1:fields+=f('exitRate','USD rate in KGS for conversion|Курс доллара в сомах для пересчёта|ایک ڈالر کی شرح سوم میں','number',False,attrs='min="0.0001" step="any"')
-        elif i==2:
+    for i,id in enumerate(['visa','tax','permit']):
+        tabs+=f'<button type="button" id="tab-{id}" aria-controls="panel-{id}" aria-pressed="false">{t(labels[i])}</button>'
+
+        if i==0:
             fields=f('visaType','Document|Документ|دستاویز',required=False,options=['e-Visa|Электронная виза|ای ویزا','Sticker visa|Вклеиваемая виза|اسٹیکر ویزا','Unified permit|Единое разрешение|مشترکہ پرمٹ','Resident card|Резидент-карта|رہائشی کارڈ','Other|Другое|دیگر'])
             for k,label in enumerate(['Official invoice, USD|Официальный счёт, USD|سرکاری بل ڈالر','KGS per USD|Сомов за доллар|سوم فی ڈالر','Bank or service fee, KGS|Комиссия банка или сервиса, сом|بینک یا خدمت کی فیس سوم']):
                 fields+=f(['visaUsd','visaRate','visaService'][k],label,'number',value='0' if k==2 else '',attrs='min="0.0001" step="any"' if k==1 else 'min="0" step="0.01"')
-        elif i==3:
+        elif i==1:
             fields=p('Enter rates from your own payslip. Simple gross-pay example without exemptions.|Введите ставки из расчётного листка. Упрощённый расчёт без льгот.|اپنی پرچی کی شرح لکھیں۔ یہ رعایت کے بغیر سادہ حساب ہے۔')
             for j,label in enumerate(['Gross monthly pay, KGS|Оклад до вычетов, сом|ماہانہ مجموعی تنخواہ سوم','Income tax %|Подоходный налог %|انکم ٹیکس %','Worker contribution %|Взнос работника %|کارکن کا حصہ %','Employer contribution %|Взнос работодателя %|آجر کا حصہ %']):
                 fields+=f(['grossSalary','pitRate','employeeRate','employerRate'][j],label,'number',attrs='min="0" step="0.01"'+(' max="100"' if j else ''))
@@ -470,18 +518,15 @@ def tools_body():
             fields=p('Use verified invoices. Enter zero for an item that does not apply. Deposits and services are shown separately.|Берите суммы из проверенных счетов. Если платежа нет, укажите ноль. Залог и услуги показаны отдельно.|اصل بل استعمال کریں۔ جو رقم لاگو نہیں اس کے لیے صفر دیں۔ ضمانت اور خدمات الگ ہیں۔')
             for j,label in enumerate(['Initial permit, KGS|Первичное разрешение, сом|پہلا پرمٹ سوم','Extension or resident card, KGS|Продление или резидент-карта, сом|توسیع یا رہائشی کارڈ سوم','Deposit, KGS|Залог, сом|ضمانت سوم','Optional service, KGS|Дополнительная услуга, сом|اختیاری خدمت سوم']):
                 fields+=f('permit'+str(j),label,'number',value='0' if j else '',attrs='min="0" step="0.01"')
-        panels+=f"""<section id="panel-{id}" {'' if i==first else 'hidden'}><h2>{t(labels[i])}</h2>
+        panels+=f"""<section id="panel-{id}" hidden><h2>{t(labels[i])}</h2>
 <form class="compute" data-mode="{id}"><div>{fields}<div class="actions"><button class="btn">{t("Calculate|Рассчитать|حساب کریں")}</button><button type="reset">{t("Clear|Очистить|صاف کریں")}</button></div></div>
 <div class="result"><output aria-live="polite">{t("Your estimate|Ваш расчёт|آپ کا تخمینہ")}</output><button type="button" hidden class="copy">{t("Copy summary|Скопировать итог|خلاصہ کاپی کریں")}</button>{chat("Ask on WhatsApp|Спросить в WhatsApp|واٹس ایپ پر پوچھیں",t(labels[i]))}</div></form></section>"""
-    info=h('How estimates work|Как считаем|حساب کا طریقہ')+p('We count calendar days in Bishkek. The comparison uses the previous fine amounts of 5,500 / 10,000 / 15,000 / 17,500 / 20,000 KGS at up to 1, 3, 6, 12 months and longer. Do not use these figures to make a payment.|Считаем календарные дни по Бишкеку. Сравнение по прежним ставкам до 1, 3, 6, 12 месяцев и свыше — 5 500 / 10 000 / 15 000 / 17 500 / 20 000 сомов. По этим суммам не оплачивайте.|بشکیک کے دن گنتے ہیں۔ ایک، تین، چھ، بارہ ماہ اور اس سے زیادہ کے لیے پرانا موازنہ 5,500 / 10,000 / 15,000 / 17,500 / 20,000 سوم ہے۔ اس پر ادائیگی نہ کریں۔')
-    info+=p(articles[blog[0]][2])+p('For exact boundaries and partial extra years, confirm the bill. A total needs both the fine and exchange rate. Never pay from an estimate.|На границе срока и за неполный год проверьте счёт. Для итога нужны штраф и курс. Не оплачивайте по оценке.|سرحدی تاریخ یا نامکمل سال پر بل چیک کریں۔ کل کے لیے جرمانہ اور شرح درکار ہیں۔ تخمینے پر ادائیگی نہ کریں۔')
-    info+=group([exitguide,blog[0],price])+'<div class="listing"><a href="https://www.nbkr.kg/">'+t('National Bank · exchange rates|Нацбанк · курсы|نیشنل بینک شرح')+'</a><a href="https://invest.gov.kg/en/invest-compass/taxes/taxation">'+t('Tax guide|Справочник по налогам|ٹیکس کی رہنمائی')+'</a></div>'
-    if key==detail:
-        info+=h('Reading your estimate|Как читать результат|نتیجہ کیسے سمجھیں')+p('The fine and the exit visa are separate. Enter the last day authorised by your documents, then the fine confirmed on your notice. To see a combined estimate, enter the exchange rate used for payment. Keep both receipts.|Штраф и выездная виза оплачиваются отдельно. Укажите последний разрешённый день пребывания и сумму штрафа из постановления. Для общей оценки добавьте курс на дату оплаты. Сохраните обе квитанции.|جرمانہ اور ایگزٹ ویزا الگ ہیں۔ قیام کا آخری مجاز دن اور نوٹس پر درج رقم لکھیں۔ مجموعی اندازے کے لیے ادائیگی کی شرح تبادلہ ڈالیں۔ دونوں رسیدیں رکھیں۔')
-    else:
-        info='<details><summary>'+t('View assumptions and rates|Условия расчёта и ставки|شرح اور اندازے کی بنیاد')+'</summary>'+info+'</details>'
     dest='calculator' if key==detail else detail
-    return wrap('<div id="calculator"><h1>'+alt(key)+'</h1>'+p(lead)+'<div class="chips tabs">'+tabs+'</div>'+panels+link(dest,None,'external')+'</div>'+info+sources(),'narrow')
+    title='Protocol & exit visa fee|Протокол и выездная виза|پروٹوکول اور ایگزٹ ویزا فیس'
+    more=h('Other calculators|Другие калькуляторы|مزید حساب')+'<div class="chips tabs">'+tabs+'</div>'+panels
+    links=group([exitguide,blog[0],price,dest])+'<div class="listing"><a href="https://invest.gov.kg/en/invest-compass/taxes/taxation">'+t('Tax guide|Справочник по налогам|ٹیکس کی رہنمائی')+'</a></div>'
+    return wrap('<div id="calculator"><h1>'+t(title)+'</h1>'+expiry_panel()+fee_references()+'<div class="more-tools">'+more+'</div><details><summary>'+t('Visa guides and tools|Инструкции и сервисы|ویزا کی رہنمائی اور سہولیات')+'</summary>'+links+'</details></div>','narrow')
+
 def catalogue(groups,search=True):
     box='<h1>'+alt(key)+'</h1>'+p(lead)
     if search:
@@ -543,7 +588,7 @@ def build_page(key):
         body+='<div class="actions">'+cta(label=hire,locale='ru')+cta('worker-registration',apply)+'</div><div id="jobs">'+group(['jobs','employers'])+'</div><div id="visa-information">'+group([visa,price,cost,permit,registration,detail])+'</div>'
         return lead,wrap(body+'<div id="faq">'+h(titles['help'])+faq()+'</div><div class="actions" id="contact">'+chat()+link('contact')+'</div>','narrow')
     if key in ['calculator',detail]:
-        lead='Check your expiry date or work out take-home pay and invoice costs in som.|Проверьте дату окончания документа или рассчитайте зарплату и расходы в сомах.|تاریخ ختم ہونے، خالص تنخواہ اور سوم میں بل کا حساب کریں۔' if key=='calculator' else 'Compare an overstay assessment with the exit visa schedule, conversion rates and separate charges.|Сверьте штраф, тариф выездной визы, пересчёт валюты и дополнительные расходы.|قیام کا جرمانہ، ایگزٹ ویزا، شرح اور الگ اخراجات دیکھیں۔'
+        lead='Enter your visa expiry date to estimate the protocol fine and exit visa fee in Kyrgyzstan. Also check take-home pay and permit costs.|Укажите дату окончания визы, чтобы оценить штраф по протоколу и сбор за выездную визу в Кыргызстане. Также можно рассчитать зарплату и расходы на разрешение.|ویزا ختم ہونے کی تاریخ سے کرغزستان میں پروٹوکول کا جرمانہ اور ایگزٹ ویزا فیس دیکھیں۔ تنخواہ اور پرمٹ کا خرچ بھی معلوم کریں۔' if key=='calculator' else 'Compare an overstay assessment with the exit visa schedule, conversion rates and separate charges.|Сверьте штраф, тариф выездной визы, пересчёт валюты и дополнительные расходы.|قیام کا جرمانہ، ایگزٹ ویزا، شرح اور الگ اخراجات دیکھیں۔'
         return lead,tools_body()
     lead={'guides':'Practical advice on recruitment, contracts, documents and travel.|Практические советы по найму, договорам, оформлению и поездке.|بھرتی، معاہدے، کاغذات اور سفر کے عملی مشورے۔','blog':'Read short explanations of permit procedures and immigration changes.|Короткие разъяснения о разрешениях и миграционных изменениях.|پرمٹ اور امیگریشن کی تبدیلی کے آسان مضامین پڑھیں۔','guides/library':'Find articles by subject, including work permits, costs and employer quotas.|Ищите материалы по разрешениям, расходам и квотам работодателей.|اجازت، اخراجات اور کوٹہ کے مضامین تلاش کریں۔','pages':'Search all recruitment services, trades, calculators and guides.|Найдите услуги, профессии, калькуляторы и инструкции.|خدمات، پیشے، حساب اور ہدایات تلاش کریں۔'}[key]
     groups=[(tools,['kyrgyzstan-visa',visa,price,'calculator',detail]),(worker,guides),(owner,employer_guides),('South Asia|Южная Азия|جنوبی ایشیا',countries)]

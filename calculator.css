@@ -1,0 +1,69 @@
+/* Only loaded by the two calculator pages. */
+#calculator h1{font-size:clamp(1.7rem,3.6vw,2.95rem);letter-spacing:-.035em}
+#expiry-form{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(24px,4vw,52px);align-items:start;margin-block:28px}
+#expiry-form p{font-size:.93rem;line-height:1.52;margin-block:8px 14px}
+#expiry-form summary{font-size:.94rem;min-height:46px;padding:10px 2px;color:#254865}
+.date-top{display:flex;align-items:center;justify-content:space-between;min-height:36px;gap:8px}
+.date-top label{font-size:1.1rem;font-weight:800}
+.date-top button{padding:5px 0;color:#336485;font-size:.9rem}
+.date-control{margin-top:7px;position:relative}
+.date-control input{border:1px solid #a8bcd1;background:#f6f9fc;border-radius:12px;min-height:58px;display:block;width:100%;min-width:0;max-width:100%;padding-inline:48px 14px;font-size:1.1rem;font-weight:700;color:var(--ink);margin:0;cursor:pointer}
+.date-control svg{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);color:#305572;pointer-events:none;z-index:1}
+.date-control input::-webkit-calendar-picker-indicator{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0;margin:0;cursor:pointer}
+.date-control input::-webkit-date-and-time-value{text-align:start;min-height:1.55em}
+.date-control input:focus{outline:3px solid #ffcf5a;outline-offset:1px;border-color:var(--ink)}
+#adjust label{margin-bottom:12px}
+#adjust input{font-size:1rem}
+#adjust label:last-child{margin-bottom:6px}
+.presets{gap:6px}
+.presets button{font-size:.87rem;padding:8px 11px}
+.fee-card{background:linear-gradient(125deg,#112f50,#081c33 80%);color:white;padding:23px 24px 16px;border-radius:18px;box-shadow:0 10px 25px #071b3310;font-variant-numeric:tabular-nums}
+.duration,.fee-row,.quote-actions,.fee-card .copy{display:flex;align-items:center;gap:9px}
+.duration{color:#ffdc83;font-weight:750;font-size:.98rem;line-height:1.45;padding-bottom:16px}
+.duration svg{color:var(--gold)}
+.fee-row{justify-content:space-between;line-height:1.45;padding-block:7px;color:#eef4fb}
+.fee-row bdi{color:white;text-align:end;direction:ltr;unicode-bidi:isolate;font-size:1.1rem;font-weight:800}
+.fee-row bdi:lang(ur){text-align:start}
+.combined{border-top:1px solid #ffffff38;margin-top:11px;padding:15px 0 0;font-weight:700}
+.combined bdi{font-size:clamp(1.15rem,2.3vw,1.55rem);color:#ffd161;letter-spacing:-.02em}
+#fee-note{display:block;font-size:.88rem;line-height:1.55;margin-top:12px;color:#ffe3ac}
+.quote-actions{justify-content:space-between;margin-top:6px}
+#rate-caption{font-size:.8rem;line-height:1.45;color:#d4e4ef}
+.fee-card .copy{min-height:41px;color:white;margin:0;padding-block:7px;font-size:.89rem;gap:5px;text-decoration:none;flex:none}
+.fee-card .copy svg{width:17px;height:17px}
+.quote-wrap .whatsapp{width:100%;background:#087b52;min-height:51px;margin-top:14px;gap:10px;border-radius:12px}
+#expiry-form .advice{text-align:center;margin:10px auto 0;font-size:.86rem}
+.fee-info{border-top:1px solid var(--line)}
+.fee-info table{width:100%;border-collapse:collapse}
+.fee-info :is(th,td){text-align:start;padding:8px 10px;border-bottom:1px solid var(--line)}
+.fee-info :is(th,td):last-child{text-align:end}
+.fee-info th{background:#f0f5fa}
+.more-tools{margin-block:28px}
+.more-tools h2{font-size:1.35rem}
+.more-tools .tabs{margin:16px 0}
+.more-tools button[aria-pressed]{flex:1;padding-inline:8px}
+.more-tools section{padding-block:10px}
+@media(max-width:800px){
+ .content>.wrap.narrow{padding-top:24px}
+ #expiry-form{grid-template-columns:minmax(0,1fr);gap:16px;margin-block:14px 22px}
+ .date-control input{min-height:54px}
+ .fee-card{padding:17px 17px 13px}
+ .fee-row{font-size:.96rem;padding-block:5px}
+ .duration{padding-bottom:10px}
+ .combined{margin-top:9px;padding:12px 0 0}
+ #expiry-form p{margin-bottom:5px}
+ .quote-wrap .whatsapp{margin-top:12px}
+ .more-tools .tabs{gap:7px}
+ .more-tools button[aria-pressed]{min-width:92px}
+}
+@media(max-width:365px){
+ .fee-row{flex-wrap:wrap}
+ .fee-row bdi{margin-inline-start:auto}
+ #calculator h1{font-size:1.48rem}
+ .quote-actions{flex-wrap:wrap;gap:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .quote-wrap .whatsapp,.date-control input{transition:background .16s ease,box-shadow .16s ease}
+ .quote-wrap .whatsapp:hover{background:#066644;opacity:1}
+}
+@media(scripting:none){#expiry-form{display:none}}
