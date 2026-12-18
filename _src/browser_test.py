@@ -187,41 +187,73 @@ def test_ui(prefix):
 def test_calculators(prefix):
     for path in ['calculator/','help/exit-visa-calculator/']:
         visit(prefix+path)
+        form=page.locator('#expiry-form')
+        assert form.locator('input:visible').count()==1
+        assert form.locator('.whatsapp').is_visible()
+        assert page.inner_text('#total-amount')=='—'
         if path.startswith('help/'):
             for preset,expiry in enumerate(['2026-11-16','2026-09-16','2025-12-16','2027-01-05']):
-                page.click(f'#panel-exit [data-preset="{preset}"]')
-                assert page.input_value('#exitExpiry')==expiry
+                page.click('.examples summary')
+                page.click(f'#panel-protocol [data-preset="{preset}"]')
+                assert page.input_value('#protocolExpiry')==expiry
+        for date,amount,usd in [
+            ('2026-12-17','0 KGS','USD 0'),('2026-12-16','0 KGS','USD 0'),
+            ('2026-11-16','5,500–10,000 KGS','USD 200'),
+            ('2026-11-15','10,000 KGS','USD 200'),
+            ('2026-09-16','10,000–15,000 KGS','USD 200–1,100'),
+            ('2026-08-31','15,000 KGS','USD 1,100'),
+            ('2026-05-31','17,500 KGS','USD 1,100'),
+            ('2025-12-16','17,500 KGS','USD 1,100–2,200'),
+            ('2025-11-30','20,000 KGS','USD 2,200'),
+            ('2024-06-10','20,000 KGS','USD 2,200–3,300'),
+            ('2023-12-16','20,000 KGS','USD 3,300'),
+            ('2026-12-01','5,500 KGS','USD 200')]:
+            page.fill('#protocolExpiry',date)
+            assert page.inner_text('#fine-amount')==amount,date
+            assert page.inner_text('#fee-amount')==usd,date
+            if '–' in amount+usd:assert 'KGS' not in page.inner_text('#total-amount')
+        assert page.inner_text('#total-amount')=='22,989.86 KGS'
+        assert page.evaluate("dataLayer.some(e=>e[1]==='calculator_use' && e[2].calculator==='protocol')")
+        page.click('#adjust summary')
+        page.fill('#exitRate','87')
+        assert page.inner_text('#total-amount')=='22,900 KGS'
+        page.fill('#exitRate','0')
+        assert page.inner_text('#total-amount')=='—' and not form.locator('.copy').is_visible()
+        page.fill('#exitRate','87')
+        page.fill('#protocolFine','3000')
+        assert page.inner_text('#total-amount')=='20,400 KGS'
+        page.fill('#exitAmount','100')
+        assert page.inner_text('#total-amount')=='11,700 KGS'
+        form.locator('.copy').click()
+        page.wait_for_function("async()=> (await navigator.clipboard.readText()).includes('11,700 KGS')")
+        with page.context.expect_event('request',predicate=lambda req:req.url.startswith('https://wa.me/')) as req:
+            form.locator('.whatsapp').click()
+        message=parse_qs(urlsplit(req.value.url).query)['text'][0]
+        assert '11,700 KGS' in message and '2026-12-01' not in message
+        events=page.evaluate('JSON.stringify(dataLayer)')
+        assert all(k not in events for k in ['11,700','2026-12-01','3,000','USD 100'])
+        form.locator('[type=reset]').click()
+        page.wait_for_function("document.querySelector('#total-amount')?.textContent==='—'")
+        assert not form.locator('.copy').is_visible()
+        page.fill('#protocolExpiry','2026-12-01')
+        assert page.inner_text('#total-amount')=='22,989.86 KGS'
         for mode,values,expected in [
-            ('protocol',['2026-12-01','3000'],'3,000 KGS'),
-            ('exit',['2026-12-01','5500','87'],'22,900 KGS'),
             ('visa',['10','80','0'],'800 KGS'),
             ('tax',['10000','10','10','2.25'],'8,000 KGS'),
             ('permit',['1','2','3','4'],'10 KGS')]:
             page.click('#tab-'+mode)
             form=page.locator('form[data-mode='+mode+']')
-            for field,value in zip(form.locator('[type=number],[type=date]').all(),values,strict=True):
+            for field,value in zip(form.locator('[type=number]').all(),values,strict=True):
                 field.fill(value)
-            if mode=='protocol':form.locator('[type=checkbox]').check()
             form.locator('.btn').click()
             output=form.locator('output')
             assert expected in output.inner_text(),(mode,output.inner_text())
-            assert page.evaluate("dataLayer.some(e=>e[1]==='calculator_use')")
-            if mode=='protocol':
-                assert '5,500 KGS' in output.inner_text()
-                form.locator('.copy').click()
-                assert '5,500 KGS' in page.evaluate('navigator.clipboard.readText()')
-            if mode=='exit':
-                with page.context.expect_event('request',predicate=lambda req:req.url.startswith('https://wa.me/')) as req:
-                    form.locator('.whatsapp').click()
-                assert expected in parse_qs(urlsplit(req.value.url).query)['text'][0]
-                for date,expected2 in [('2026-12-17','0 KGS'),('2026-09-16',None),('2026-08-31','USD 1,100'),('2025-11-30','USD 2,200')]:
-                    page.fill('#exitExpiry',date)
-                    form.locator('.btn').click()
-                    result=output.inner_text()
-                    assert expected2 in result if expected2 else 'USD' not in result
+            assert page.evaluate("mode=>dataLayer.some(e=>e[1]==='calculator_use' && e[2].calculator===mode)",mode)
             form.locator('[type=reset]').click()
             assert expected not in output.inner_text()
+        assert not errors,errors
     print('Passed both calculators',prefix)
+
 
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=shutil.which('chromium'))
@@ -234,9 +266,9 @@ with sync_playwright() as p:
     page.on('pageerror',lambda e:errors.append(str(e)))
     if '--pages' not in sys.argv:
         for prefix in ['/','/ru/','/ur/']:
-            test_ui(prefix)
+            if "--calculators" not in sys.argv:test_ui(prefix)
             test_calculators(prefix)
-    if '--controls' not in sys.argv:test_pages()
+    if '--controls' not in sys.argv and '--calculators' not in sys.argv:test_pages()
     assert not errors,errors
     print('Intercepted',len(drafts),'WhatsApp requests. No network traffic sent.')
     b.close()
