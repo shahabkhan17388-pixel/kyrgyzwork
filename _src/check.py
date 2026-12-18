@@ -1,5 +1,6 @@
 """Static integrity checks. Run from the project root with Python 3."""
 import json,collections
+from hashlib import sha256
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
@@ -52,6 +53,9 @@ class Page(HTMLParser):
             assert not any(n['@type']=='JobPosting' for n in self.graph)
 
 paths={'/'+str(p).removesuffix('index.html'):Page(p) for p in Path('.').rglob('*.html')}
+style_url='/navigation.css?v='+sha256(Path('navigation.css').read_bytes()).hexdigest()[:12]
+for path,page in paths.items():
+    assert style_url in page.links, (path,'Rebuild pages after editing navigation.css')
 xml=ET.parse('sitemap.xml')
 assert {node.text for node in xml.findall('.//{*}loc')}=={domain+k for k in paths}
 assert not set(Path('_src/routes.txt').read_text().splitlines())-paths.keys()
