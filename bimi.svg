@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" viewBox="0 0 330 330">
+  <title>KYRGYZ WORK</title>
+  <desc>KYRGYZ WORK mountain monogram and gold sun</desc>
+  <rect width="330" height="330" fill="#FFFFFF"/>
+  <circle cx="255" cy="103" r="30.5" fill="#E3B334"/>
+  <path fill="#0B1C32" fill-rule="evenodd" d="M34 76H81V136L141 76H191L113 155L119 165L177 107L232 166L251 148L296 194L266 258H247L226 223L205 258H196L165 200L129 258H126L81 178V258H34Z M132 165L177 118L213 160L186 147L176 166L165 148Z M202 209L251 158L280 190L259 181L251 200L242 183Z"/>
+</svg>
