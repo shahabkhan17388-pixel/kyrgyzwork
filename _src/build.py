@@ -9,6 +9,7 @@ from xml.etree import ElementTree as ET
 src=Path(__file__).resolve().parent
 os.chdir(src.parent)
 style_version=sha256(Path('navigation.css').read_bytes()).hexdigest()[:12]
+home_version=sha256(Path('assets/home.css').read_bytes()).hexdigest()[:12]
 langs=('en','ru','ur')
 origin='https://kyrgyz.work'
 wa='https://wa.me/996555746401'
@@ -171,7 +172,7 @@ def render(key,desc,body):
     alternates=''.join(f'<link rel="alternate" hreflang="{l}" href="{origin+url(key,"en" if l=="x-default" else l)}">' for l in (*langs,'x-default'))
     tags={'type':'article' if item['@type']=='Article' else 'website','title':title,'url':canonical,'description':desc,'image':image,'site_name':brand,'locale':t('en_US|ru_KG|ur_PK')}
     og=''.join(f'<meta property="og:{k}" content="{escape(v)}">' for k,v in tags.items())
-    css='<link rel="stylesheet" href="/assets/home.css?v=4">' if not key else ''
+    css=f'<link rel="stylesheet" href="/assets/home.css?v={home_version}">' if not key else ''
     if key in ['calculator',detail]:css+='<link rel="stylesheet" href="/calculator.css?v=1">'
     if not key:
         css+='<link rel="preload" as="image" href="/assets/bishkek-mobile.webp" media="(max-width:700px)"><link rel="preload" as="image" href="/assets/bishkek.webp" media="(min-width:701px)">'

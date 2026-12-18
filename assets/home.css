@@ -15,8 +15,8 @@
 }
 .place,.choices,.choices>*,.assurance {display:flex; align-items:center; gap:10px}
 .place {text-transform:uppercase; font-size:.875rem; font-weight:750; letter-spacing:.13em}
-.place svg,.assurance svg {color:var(--gold); stroke-width:2}
-.place svg {width:19px; height:19px}
+.place svg,.assurance svg {stroke-width:2}
+.place svg {color:var(--gold); width:19px; height:19px}
 .mast h1 {
  font-size:clamp(3.625rem,5.65vw,5.9rem); letter-spacing:-.046em; word-spacing:.035em; line-height:1.055;
  margin:20px 0; font-weight:800;
@@ -38,7 +38,7 @@
 .choices>*:hover {background:white; color:var(--ink); opacity:1}
 .choices>*:first-child:hover {background:#ffda75; border-color:#ffda75}
 .assurance {font-size:.96rem; font-weight:550}
-.assurance svg {width:20px; height:20px}
+.assurance svg {color:#39df95; width:20px; height:20px}
 .home section.wrap,.home #process {padding-block:clamp(40px,4vw,68px)}
 .home #jobs {padding-top:clamp(32px,3vw,49px)}
 .home section.wrap h2,.home h2 {
